@@ -1,0 +1,197 @@
+{
+  "effet_moyen_test": {
+    "effet": 0.03590347504205692,
+    "ic_bas": 0.02434421601532339,
+    "ic_haut": 0.047462734068790445,
+    "se": 0.005897124561030452,
+    "ddl": 12635.43317637787,
+    "n1": 6416,
+    "n0": 6392
+  },
+  "uplift_moyen_predit": {
+    "S-learner": 0.038814088066002624,
+    "T-learner": 0.05004661329411633,
+    "X-learner": 0.05019043413961803,
+    "DR-learner": 0.04906729903528146
+  },
+  "spearman": {
+    "S-learner": {
+      "S-learner": 1.0,
+      "T-learner": 0.817,
+      "X-learner": 0.857,
+      "DR-learner": 0.756
+    },
+    "T-learner": {
+      "S-learner": 0.817,
+      "T-learner": 1.0,
+      "X-learner": 0.907,
+      "DR-learner": 0.761
+    },
+    "X-learner": {
+      "S-learner": 0.857,
+      "T-learner": 0.907,
+      "X-learner": 1.0,
+      "DR-learner": 0.83
+    },
+    "DR-learner": {
+      "S-learner": 0.756,
+      "T-learner": 0.761,
+      "X-learner": 0.83,
+      "DR-learner": 1.0
+    }
+  },
+  "uplift_observe_womens": {
+    "0": {
+      "effet": 0.004839537607686684,
+      "ic_bas": -0.011258302804962109,
+      "ic_haut": 0.020937378020335476,
+      "se": 0.008211618753583996,
+      "ddl": 5793.002180050362,
+      "n1": 2907,
+      "n0": 2889
+    },
+    "1": {
+      "effet": 0.06164866055045273,
+      "ic_bas": 0.045306383014336836,
+      "ic_haut": 0.07799093808656862,
+      "se": 0.008336564206366519,
+      "ddl": 6792.748953690886,
+      "n1": 3509,
+      "n0": 3503
+    }
+  },
+  "qini_validation": {
+    "S-learner": 0.0070187980881658415,
+    "T-learner": 0.005537052820178918,
+    "X-learner": 0.005912723704542641,
+    "DR-learner": 0.005871133745856049,
+    "Règle métier": 0.009569935467859452
+  },
+  "apprenant_retenu": "S-learner",
+  "qini_test": {
+    "DR-learner": {
+      "Qini test": 0.006998146555810489,
+      "IC 95 % bas": 0.003428099096110683,
+      "IC 95 % haut": 0.010462932414635058,
+      "Écart à la règle": 0.0012062747846832925,
+      "Écart IC bas": -0.0015832179604233145,
+      "Écart IC haut": 0.0040835292472186134,
+      "P(apprenant > règle)": 0.8
+    },
+    "Règle métier": {
+      "Qini test": 0.005812312417169001,
+      "IC 95 % bas": 0.0019361107519952595,
+      "IC 95 % haut": 0.009602024632724861,
+      "Écart à la règle": NaN,
+      "Écart IC bas": NaN,
+      "Écart IC haut": NaN,
+      "P(apprenant > règle)": NaN
+    },
+    "S-learner": {
+      "Qini test": 0.007791039407366024,
+      "IC 95 % bas": 0.0037891780628986965,
+      "IC 95 % haut": 0.011461043821524335,
+      "Écart à la règle": 0.0019169849962507816,
+      "Écart IC bas": -0.0005571264029332825,
+      "Écart IC haut": 0.00427975483584783,
+      "P(apprenant > règle)": 0.942
+    },
+    "T-learner": {
+      "Qini test": 0.007758298364037779,
+      "IC 95 % bas": 0.00382423325975021,
+      "IC 95 % haut": 0.011528931957296753,
+      "Écart à la règle": 0.0018778266779507342,
+      "Écart IC bas": -0.0010931229154483016,
+      "Écart IC haut": 0.005116632910860286,
+      "P(apprenant > règle)": 0.87
+    },
+    "X-learner": {
+      "Qini test": 0.007467073153841621,
+      "IC 95 % bas": 0.003703885237150735,
+      "IC 95 % haut": 0.011019651611890755,
+      "Écart à la règle": 0.0015953928615528006,
+      "Écart IC bas": -0.0011194672330613158,
+      "Écart IC haut": 0.004388462445249124,
+      "P(apprenant > règle)": 0.886
+    }
+  },
+  "politiques": {
+    "Envoyer à tous": {
+      "part ciblée": 1.0,
+      "valeur / client ($)": 0.0018301061836352179,
+      "IC bas": -0.005599497193335259,
+      "IC haut": 0.009259709560605695,
+      "gain pour 100 000 clients ($)": 183.0106183635218,
+      "écart vs tous / 100 000 ($)": 0.0,
+      "écart IC bas": 0.0,
+      "écart IC haut": 0.0,
+      "accord avec règle métier": 0.5474703310430981
+    },
+    "Envoyer à personne": {
+      "part ciblée": 0.0,
+      "valeur / client ($)": 0.0,
+      "IC bas": 0.0,
+      "IC haut": 0.0,
+      "gain pour 100 000 clients ($)": 0.0,
+      "écart vs tous / 100 000 ($)": -183.0106183635218,
+      "écart IC bas": -925.9709560605695,
+      "écart IC haut": 559.949719333526,
+      "accord avec règle métier": 0.45252966895690194
+    },
+    "Règle métier (womens = 1)": {
+      "part ciblée": 0.5474703310430981,
+      "valeur / client ($)": 0.009381636477201742,
+      "IC bas": 0.0035774570590735005,
+      "IC haut": 0.015185815895329984,
+      "gain pour 100 000 clients ($)": 938.1636477201743,
+      "écart vs tous / 100 000 ($)": 755.1530293566525,
+      "écart IC bas": 291.81723615881197,
+      "écart IC haut": 1218.488822554493,
+      "accord avec règle métier": 1.0
+    },
+    "S-learner : τ̂·0,60 > 0,02": {
+      "part ciblée": 0.5461430356027482,
+      "valeur / client ($)": 0.009595565271705178,
+      "IC bas": 0.0038149876925777744,
+      "IC haut": 0.01537614285083258,
+      "gain pour 100 000 clients ($)": 959.5565271705178,
+      "écart vs tous / 100 000 ($)": 776.5459088069962,
+      "écart IC bas": 310.29247313840904,
+      "écart IC haut": 1242.7993444755832,
+      "accord avec règle métier": 0.9986727045596502
+    },
+    "T-learner : τ̂·0,60 > 0,02": {
+      "part ciblée": 0.6137570268582137,
+      "valeur / client ($)": 0.00861805121798875,
+      "IC bas": 0.002692660075281731,
+      "IC haut": 0.014543442360695769,
+      "gain pour 100 000 clients ($)": 861.805121798875,
+      "écart vs tous / 100 000 ($)": 678.7945034353534,
+      "écart IC bas": 230.98146881082332,
+      "écart IC haut": 1126.6075380598834,
+      "accord avec règle métier": 0.874531542785759
+    },
+    "X-learner : τ̂·0,60 > 0,02": {
+      "part ciblée": 0.563788257339163,
+      "valeur / client ($)": 0.009711118051217982,
+      "IC bas": 0.003869960676176086,
+      "IC haut": 0.015552275426259879,
+      "gain pour 100 000 clients ($)": 971.1118051217983,
+      "écart vs tous / 100 000 ($)": 788.1011867582764,
+      "écart IC bas": 329.47309371309495,
+      "écart IC haut": 1246.729279803458,
+      "accord avec règle métier": 0.9774359775140538
+    },
+    "DR-learner : τ̂·0,60 > 0,02": {
+      "part ciblée": 0.5474703310430981,
+      "valeur / client ($)": 0.009381636477201742,
+      "IC bas": 0.003589089490109985,
+      "IC haut": 0.0151741834642935,
+      "gain pour 100 000 clients ($)": 938.1636477201743,
+      "écart vs tous / 100 000 ($)": 755.1530293566525,
+      "écart IC bas": 290.3637884529404,
+      "écart IC haut": 1219.9422702603647,
+      "accord avec règle métier": 0.9893816364772018
+    }
+  }
+}
