@@ -33,7 +33,7 @@ print('NSW :', nsw.shape, '| traités :', int(nsw.treat.sum()))
 print('Observationnel :',obs.shape, '| Hillstrom :',hill.shape)
 assert len(obs)==16177
 assert not any(d.isna().any().any() for d in [nsw,obs,hill])
-display(nsw.head())''')
+display(pd.DataFrame({'jeu':['NSW','Observationnel','Hillstrom'],'lignes':[len(nsw),len(obs),len(hill)]}))''')
 md('''## 1. Référence expérimentale NSW — R1
 
 L'estimand de référence est l'effet moyen de l'affectation au programme dans la population expérimentale étudiée, sous randomisation, cohérence et absence d'interférence. Son extrapolation à la population générale n'est pas automatique. La différence observée entre bras estime cet effet avec une incertitude d'échantillonnage ; elle n'est pas une valeur vraie connue exactement.''')

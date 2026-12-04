@@ -13,9 +13,11 @@ Projet ECE Paris — MSc2 Intelligence Artificielle, 2026–2027.
 
 Échéance : **4 décembre 2026 à 18h30 (Europe/Paris)**. Les heures des tickets sont celles du planning initial.
 
-Les contributions passent par une pull request vers `dev`, puis par une validation collective vers `main`. Les deux branches nécessitent une revue et la résolution des conversations. Les invitations doivent être acceptées avant affectation aux comptes des collaborateurs.
+Les contributions passent par une pull request vers `dev`, puis par une validation collective vers `main`. Les deux branches nécessitent une revue, la résolution des conversations et le contrôle `tests` réussi sur une branche à jour. Les invitations doivent être acceptées avant affectation aux comptes des collaborateurs.
 
 [Tableau de suivi public](https://github.com/users/GemimaOndele/projects/8) · [22 tickets CML](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues)
+
+Les six vues du tableau sont créées. La vue Par responsable expose les responsables sous forme de table ; son regroupement visuel et les champs de date de la roadmap restent à régler dans l’interface.
 
 ## État du socle
 
