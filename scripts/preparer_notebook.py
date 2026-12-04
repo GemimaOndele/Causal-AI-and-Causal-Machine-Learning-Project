@@ -15,7 +15,7 @@ md('''# Former, puis cibler — démarrage scientifique
 
 Équipe : Gémima ONDELE POUROU, Yaye Aminata DIAGNE, Elias CREMINTER, Omar KRARTI.
 
-Ce notebook original constitue une première exécution reproductible. Il ne remplace pas le notebook pédagogique absent du kit disponible. Les estimations initiales sont calculées sur les versions publiques auditées ; les étapes 3 à 6 et 8 à 9 restent à compléter et à relire collectivement avant la remise.
+Ce notebook original constitue une première exécution reproductible. Il ne remplace pas le notebook pédagogique absent du kit disponible. Les estimations initiales sont calculées sur les versions publiques auditées ; R1 couvre les étapes 0 à 3 ; les étapes 4 à 6 et 8 à 9 restent à intégrer et à relire collectivement avant la remise.
 
 Les CSV et les cinq PDF restent locaux. Voir `docs/audit_donnees.json` pour les sources et empreintes des CSV.''')
 code('''import os
@@ -52,17 +52,27 @@ biais=naif['effet']-ref['effet']
 print(f'Écart naïf moins référence expérimentale : {biais:,.2f} dollars de 1982')
 fig,axes=plt.subplots(1,2,figsize=(11,4))
 for ax,col in zip(axes,['re75','re78']):
+    bins=np.histogram_bin_edges(obs[col],bins=35)
     for arm,label,color in [(0,'CPS','#E07B1A'),(1,'NSW traités','#2563A8')]:
-        ax.hist(obs.loc[obs.treat==arm,col],bins=35,density=True,alpha=.5,label=label,color=color)
+        ax.hist(obs.loc[obs.treat==arm,col],bins=bins,density=True,alpha=.5,label=label,color=color)
     ax.set(title=col,xlabel='Dollars de 1982',ylabel='Densité');ax.legend()
 fig.tight_layout();plt.show()''')
 md('''### Q2 — décomposition
 
 Comparaison naïve = ATT + {E[Y(0) | T=1] − E[Y(0) | T=0]}. Les bénéficiaires NSW étaient en grande difficulté avant le programme ; les témoins CPS représentent un autre recrutement. Le contraste brut confond donc programme et sélection. L'écart entre contraste naïf et référence expérimentale fournit une approximation empirique du biais, avec l'incertitude et les hypothèses de comparabilité correspondantes.
 
-## 3 à 6. Identification, recouvrement, ATT, placebo — à intégrer
+## 3. Identification causale — Q3 (R1)
 
-R1 : critiquer le DAG et répondre à Q3. Le chemin T ← M → Y reste ouvert si M agit directement sur T et Y ; les revenus passés ne garantissent pas son blocage. Aucun ensemble seulement observé ne satisfait alors le backdoor dans le DAG tel qu'il est dessiné. L'ignorabilité conditionnelle doit être posée comme hypothèse supplémentaire.
+Le chemin T ← M → Y reste ouvert si M agit directement sur T et Y. Aucun ensemble observé ne suffit dans ce DAG. Ajuster sur D, R74, R75 sous l'hypothèse supplémentaire d'absence de confusion résiduelle pour Y(0), avec cohérence et recouvrement. Le résultat re78 et les variables post-traitement ne doivent pas être contrôlés pour l'effet total ; re75 est une cause prétraitement et doit rester dans l'ajustement. Voir `docs/r1_identification.md` pour les 26 chemins et les réponses complètes.''')
+code('''from scripts.r1_diagnostics import produire_diagnostics, chemins_backdoor
+from IPython.display import Image, display
+resume_r1=produire_diagnostics(nsw,obs)
+assert resume_r1['backdoor_residuels']==1
+display(chemins_backdoor())
+display(pd.read_csv('results/R1/moyennes_nsw_cps.csv',index_col=0))
+display(Image(filename='results/R1/dag_nsw.png'))
+display(Image(filename='results/R1/smd_avant.png'))''')
+md('''## 4 à 6. Recouvrement, ATT, placebo — à intégrer
 
 R2 : confronter `matrice_ps` à la version originale du professeur, puis produire diagnostics de recouvrement, SMD, ESS et love plot. Comparer les quatre ATT et leurs IC bootstrap sur 200 réplications. Le pipeline réestime la propension et le support à chaque appel. Pour le placebo re75, exclure re75 et u75 de l'ajustement. Les fonctions sont disponibles dans `projet_causal.py` ; les résultats et réponses Q4–Q6 restent à établir.''')
 md('## 7. A/B test Hillstrom et CUPED — résultats initiaux R3')
