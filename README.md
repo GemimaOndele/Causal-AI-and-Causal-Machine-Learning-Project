@@ -11,7 +11,7 @@ Projet ECE Paris — MSc2 Intelligence Artificielle, 2026–2027.
 | A/B testing, CUPED, S/T-Learner, Q7–Q8 | Yaye Aminata DIAGNE (`yayeaminata12`) | `R3-ab-testing-uplift` |
 | X/DR-Learner, évaluation, décision, Q8–Q9 | Omar KRARTI (`omk181920`) | `R4-uplift-evaluation` |
 
-Échéance : **4 décembre 2026 à 18h30 (Europe/Paris)**. Les heures des tickets sont celles du planning initial.
+Dernière séance : **mercredi 16 décembre 2026** (heure et modalités de remise à confirmer). Cibles internes : développement avant le 13 décembre, intégration le 13, rapport le 14, relecture le 15. Les descriptions des 22 tickets ont été replanifiées. Voir `docs/planning.md` pour les dates et la synchronisation du tableau Projects.
 
 Les contributions passent par une pull request vers `dev`, puis par une validation collective vers `main`. Les deux branches nécessitent une revue, la résolution des conversations et le contrôle `tests` réussi sur une branche à jour. Les invitations doivent être acceptées avant affectation aux comptes des collaborateurs.
 
@@ -25,7 +25,7 @@ Le kit ZIP disponible localement contient seulement `enonce_projet.pdf` et `proj
 
 `projet_causal.py` contient les chargeurs, Welch, SMD, diagnostics, propensions, quatre estimateurs ATT, bootstrap, CUPED, S/T/X/DR learners, Qini et évaluation des politiques. `test_socle.py` comporte sept tests indépendants sur données simulées ; ils ne remplacent pas les tests du professeur.
 
-`demarrage_projet.ipynb` est exécuté pour le chargement, la référence NSW, le contraste naïf et l'A/B test Hillstrom. Les étapes 3–6 et 8–9, leurs graphiques et Q3–Q9 restent à compléter et à relire collectivement. Les premières sorties sont enregistrées dans `docs/premiers_resultats.json`.
+`demarrage_projet.ipynb` est exécuté pour le chargement, la référence NSW, le contraste naïf et l'A/B test Hillstrom. Q1–Q3 sont documentées dans `docs/r1_identification.md`. Les expériences R2 et R3/R4 restantes et leurs réponses doivent être validées collectivement. Les premières sorties sont enregistrées dans `docs/premiers_resultats.json`.
 
 ## Installation et reproduction
 
@@ -39,6 +39,7 @@ python -m pip install -r requirements.txt
 python scripts/recuperer_donnees.py
 python -m pytest -q test_socle.py
 python scripts/preparer_notebook.py
+python scripts/r1_diagnostics.py
 ```
 
 Le script de récupération vérifie les effectifs attendus et enregistre les URL, colonnes et SHA-256 dans `docs/audit_donnees.json`. Les fichiers bruts restent dans `donnees/`, exclus de Git. Les bibliothèques causales toutes faites ne sont pas utilisées.
