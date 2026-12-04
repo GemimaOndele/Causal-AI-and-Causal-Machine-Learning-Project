@@ -24,6 +24,8 @@ jobs:
         run: python scripts/recuperer_nsw_audite.py
       - name: Exécution sur données réelles
         run: python scripts/r1_diagnostics.py
+      - name: Exécuter le notebook individuel R1
+        run: python scripts/preparer_notebook_r1.py
       - name: Contrôle des estimations et du DAG
         run: |
           python - <<'PY'
@@ -48,5 +50,6 @@ jobs:
             results/R1/*.csv
             results/R1/*.png
             results/R1/resume_r1.json
+            results/R1/R1_identification_execute.ipynb
           if-no-files-found: error
           retention-days: 30
