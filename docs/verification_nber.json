@@ -1,0 +1,21 @@
+[
+  {
+    "fichier": "nsw_experimental.csv",
+    "sources_academiques": [
+      "https://www.nber.org/~rdehejia/data/nswre74_treated.txt",
+      "https://www.nber.org/~rdehejia/data/nswre74_control.txt"
+    ],
+    "formes_identiques": true,
+    "ecart_max_absolu": 0.0012500000011641532,
+    "accord_arrondi_1_centime": true
+  },
+  {
+    "fichier": "cps_controles.csv",
+    "sources_academiques": [
+      "https://www.nber.org/~rdehejia/data/cps_controls.txt"
+    ],
+    "formes_identiques": true,
+    "ecart_max_absolu": 0.0009375000008731149,
+    "accord_arrondi_1_centime": true
+  }
+]

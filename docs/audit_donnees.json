@@ -19,7 +19,7 @@
       "re78"
     ],
     "manquants": 0,
-    "date_utc": "2026-12-04T14:34:29.518824+00:00",
+    "date_utc": "2026-12-04T14:44:49.954222+00:00",
     "essais_precedents": [],
     "redistribution": "Non autorisée par défaut ; CSV conservé localement.",
     "traitement": {
@@ -47,7 +47,7 @@
       "re78"
     ],
     "manquants": 0,
-    "date_utc": "2026-12-04T14:34:29.897808+00:00",
+    "date_utc": "2026-12-04T14:44:50.295462+00:00",
     "essais_precedents": [],
     "redistribution": "Non autorisée par défaut ; CSV conservé localement.",
     "traitement": {
@@ -56,8 +56,8 @@
   },
   {
     "fichier": "hillstrom.csv",
-    "url": "https://raw.githubusercontent.com/W-Tran/uplift-modelling/master/data/hillstrom/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
-    "sha256": "27bab8c5d3669f26ec08ebb50a0a78317542f29501156f2e2af6781fab4cd7e2",
+    "url": "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
+    "sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
     "lignes": 64000,
     "colonnes": [
       "recency",
@@ -74,7 +74,7 @@
       "spend"
     ],
     "manquants": 0,
-    "date_utc": "2026-12-04T14:34:30.790696+00:00",
+    "date_utc": "2026-12-04T14:44:52.461905+00:00",
     "essais_precedents": [
       {
         "url": "https://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",

@@ -44,7 +44,7 @@ Le script de récupération vérifie les effectifs attendus et enregistre les UR
 ## Sources et décisions scientifiques
 
 - NSW et CPS : versions `causaldata` diffusées par [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/), documentées et reliées aux échantillons de [Dehejia et Wahba / NBER](https://users.nber.org/~rdehejia/nswdata.html). NSW : 445 personnes (185 traitées), CPS : 15 992 témoins.
-- Hillstrom : 64 000 clients, trois bras. [Publication de Kevin Hillstrom, mars 2008](https://blog.minethatdata.com/2008/03/?m=1). Le site du CSV original étant inaccessible lors du téléchargement, le script utilise le miroir W-Tran référencé dans l'audit.
+- Hillstrom : 64 000 clients, trois bras. [Publication de Kevin Hillstrom, mars 2008](https://blog.minethatdata.com/2008/03/?m=1). Le CSV original a été récupéré par HTTP après échec HTTPS ; son contenu tabulaire est strictement identique au miroir W-Tran (les octets diffèrent). Voir les audits.
 - La spécification `matrice_ps`, le régresseur de base et les signatures sont reconstruits : à comparer au kit original dès sa récupération.
 - Le bootstrap réestime propension et support à chaque réplication ; les témoins seulement sont restreints au support des traités.
 - La SMD utilise un dénominateur non pondéré fixe. Qini utilise le gain Horvitz–Thompson divisé par N, avec ex aequo regroupés. Ces conventions sont explicites pour faciliter la comparaison aux tests originaux.
