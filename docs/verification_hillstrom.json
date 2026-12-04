@@ -1,0 +1,7 @@
+{
+  "source_originale": "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
+  "sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+  "identique_miroir": false,
+  "contenu_tabulaire_identique": true,
+  "verification": "Deux CSV lus : 64000 lignes, 12 colonnes, égalité complète des valeurs et ordre des lignes."
+}
