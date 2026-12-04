@@ -58,3 +58,29 @@ def test_bootstrap_reappelle_estimateur():
     result=cp.bootstrap(df,estimateur,n=20)
     assert len(calls)==21
     assert result['ic_bas']<result['effet']<result['ic_haut']
+
+
+def test_r1_chemins_backdoor():
+    from scripts.r1_diagnostics import chemins_backdoor
+    p=chemins_backdoor()
+    assert len(p)==26
+    assert int(p.ouvert_sans_controle.sum())==16
+    assert p.loc[p.ouvert_apres,'chemin'].tolist()==['T ← M → Y']
+    # Un descendant conditionné ouvre une collision.
+    edges=[('A','T'),('A','C'),('B','C'),('B','Y'),('C','Z')]
+    q=chemins_backdoor(edges=edges,ajustes=('Z',))
+    assert len(q)==1 and not bool(q.iloc[0].ouvert_sans_controle) and bool(q.iloc[0].ouvert_apres)
+
+def test_r1_exports_sur_simulation(tmp_path):
+    from scripts.r1_diagnostics import produire_diagnostics
+    rng=np.random.default_rng(42)
+    n=120
+    d=pd.DataFrame({c:rng.normal(size=n) for c in cp.COVARIABLES})
+    d['treat']=np.tile([0,1],n//2)
+    d['re78']=1000+300*d.treat+80*d.age+rng.normal(0,20,n)
+    res=produire_diagnostics(d,d.copy(),tmp_path)
+    assert abs(res['reference']['effet']-300)<100
+    assert abs(res['biais_approx'])<1e-10
+    assert res['backdoor_residuels']==1
+    for name in ['moyennes_nsw.csv','moyennes_nsw_cps.csv','smd_nsw_cps.csv','estimations_nsw.csv','chemins_backdoor.csv','resume_r1.json','comparaison_estimations.png','histogrammes_re75_re78.png','smd_avant.png','dag_nsw.png']:
+        assert (tmp_path/name).stat().st_size>0
