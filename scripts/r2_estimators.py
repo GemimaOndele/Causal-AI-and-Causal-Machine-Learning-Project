@@ -90,8 +90,21 @@ def placebo_re75(df: pd.DataFrame, n_boot: int = 200, model: str = "logit", seed
         result = cp.bootstrap(df, estimator, n=n_boot, seed=seed + (method == "aipw"))
         rows.append({"echantillon": "NSW_traités_vs_CPS", "methode": method, **result})
 
-    # Dans l'essai, le traitement est randomisé : le placebo brut doit être nul.
+    # Dans l'essai, la probabilité d'assignation est connue par randomisation.
+    # On applique les mêmes estimateurs IPW/AIPW au placebo, puis on rapporte
+    # aussi la différence brute comme contrôle expérimental.
     nsw, _ = cp.charger_lalonde()
+    e_nsw = float(nsw["treat"].mean())
+    for method in ("ipw", "aipw"):
+        estimator = lambda sample, method=method: (
+            cp.att_ipw(sample, np.full(len(sample), e_nsw), resultat="re75")
+            if method == "ipw" else
+            cp.att_aipw(sample, np.full(len(sample), e_nsw),
+                        resultat="re75", placebo=True)
+        )
+        result = cp.bootstrap(nsw, estimator, n=n_boot,
+                              seed=seed + 10 + (method == "aipw"))
+        rows.append({"echantillon": "NSW_randomise", "methode": method, **result})
     reference = cp.difference_moyennes(nsw["re75"], nsw["treat"])
     rows.append({"echantillon": "NSW_randomise", "methode": "difference_moyennes", **reference})
     return pd.DataFrame(rows)
