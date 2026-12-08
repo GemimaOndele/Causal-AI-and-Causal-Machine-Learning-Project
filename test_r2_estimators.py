@@ -123,3 +123,23 @@ def test_q6_placebo_aipw_is_near_zero_when_pre_treatment_outcome_has_no_effect()
     frame["re75"] = re75
     estimate = cp.att_aipw(frame, e, resultat="re75", placebo=True)
     assert estimate == pytest.approx(0, abs=35)
+
+
+
+def test_q6_placebo_ipw_and_aipw_are_null_in_randomized_trial_with_known_probability():
+    rng = np.random.default_rng(20261210)
+    n = 5000
+    x = rng.normal(size=n)
+    e_known = 185 / 445
+    treatment = rng.binomial(1, e_known, n)
+    re75 = 500 + 400 * x + rng.normal(0, 160, n)
+    frame = pd.DataFrame({column: np.zeros(n) for column in cp.COVARIABLES})
+    frame["age"] = x
+    frame["treat"] = treatment
+    frame["re75"] = re75
+
+    ps_known = np.full(n, e_known)
+    ipw = cp.att_ipw(frame, ps_known, resultat="re75")
+    aipw = cp.att_aipw(frame, ps_known, resultat="re75", placebo=True)
+    assert ipw == pytest.approx(0, abs=30)
+    assert aipw == pytest.approx(0, abs=30)
