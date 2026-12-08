@@ -49,6 +49,15 @@ def test_q4_diagnostics_flag_imbalance_and_ess():
     assert {"avant", "apres_pond_att"} == set(smd.columns)
 
 
+@pytest.mark.parametrize("model", ["logit", "gbm"])
+def test_q4_both_propensity_models_return_valid_scores(model):
+    df, _ = _toy_frame(n=900, seed=52)
+    score = cp.score_propension(df, modele=model)
+    assert score.shape == (len(df),)
+    assert np.isfinite(score).all()
+    assert ((score > 0) & (score < 1)).all()
+
+
 def test_q5_aipw_matches_constant_effect_under_randomization():
     rng = np.random.default_rng(12)
     n = 4000
