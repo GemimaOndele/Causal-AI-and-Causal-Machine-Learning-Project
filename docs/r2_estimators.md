@@ -1,33 +1,44 @@
 # R2 — Estimateurs causaux et diagnostics (Q4–Q6)
 
-Cette contribution complète la branche `R2-causal-estimators` à partir de l'énoncé du projet. Elle s'appuie sur le socle `projet_causal.py` de R1 et conserve les données brutes dans `donnees/` (non versionnées).
+Cette contribution couvre exclusivement les questions Q4, Q5 et Q6 de l'énoncé. Les fonctions sont dans `projet_causal.py`, les analyses reproductibles dans `scripts/r2_estimators.py`, et les tests dédiés dans `test_r2_estimators.py`.
 
 ## Q4 — Score de propension, support commun et équilibre
 
-- Le score est estimé par régression logistique ou gradient boosting avec `cp.score_propension`. Les distributions traités/témoins sont tracées sur l'échelle logit, comme demandé dans l'énoncé.
-- Le support est défini par l'intervalle observé du score chez les traités. On conserve tous les traités et uniquement les témoins situés dans cet intervalle : l'ATT cible les traités, et l'exclusion de traités changerait la population cible.
-- Les poids ATT sont (1) pour les traités et (e(X)/(1-e(X))) pour les témoins, normalisés pour que leur somme soit égale au nombre de traités.
-- Le love plot compare les SMD avant et après pondération. (|SMD|<0,1) est un seuil diagnostique pratique, pas un test de significativité ni une preuve d'absence de confusion non observée.
-- L'ESS des témoins pondérés est ((sum_i w_i)^2/sum_i w_i^2). Une ESS nettement inférieure au nombre de témoins retenus signale des poids concentrés et une estimation potentiellement instable.
+- Le score de propension est estimé par régression logistique et gradient boosting à partir de la spécification de `cp.matrice_ps` (covariables pré-traitement, termes quadratiques et indicateurs de chômage).
+- Les distributions des scores sont représentées sur l'échelle logit.
+- Le support commun conserve tous les traités et les témoins dont le score est compris dans l'étendue observée chez les traités. Cette restriction conserve la population cible de l'ATT.
+- Les poids ATT valent 1 pour les traités et `e(X)/(1-e(X))` pour les témoins, normalisés pour que leur somme soit égale au nombre de traités.
+- L'équilibre est évalué par SMD avant/après pondération (love plot) ; l'ESS des témoins pondérés est `(sum w)^2 / sum(w^2)`.
+
+**Résultats réels.** Le logit conserve 5 796 témoins (36,2 %) et donne une ESS de 106,2 ; son SMD absolu maximal après pondération vaut 0,1024. Le GBM conserve 2 730 témoins (17,1 %), ESS 71,1, et atteint 0,0960. Le GBM passe donc le seuil diagnostique de 0,1 mais avec davantage de concentration des poids. Le seuil SMD ne démontre pas l'absence de confusion non observée.
 
 ## Q5 — ATT : g-computation, IPW, appariement et AIPW
 
-Les quatre estimateurs sont calculés sur l'échantillon NSW traité + CPS, après restriction au support commun :
+Les quatre estimateurs sont calculés après restriction au support commun :
+1. **G-computation** : modèle `m0(X)=E[Y|X,T=0]` appris chez les témoins, puis moyenne de `Y-m0(X)` chez les traités.
+2. **IPW** : différence entre la moyenne traitée et la moyenne témoin pondérée par `e(X)/(1-e(X))`.
+3. **Appariement** : plus proche voisin avec remise sur le logit du score de propension.
+4. **AIPW** : combinaison du modèle d'issue et du score de propension. Sous positivité et ignorabilité conditionnelle, il est consistant si au moins l'un des deux modèles de nuisance est correctement spécifié.
 
-1. **G-computation** : apprendre (m_0(X)=E[Ymid X,T=0]) sur les témoins puis moyenner (Y_i-hat m_0(X_i)) chez les traités.
-2. **IPW** : comparer la moyenne des résultats traités à la moyenne pondérée des témoins, avec poids ATT (e(X)/(1-e(X))).
-3. **Appariement** : un plus proche voisin avec remise sur le logit du score de propension.
-4. **AIPW** : combiner le modèle d'issue et le score de propension. Sous positivité et ignorabilité conditionnelle, il est consistant si au moins l'un des deux modèles de nuisance est correctement spécifié.
+Les intervalles sont des IC percentile bootstrap à 95 %, avec bootstrap stratifié par traitement. Le score de propension et le support sont réestimés à chaque réplication. Le forest plot inclut la comparaison naïve NSW/CPS, le MCO simple, les quatre ATT et la référence expérimentale NSW.
 
-Les intervalles sont obtenus par bootstrap stratifié par traitement. À chaque réplication, le pipeline réestime le score, redéfinit le support et recalcule les poids : réutiliser le score initial sous-estimerait l'incertitude. Le forest plot inclut les sept lignes demandées : comparaison naïve NSW/CPS, MCO simple sur l'échantillon observationnel, quatre estimateurs ATT et référence expérimentale NSW. Les deux premières comparaisons ont leurs IC respectifs (Welch pour la naïve, HC3 pour le MCO) ; les quatre ATT ont des IC bootstrap. La référence expérimentale est la différence de moyennes NSW (IC de Welch).
+**Résultats réels.** La référence expérimentale est de 1 794 $ (IC Welch [474 ; 3 115]) ; la comparaison naïve NSW/CPS est de −8 498 $ (IC [−9 648 ; −7 347]). Les huit IC bootstrap des quatre estimateurs et des deux modèles de score contiennent la référence expérimentale. La g-computation a le plus petit SE bootstrap pour les deux scores ; l'appariement GBM a le plus grand. Cette proximité avec l'essai ne prouve pas l'ignorabilité.
 
 ## Q6 — Placebo sur le revenu de 1975
 
-`re75` précède le programme : le traitement ne peut pas l'avoir causé. On réestime IPW et AIPW en prenant `re75` comme résultat et en excluant `re75` et `u75` de l'ajustement ; seules les covariables antérieures à 1975 (dont `re74`, `u74` et la démographie) sont utilisées. La même comparaison IPW/AIPW est répétée dans l'essai randomisé en utilisant la probabilité d'assignation connue (185/445), avec bootstrap ; la différence brute NSW est aussi rapportée comme référence.
+`re75` est antérieur au programme et sert de résultat placebo. L'ajustement exclut `re75` et `u75` et utilise uniquement les covariables pré-1975. IPW et AIPW sont calculés sur NSW traité + CPS, puis répétés dans l'essai randomisé avec la probabilité d'assignation connue (185/445). Les IC sont bootstrap percentile à 95 % (200 réplications).
 
-Un effet placebo observationnel sensiblement différent de zéro est un signal contre la stratégie d'identification (confusion résiduelle, mauvais recouvrement ou spécification inadéquate). Un placebo proche de zéro est rassurant mais ne démontre pas l'ignorabilité : la motivation et les capacités restent potentiellement non observées.
+**Résultats réels.** Dans NSW traité + CPS, les quatre effets placebo (IPW/AIPW avec logit/GBM) sont négatifs, de −1 014 $ à −1 540 $, et leurs IC excluent zéro. Dans l'essai randomisé, les IC IPW, AIPW et différence brute contiennent zéro. Le contraste révèle une sélection résiduelle dans la comparaison CPS et fragilise l'identification observationnelle.
 
-## Reproduction
+## Réponses rédigées prêtes à intégrer
+
+**Q4.** On restreint uniquement les témoins parce que l'ATT vise les bénéficiaires NSW : retirer des traités modifierait la population cible. Après pondération, le GBM atteint un déséquilibre maximal de 0,096, sous le seuil usuel de 0,1, contre 0,1024 pour le logit. En contrepartie, il ne conserve que 2 730 témoins et son ESS est de 71,1, contre 106,2 pour le logit. L'ESS faible indique que l'information est concentrée sur relativement peu de témoins. Le seuil SMD et l'ESS évaluent les covariables observées et la concentration des poids, pas les facteurs non mesurés.
+
+**Q5.** L'essai NSW estime un ATT de 1 794 $ (IC 95 % [474 ; 3 115]), alors que la comparaison naïve avec CPS donne −8 498 $. Après ajustement, les quatre estimateurs produisent des points entre 1 339 $ et 1 794 $ avec le logit et entre 1 509 $ et 1 794 $ avec le GBM ; les huit IC bootstrap contiennent la référence expérimentale. La g-computation est la plus précise selon le SE bootstrap, tandis que l'appariement GBM est le moins précis. L'AIPW est doublement robuste sous positivité et ignorabilité conditionnelle si au moins l'un des deux modèles de nuisance est correctement spécifié. Retrouver la référence ne prouve pas l'ignorabilité.
+
+**Q6.** Le placebo prend `re75` comme résultat et exclut `re75` et `u75` des covariables. Dans NSW traité vs CPS, les placebos IPW/AIPW sont négatifs (de −1 014 $ à −1 540 $) et leurs IC à 95 % excluent zéro : l'ajustement ne supprime donc pas toute la sélection. Dans l'essai randomisé, les IC IPW, AIPW et différence brute contiennent zéro, comme attendu sous randomisation. Pour le décideur public, les résultats corrigés sur `re78` sont compatibles avec un effet positif, mais le placebo observationnel interdit de présenter l'analyse CPS comme une identification causale définitivement établie. La référence expérimentale reste l'argument le plus solide.
+
+## Reproduction et validation
 
 ```bash
 python scripts/r2_estimators.py --bootstrap 200 --modele logit
@@ -35,23 +46,10 @@ python scripts/r2_estimators.py --bootstrap 200 --modele gbm
 python -m pytest -q test_socle.py test_r2_estimators.py
 ```
 
-Les résultats sont écrits sous `results/R2/` : support, love plot, forest plot, tableaux ATT et placebo, résumé JSON. Les chiffres réels ne doivent être reportés dans le rendu qu'après exécution avec les CSV du projet et inspection des diagnostics.
+Validation GitHub Actions : run [48160879604](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/48160879604), deux jobs réussis (tests + données réelles). L'artefact `r2-real-data-results` contient les résultats CSV/JSON et les six figures.
 
+## Limites
 
-## Réponses rédigées — trame Q4–Q6 à finaliser avec les sorties réelles
-
-### Q4 — Recouvrement et équilibre (3–6 lignes)
-
-On restreint les témoins seulement parce que l'estimand visé est l'ATT : la population cible est celle des bénéficiaires NSW. Retirer des traités modifierait cette population et donc la question causale. Un `|SMD| < 0,1` indique un déséquilibre faible sur la covariable observée, mais ne prouve ni l'équilibre sur les facteurs non mesurés ni l'ignorabilité. L'ESS résume le nombre de témoins effectivement informatifs après pondération ; une ESS faible signale des poids concentrés et une incertitude potentiellement élevée.
-
-### Q5 — Comparaison des estimateurs (3–6 lignes)
-
-La référence est l'effet mesuré dans l'essai NSW, avec son IC de Welch. On juge les quatre estimateurs observationnels à la fois par leur proximité avec cette référence et par la largeur de leurs IC bootstrap ; l'estimateur le plus proche n'est pas nécessairement le plus précis. L'AIPW est doublement robuste : sous positivité et ignorabilité conditionnelle, il reste consistant si le modèle d'issue des témoins ou le score de propension est correctement spécifié. Retrouver la référence expérimentale ne démontre toutefois pas l'ignorabilité : des biais non observés peuvent subsister ou se compenser.
-
-**À compléter après exécution sur les CSV** : « Les estimateurs les plus proches de la référence sont … ; l'IC le plus étroit est celui de …, le plus large celui de … . »
-
-### Q6 — Placebo et conclusion décideur public (5 lignes)
-
-Le revenu de 1975 précède le programme : un effet estimé non nul ne peut donc pas être causal et révèle une fragilité de la comparaison observationnelle (confusion résiduelle, recouvrement insuffisant ou modèle mal spécifié). Un placebo proche de zéro est rassurant, mais ne prouve pas l'ignorabilité, notamment parce que la motivation et les capacités ne sont pas observées. La comparaison avec le placebo de l'essai randomisé sert de contrôle : l'assignation aléatoire doit rendre l'effet placebo compatible avec zéro. Pour un décideur public, l'effet sur le revenu de 1978 doit être présenté avec son IC, les diagnostics de support et cette limite d'identification. Une généralisation de la politique exige donc prudence et suivi, et non le seul constat d'un estimateur proche de l'essai.
-
-**À compléter après exécution** : citer l'ATT estimé et son IC, la valeur du placebo observationnel et son IC, puis indiquer s'ils concordent avec les résultats de l'essai.
+- `projet_causal.py` est une reconstruction indépendante : le kit et les tests originaux du professeur ne sont pas présents dans le dépôt. La compatibilité avec eux n'est pas certifiée.
+- L'analyse observationnelle suppose positivité et ignorabilité conditionnelle ; la motivation et les capacités ne sont pas observées.
+- 200 réplications bootstrap fournissent des IC reproductibles pour ce travail, mais les quantiles restent soumis à une erreur Monte-Carlo ; les petits écarts entre estimateurs ne doivent pas être surinterprétés.
