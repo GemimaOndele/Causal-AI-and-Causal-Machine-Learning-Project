@@ -23,7 +23,7 @@ Les intervalles sont obtenus par bootstrap stratifié par traitement. À chaque 
 
 ## Q6 — Placebo sur le revenu de 1975
 
-`re75` précède le programme : le traitement ne peut pas l'avoir causé. On réestime IPW et AIPW en prenant `re75` comme résultat et en excluant `re75` et `u75` de l'ajustement ; seules les covariables antérieures à 1975 (dont `re74`, `u74` et la démographie) sont utilisées. Le résultat placebo dans l'essai randomisé est également rapporté.
+`re75` précède le programme : le traitement ne peut pas l'avoir causé. On réestime IPW et AIPW en prenant `re75` comme résultat et en excluant `re75` et `u75` de l'ajustement ; seules les covariables antérieures à 1975 (dont `re74`, `u74` et la démographie) sont utilisées. La même comparaison IPW/AIPW est répétée dans l'essai randomisé en utilisant la probabilité d'assignation connue (185/445), avec bootstrap ; la différence brute NSW est aussi rapportée comme référence.
 
 Un effet placebo observationnel sensiblement différent de zéro est un signal contre la stratégie d'identification (confusion résiduelle, mauvais recouvrement ou spécification inadéquate). Un placebo proche de zéro est rassurant mais ne démontre pas l'ignorabilité : la motivation et les capacités restent potentiellement non observées.
 
