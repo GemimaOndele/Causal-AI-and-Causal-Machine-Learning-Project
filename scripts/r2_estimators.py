@@ -19,6 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.special import logit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -98,11 +99,13 @@ def placebo_re75(df: pd.DataFrame, n_boot: int = 200, model: str = "logit", seed
 
 def _plot_overlap(df: pd.DataFrame, ps: np.ndarray, path: Path, model: str) -> None:
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    bins = np.linspace(0, 1, 31)
+    # L'énoncé demande explicitement la représentation sur l'échelle logit.
+    logits = logit(np.clip(ps, 1e-6, 1 - 1e-6))
+    bins = np.linspace(np.quantile(logits, .005), np.quantile(logits, .995), 36)
     for arm, label in ((1, "NSW traités"), (0, "Témoins CPS")):
-        ax.hist(ps[df["treat"].to_numpy() == arm], bins=bins, density=True,
+        ax.hist(logits[df["treat"].to_numpy() == arm], bins=bins, density=True,
                 alpha=.48, label=label)
-    ax.set(xlabel="Score de propension", ylabel="Densité",
+    ax.set(xlabel="Logit du score de propension", ylabel="Densité",
            title=f"Support commun — {model}")
     ax.legend()
     fig.tight_layout()
@@ -125,17 +128,25 @@ def _plot_love(smd: pd.DataFrame, path: Path) -> None:
     plt.close(fig)
 
 
-def _plot_forest(table: pd.DataFrame, reference: dict, path: Path) -> None:
-    fig, ax = plt.subplots(figsize=(8, 4.5))
-    labels = list(table.index) + ["Référence expérimentale NSW"]
-    values = list(table["effet"]) + [reference["effet"]]
-    lower = list(table["effet"] - table["ic_bas"]) + [reference["effet"] - reference["ic_bas"]]
-    upper = list(table["ic_haut"] - table["effet"]) + [reference["ic_haut"] - reference["effet"]]
+def _plot_forest(table: pd.DataFrame, naive: dict, ols: dict,
+                 reference: dict, path: Path) -> None:
+    # Q5 exige explicitement naïf, MCO simple, les quatre ATT et la référence NSW.
+    rows = [
+        ("Naïf NSW vs CPS", naive),
+        ("MCO simple", ols),
+        *[(name, row.to_dict()) for name, row in table.iterrows()],
+        ("Référence expérimentale NSW", reference),
+    ]
+    labels = [name for name, _ in rows]
+    values = [float(row["effet"]) for _, row in rows]
+    lower = [float(row["effet"] - row["ic_bas"]) for _, row in rows]
+    upper = [float(row["ic_haut"] - row["effet"]) for _, row in rows]
+    fig, ax = plt.subplots(figsize=(8.5, 5.2))
     y = np.arange(len(labels))
     ax.errorbar(values, y, xerr=[lower, upper], fmt="o", capsize=4)
-    ax.axvline(reference["effet"], linestyle="--", linewidth=1, label="ATT expérimental")
-    ax.set(yticks=y, yticklabels=labels, xlabel="ATT sur re78 (dollars de 1982)",
-           title="Comparaison des estimateurs — IC bootstrap 95 %")
+    ax.axvline(reference["effet"], linestyle="--", linewidth=1, label="ATT expérimental NSW")
+    ax.set(yticks=y, yticklabels=labels, xlabel="Effet sur re78 (dollars de 1982)",
+           title="Comparaison des estimations — IC à 95 %")
     ax.invert_yaxis()
     ax.legend()
     fig.tight_layout()
@@ -153,9 +164,11 @@ def produire_resultats(n_boot: int = 200, model: str = "logit", seed: int = 42) 
     _plot_love(smd, OUT / f"love_plot_{model}.png")
 
     reference = cp.difference_moyennes(nsw["re78"], nsw["treat"])
+    naive = cp.difference_moyennes(observational["re78"], observational["treat"])
+    ols = cp.regression_ajustee(observational, "re78 ~ treat")
     adjusted = estimer_att(observational, n_boot, model, seed)
     adjusted.to_csv(OUT / f"att_{model}.csv")
-    _plot_forest(adjusted, reference, OUT / f"forest_att_{model}.png")
+    _plot_forest(adjusted, naive, ols, reference, OUT / f"forest_att_{model}.png")
 
     placebo = placebo_re75(observational, n_boot, model, seed + 100)
     placebo.to_csv(OUT / f"placebo_re75_{model}.csv", index=False)
@@ -164,6 +177,8 @@ def produire_resultats(n_boot: int = 200, model: str = "logit", seed: int = 42) 
         "modele_score": model,
         "bootstrap_repetitions": n_boot,
         "reference_experimentale_nsw": reference,
+        "comparaison_naive_nsw_cps": naive,
+        "mco_simple_nsw_cps": ols,
         "recouvrement": overlap,
         "att_observationnels": adjusted.reset_index().to_dict(orient="records"),
         "placebo_re75": placebo.to_dict(orient="records"),
