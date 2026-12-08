@@ -15,4 +15,44 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: python -m pytest -q test_socle.py
+      - run: python -m pytest -q test_socle.py test_r2_estimators.py
+
+  real-data-r2:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '2'
+      PYTHONHASHSEED: '42'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Télécharger et auditer les CSV publics
+        run: python scripts/recuperer_donnees.py
+      - name: Vérifier les chargeurs et les effectifs réels
+        run: |
+          python - <<'PY'
+          import projet_causal as cp
+          nsw, obs = cp.charger_lalonde()
+          hill = cp.charger_hillstrom()
+          assert len(nsw) == 445 and int(nsw.treat.sum()) == 185
+          assert len(obs) == 185 + 15992
+          assert len(hill) == 64000
+          print("NSW", nsw.shape, "treated", int(nsw.treat.sum()))
+          print("NSW+CPS", obs.shape)
+          print("Hillstrom", hill.shape, hill.segment.value_counts().to_dict())
+          PY
+      - name: Exécuter Q4-Q6 sur les vraies données — logit
+        run: python scripts/r2_estimators.py --bootstrap 200 --modele logit
+      - name: Exécuter Q4-Q6 sur les vraies données — gradient boosting
+        run: python scripts/r2_estimators.py --bootstrap 200 --modele gbm
+      - name: Archiver les résultats R2 (sans les CSV bruts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: r2-real-data-results
+          path: |
+            results/R2/
+            docs/audit_donnees.json
+          if-no-files-found: error
