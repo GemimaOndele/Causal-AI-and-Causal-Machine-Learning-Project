@@ -36,3 +36,22 @@ python -m pytest -q test_socle.py test_r2_estimators.py
 ```
 
 Les résultats sont écrits sous `results/R2/` : support, love plot, forest plot, tableaux ATT et placebo, résumé JSON. Les chiffres réels ne doivent être reportés dans le rendu qu'après exécution avec les CSV du projet et inspection des diagnostics.
+
+
+## Réponses rédigées — trame Q4–Q6 à finaliser avec les sorties réelles
+
+### Q4 — Recouvrement et équilibre (3–6 lignes)
+
+On restreint les témoins seulement parce que l'estimand visé est l'ATT : la population cible est celle des bénéficiaires NSW. Retirer des traités modifierait cette population et donc la question causale. Un `|SMD| < 0,1` indique un déséquilibre faible sur la covariable observée, mais ne prouve ni l'équilibre sur les facteurs non mesurés ni l'ignorabilité. L'ESS résume le nombre de témoins effectivement informatifs après pondération ; une ESS faible signale des poids concentrés et une incertitude potentiellement élevée.
+
+### Q5 — Comparaison des estimateurs (3–6 lignes)
+
+La référence est l'effet mesuré dans l'essai NSW, avec son IC de Welch. On juge les quatre estimateurs observationnels à la fois par leur proximité avec cette référence et par la largeur de leurs IC bootstrap ; l'estimateur le plus proche n'est pas nécessairement le plus précis. L'AIPW est doublement robuste : sous positivité et ignorabilité conditionnelle, il reste consistant si le modèle d'issue des témoins ou le score de propension est correctement spécifié. Retrouver la référence expérimentale ne démontre toutefois pas l'ignorabilité : des biais non observés peuvent subsister ou se compenser.
+
+**À compléter après exécution sur les CSV** : « Les estimateurs les plus proches de la référence sont … ; l'IC le plus étroit est celui de …, le plus large celui de … . »
+
+### Q6 — Placebo et conclusion décideur public (5 lignes)
+
+Le revenu de 1975 précède le programme : un effet estimé non nul ne peut donc pas être causal et révèle une fragilité de la comparaison observationnelle (confusion résiduelle, recouvrement insuffisant ou modèle mal spécifié). Un placebo proche de zéro est rassurant, mais ne prouve pas l'ignorabilité, notamment parce que la motivation et les capacités ne sont pas observées. La comparaison avec le placebo de l'essai randomisé sert de contrôle : l'assignation aléatoire doit rendre l'effet placebo compatible avec zéro. Pour un décideur public, l'effet sur le revenu de 1978 doit être présenté avec son IC, les diagnostics de support et cette limite d'identification. Une généralisation de la politique exige donc prudence et suivi, et non le seul constat d'un estimateur proche de l'essai.
+
+**À compléter après exécution** : citer l'ATT estimé et son IC, la valeur du placebo observationnel et son IC, puis indiquer s'ils concordent avec les résultats de l'essai.
