@@ -1,0 +1,195 @@
+"""R2 — Diagnostics de recouvrement, ATT et placebo LaLonde/CPS.
+
+Depuis la racine :
+    python scripts/r2_estimators.py --bootstrap 200 --modele logit
+    python scripts/r2_estimators.py --bootstrap 200 --modele gbm
+
+Les scores et le support sont réestimés dans chaque réplication bootstrap via
+cp.pipeline_att ; les fichiers bruts restent dans donnees/ et ne sont pas publiés.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import projet_causal as cp
+
+OUT = ROOT / "results" / "R2"
+METHODS = ("regression", "ipw", "appariement", "aipw")
+
+
+def diagnostics_recouvrement(df: pd.DataFrame, ps: np.ndarray) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
+    """Retourne les métriques de support, les données retenues et les SMD avant/après."""
+    treated = df["treat"].to_numpy() == 1
+    controls = ~treated
+    restricted, ps_restricted = cp.restreindre_support(df, ps)
+    weights = cp.poids_att(restricted["treat"], ps_restricted)
+    covariates = [c for c in cp.COVARIABLES if c in df.columns]
+    before = {c: cp.smd(df[c], df["treat"]) for c in covariates}
+    after = {
+        c: cp.smd(restricted[c], restricted["treat"], weights)
+        for c in covariates
+    }
+    smd_table = pd.DataFrame({"avant": before, "apres_pond_att": after})
+    n_control_kept = int((restricted["treat"] == 0).sum())
+    n_control_original = int(controls.sum())
+    summary = {
+        "n_total_initial": int(len(df)),
+        "n_traites": int(treated.sum()),
+        "n_temoin_initial": n_control_original,
+        "n_temoin_retenu": n_control_kept,
+        "part_temoin_retenue": float(n_control_kept / n_control_original),
+        "borne_score_traités": [float(ps[treated].min()), float(ps[treated].max())],
+        "borne_score_temoin_initial": [float(ps[controls].min()), float(ps[controls].max())],
+        "borne_score_temoin_retenu": [
+            float(ps_restricted[restricted["treat"].to_numpy() == 0].min()),
+            float(ps_restricted[restricted["treat"].to_numpy() == 0].max()),
+        ],
+        "ess_temoin_pondere": cp.taille_effective(weights[restricted["treat"].to_numpy() == 0]),
+        "max_abs_smd_avant": float(smd_table["avant"].abs().max()),
+        "max_abs_smd_apres": float(smd_table["apres_pond_att"].abs().max()),
+        "seuil_equilibre": 0.1,
+    }
+    return summary, restricted, smd_table
+
+
+def _bootstrap_att(df: pd.DataFrame, method: str, model: str, n_boot: int, seed: int) -> dict:
+    # pipeline_att réapprend le score ET le support sur chaque échantillon bootstrap.
+    estimator = lambda sample: cp.pipeline_att(
+        sample, methode=method, modele=model, resultat="re78"
+    )
+    return cp.bootstrap(df, estimator, n=n_boot, seed=seed)
+
+
+def estimer_att(df: pd.DataFrame, n_boot: int = 200, model: str = "logit", seed: int = 42) -> pd.DataFrame:
+    rows = []
+    for offset, method in enumerate(METHODS):
+        result = _bootstrap_att(df, method, model, n_boot, seed + offset)
+        rows.append({"estimateur": method, **result})
+    return pd.DataFrame(rows).set_index("estimateur")
+
+
+def placebo_re75(df: pd.DataFrame, n_boot: int = 200, model: str = "logit", seed: int = 142) -> pd.DataFrame:
+    """Placebo : re75 comme outcome, sans re75/u75 dans l'ajustement."""
+    rows = []
+    for method in ("ipw", "aipw"):
+        estimator = lambda sample: cp.pipeline_att(
+            sample, methode=method, modele=model, resultat="re75", placebo=True
+        )
+        result = cp.bootstrap(df, estimator, n=n_boot, seed=seed + (method == "aipw"))
+        rows.append({"echantillon": "NSW_traités_vs_CPS", "methode": method, **result})
+
+    # Dans l'essai, le traitement est randomisé : le placebo brut doit être nul.
+    nsw, _ = cp.charger_lalonde()
+    reference = cp.difference_moyennes(nsw["re75"], nsw["treat"])
+    rows.append({"echantillon": "NSW_randomise", "methode": "difference_moyennes", **reference})
+    return pd.DataFrame(rows)
+
+
+def _plot_overlap(df: pd.DataFrame, ps: np.ndarray, path: Path, model: str) -> None:
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    bins = np.linspace(0, 1, 31)
+    for arm, label in ((1, "NSW traités"), (0, "Témoins CPS")):
+        ax.hist(ps[df["treat"].to_numpy() == arm], bins=bins, density=True,
+                alpha=.48, label=label)
+    ax.set(xlabel="Score de propension", ylabel="Densité",
+           title=f"Support commun — {model}")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+
+
+def _plot_love(smd: pd.DataFrame, path: Path) -> None:
+    fig, ax = plt.subplots(figsize=(7.5, 5))
+    y = np.arange(len(smd))
+    ax.scatter(smd["avant"].abs(), y, label="Avant pondération")
+    ax.scatter(smd["apres_pond_att"].abs(), y, label="Après pondération ATT")
+    ax.axvline(.1, linestyle="--", linewidth=1, label="Seuil |SMD| = 0,1")
+    ax.set(yticks=y, yticklabels=smd.index, xlabel="|SMD|",
+           title="Équilibre des covariables — love plot")
+    ax.invert_yaxis()
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+
+
+def _plot_forest(table: pd.DataFrame, reference: dict, path: Path) -> None:
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    labels = list(table.index) + ["Référence expérimentale NSW"]
+    values = list(table["effet"]) + [reference["effet"]]
+    lower = list(table["effet"] - table["ic_bas"]) + [reference["effet"] - reference["ic_bas"]]
+    upper = list(table["ic_haut"] - table["effet"]) + [reference["ic_haut"] - reference["effet"]]
+    y = np.arange(len(labels))
+    ax.errorbar(values, y, xerr=[lower, upper], fmt="o", capsize=4)
+    ax.axvline(reference["effet"], linestyle="--", linewidth=1, label="ATT expérimental")
+    ax.set(yticks=y, yticklabels=labels, xlabel="ATT sur re78 (dollars de 1982)",
+           title="Comparaison des estimateurs — IC bootstrap 95 %")
+    ax.invert_yaxis()
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+
+
+def produire_resultats(n_boot: int = 200, model: str = "logit", seed: int = 42) -> dict:
+    OUT.mkdir(parents=True, exist_ok=True)
+    nsw, observational = cp.charger_lalonde()
+    ps = cp.score_propension(observational, modele=model)
+    overlap, restricted, smd = diagnostics_recouvrement(observational, ps)
+    smd.to_csv(OUT / f"smd_{model}.csv")
+    _plot_overlap(observational, ps, OUT / f"support_{model}.png", model)
+    _plot_love(smd, OUT / f"love_plot_{model}.png")
+
+    reference = cp.difference_moyennes(nsw["re78"], nsw["treat"])
+    adjusted = estimer_att(observational, n_boot, model, seed)
+    adjusted.to_csv(OUT / f"att_{model}.csv")
+    _plot_forest(adjusted, reference, OUT / f"forest_att_{model}.png")
+
+    placebo = placebo_re75(observational, n_boot, model, seed + 100)
+    placebo.to_csv(OUT / f"placebo_re75_{model}.csv", index=False)
+
+    summary = {
+        "modele_score": model,
+        "bootstrap_repetitions": n_boot,
+        "reference_experimentale_nsw": reference,
+        "recouvrement": overlap,
+        "att_observationnels": adjusted.reset_index().to_dict(orient="records"),
+        "placebo_re75": placebo.to_dict(orient="records"),
+        "interpretation": {
+            "support": "Les témoins hors de l'étendue du score des traités sont exclus ; les traités définissent la population cible de l'ATT.",
+            "equilibre": "Un |SMD| inférieur à 0,1 est une règle diagnostique usuelle, pas une preuve d'absence de confusion non observée.",
+            "ess": "Une ESS faible signale que les poids concentrent l'information sur peu de témoins et rendent l'estimation instable.",
+            "aipw": "La double robustesse vaut sous ignorabilité et positivité : l'estimateur est consistant si le modèle d'issue ou le score est correctement spécifié.",
+            "placebo": "Un effet placebo non nul fragilise la stratégie d'identification ; un effet nul ne prouve pas l'ignorabilité.",
+        },
+    }
+    (OUT / f"resume_r2_{model}.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bootstrap", type=int, default=200)
+    parser.add_argument("--modele", choices=("logit", "gbm"), default="logit")
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+    result = produire_resultats(args.bootstrap, args.modele, args.seed)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
