@@ -81,3 +81,45 @@ def test_q6_placebo_outcome_is_pre_treatment_and_excluded_from_ps():
     assert "re75" not in matrix.columns
     assert "u75" not in matrix.columns
     assert {"re74", "u74", "age"} <= set(matrix.columns)
+
+
+def test_q5_all_four_att_estimators_recover_constant_effect_with_known_score():
+    rng = np.random.default_rng(20261208)
+    n = 6000
+    x = rng.normal(size=n)
+    e = cp.expit(-0.2 + 0.8 * x)
+    treatment = rng.binomial(1, e)
+    outcome = 900 + 1700 * treatment + 650 * x + rng.normal(0, 250, n)
+    frame = pd.DataFrame({column: np.zeros(n) for column in cp.COVARIABLES})
+    frame["age"] = x
+    frame["treat"] = treatment
+    frame["re78"] = outcome
+
+    estimates = {
+        "g_computation": cp.att_regression(frame),
+        "ipw": cp.att_ipw(frame, e),
+        "appariement": cp.att_appariement(frame, e),
+        "aipw": cp.att_aipw(frame, e),
+    }
+    # Le test porte sur un effet constant connu ; une tolérance large évite
+    # de transformer l'aléa Monte-Carlo en test de précision artificielle.
+    assert estimates["g_computation"] == pytest.approx(1700, abs=100)
+    assert estimates["ipw"] == pytest.approx(1700, abs=120)
+    assert estimates["appariement"] == pytest.approx(1700, abs=180)
+    assert estimates["aipw"] == pytest.approx(1700, abs=120)
+
+
+def test_q6_placebo_aipw_is_near_zero_when_pre_treatment_outcome_has_no_effect():
+    rng = np.random.default_rng(20261209)
+    n = 5000
+    x = rng.normal(size=n)
+    e = cp.expit(0.3 + 0.7 * x)
+    treatment = rng.binomial(1, e)
+    # re75 précède le traitement : aucune composante T dans l'équation.
+    re75 = 600 + 500 * x + rng.normal(0, 180, n)
+    frame = pd.DataFrame({column: np.zeros(n) for column in cp.COVARIABLES})
+    frame["age"] = x
+    frame["treat"] = treatment
+    frame["re75"] = re75
+    estimate = cp.att_aipw(frame, e, resultat="re75", placebo=True)
+    assert estimate == pytest.approx(0, abs=35)
