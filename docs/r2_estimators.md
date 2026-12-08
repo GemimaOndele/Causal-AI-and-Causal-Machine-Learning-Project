@@ -4,7 +4,7 @@ Cette contribution complète la branche `R2-causal-estimators` à partir de l'é
 
 ## Q4 — Score de propension, support commun et équilibre
 
-- Le score est estimé par régression logistique ou gradient boosting avec `cp.score_propension`.
+- Le score est estimé par régression logistique ou gradient boosting avec `cp.score_propension`. Les distributions traités/témoins sont tracées sur l'échelle logit, comme demandé dans l'énoncé.
 - Le support est défini par l'intervalle observé du score chez les traités. On conserve tous les traités et uniquement les témoins situés dans cet intervalle : l'ATT cible les traités, et l'exclusion de traités changerait la population cible.
 - Les poids ATT sont (1) pour les traités et (e(X)/(1-e(X))) pour les témoins, normalisés pour que leur somme soit égale au nombre de traités.
 - Le love plot compare les SMD avant et après pondération. (|SMD|<0,1) est un seuil diagnostique pratique, pas un test de significativité ni une preuve d'absence de confusion non observée.
@@ -19,7 +19,7 @@ Les quatre estimateurs sont calculés sur l'échantillon NSW traité + CPS, apr�
 3. **Appariement** : un plus proche voisin avec remise sur le logit du score de propension.
 4. **AIPW** : combiner le modèle d'issue et le score de propension. Sous positivité et ignorabilité conditionnelle, il est consistant si au moins l'un des deux modèles de nuisance est correctement spécifié.
 
-Les intervalles sont obtenus par bootstrap stratifié par traitement. À chaque réplication, le pipeline réestime le score, redéfinit le support et recalcule les poids : réutiliser le score initial sous-estimerait l'incertitude. La référence expérimentale est la différence de moyennes NSW (IC de Welch).
+Les intervalles sont obtenus par bootstrap stratifié par traitement. À chaque réplication, le pipeline réestime le score, redéfinit le support et recalcule les poids : réutiliser le score initial sous-estimerait l'incertitude. Le forest plot inclut les sept lignes demandées : comparaison naïve NSW/CPS, MCO simple sur l'échantillon observationnel, quatre estimateurs ATT et référence expérimentale NSW. Les deux premières comparaisons ont leurs IC respectifs (Welch pour la naïve, HC3 pour le MCO) ; les quatre ATT ont des IC bootstrap. La référence expérimentale est la différence de moyennes NSW (IC de Welch).
 
 ## Q6 — Placebo sur le revenu de 1975
 
