@@ -45,9 +45,9 @@ jobs:
           print("Hillstrom", hill.shape, hill.segment.value_counts().to_dict())
           PY
       - name: Exécuter Q4-Q6 sur les vraies données — logit
-        run: python scripts/r2_estimators.py --bootstrap 20 --modele logit
+        run: python scripts/r2_estimators.py --bootstrap 200 --modele logit
       - name: Exécuter Q4-Q6 sur les vraies données — gradient boosting
-        run: python scripts/r2_estimators.py --bootstrap 20 --modele gbm
+        run: python scripts/r2_estimators.py --bootstrap 200 --modele gbm
       - name: Archiver les résultats R2 (sans les CSV bruts)
         uses: actions/upload-artifact@v4
         with:
