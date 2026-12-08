@@ -1,12 +1,12 @@
-# Résultats réels R2 — première exécution et interprétation
+# Résultats réels R2 — validation sur données NSW/CPS
 
-Source : exécution GitHub Actions `real-data-r2`, artefact `r2-real-data-results`, commit de la branche R2.
-Les fichiers ont été téléchargés par `scripts/recuperer_donnees.py` puis chargés par `projet_causal.py`.
-Audit : NSW 445 (185 traités, 260 contrôles), CPS 15 992 contrôles, Hillstrom 64 000 (21 307 Mens, 21 387 Womens, 21 306 No E-Mail), aucun manquant dans les colonnes contrôlées.
+**Exécution validée :** GitHub Actions, workflow « Tests scientifiques », run [48160879604](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/48160879604), commit `7a4cd7e5fc8d634eb9383b5cd5a43403183b2e17`.
 
-> **Précaution statistique.** Les chiffres ci-dessous proviennent d'une première exécution avec seulement 20 réplications bootstrap (temps CI). Ils sont utiles pour diagnostiquer et rédiger une première interprétation, mais les IC sont provisoires. La CI est maintenant configurée à 200 réplications pour produire les IC de rendu.
+Les deux jobs sont passés : tests automatisés `test_socle.py` et `test_r2_estimators.py`, puis exécution de Q4–Q6 sur les données réelles avec les modèles logit et gradient boosting. Chaque tableau ATT/placebo utilise **200 réplications bootstrap stratifiées**, avec réestimation du score de propension et du support à chaque réplication. L'artefact `r2-real-data-results` contient les CSV, JSON et figures produits.
 
-## Q4 — Support et équilibre
+Audit des données : NSW 445 observations (185 traités, 260 témoins randomisés), CPS 15 992 témoins, Hillstrom 64 000 clients (21 307 Mens, 21 387 Womens, 21 306 No E-Mail). Aucun manquant dans les colonnes auditées. Les données brutes ne sont pas ajoutées au dépôt.
+
+## Q4 — Score de propension, support commun et équilibre
 
 | Diagnostic | Logit | Gradient boosting |
 |---|---:|---:|
@@ -16,53 +16,66 @@ Audit : NSW 445 (185 traités, 260 contrôles), CPS 15 992 contrôles, Hillstrom
 | Max. `|SMD|` avant pondération | 2,428 | 2,428 |
 | Max. `|SMD|` après pondération | 0,1024 | 0,0960 |
 
-Le gradient boosting passe le seuil diagnostique de 0,1 pour toutes les covariables mesurées ; le logit le manque légèrement pour l'âge (`|SMD|=0,1024`). Le GBM réduit davantage le déséquilibre maximal mais retient moins de témoins et son ESS est plus faible : ses poids concentrent davantage l'information sur un petit nombre de contrôles. Cela doit être discuté comme un compromis équilibre/variance, pas comme une victoire automatique du GBM.
+Le support est défini par l'étendue du score chez les traités : tous les traités sont conservés et les témoins situés hors de cette étendue sont retirés. Cette règle préserve la population cible de l'ATT. Après pondération ATT, le GBM passe le seuil diagnostique usuel de 0,1 pour le déséquilibre maximal (0,096), tandis que le logit le dépasse légèrement (0,1024). Le GBM améliore donc l'équilibre mesuré, mais ne conserve que 2 730 témoins et son ESS est de 71,1, contre 106,2 pour le logit. Ce compromis indique une pondération plus concentrée et une précision potentiellement plus fragile. Le seuil `|SMD| < 0,1` est un diagnostic sur les covariables observées, pas une preuve d'absence de confusion non observée.
 
-## Q5 — ATT sur re78
+## Q5 — ATT sur le revenu de 1978 (`re78`)
 
-Référence expérimentale NSW : **1 794 $**, IC Welch 95 % **[474 ; 3 115]** (185 traités, 260 contrôles).
+Référence expérimentale NSW : **1 794 $**, IC de Welch à 95 % **[474 ; 3 115]** (185 traités, 260 témoins).
 
-Comparaison naïve NSW traité vs CPS : **−8 498 $**, IC 95 % **[−9 648 ; −7 347]**. La comparaison brute est donc très fortement biaisée par la sélection des témoins CPS. Le MCO simple `re78 ~ treat` est identique au contraste brut, ce qui est attendu sans covariables.
+Comparaison naïve NSW traité vs CPS : **−8 498 $**, IC de Welch à 95 % **[−9 648 ; −7 347]**. Le MCO simple `re78 ~ treat` donne également −8 498 $ (IC HC3 **[−9 644 ; −7 351]**) : sans covariables, il reproduit le contraste brut.
 
-| Modèle de score | Estimateur | ATT ($) | IC bootstrap 95 % provisoire |
-|---|---|---:|---:|
-| Logit | G-computation | 1 600 | [685 ; 2 746] |
-| Logit | IPW | 1 604 | [78 ; 3 534] |
-| Logit | Appariement | 1 339 | [212 ; 3 125] |
-| Logit | AIPW | 1 388 | [180 ; 3 660] |
-| GBM | G-computation | 1 652 | [778 ; 2 969] |
-| GBM | IPW | 1 794 | [764 ; 3 183] |
-| GBM | Appariement | 1 509 | [294 ; 4 540] |
-| GBM | AIPW | 1 541 | [321 ; 3 929] |
+| Score | Estimateur | ATT ($) | IC bootstrap 95 % | SE bootstrap ($) |
+|---|---|---:|---:|---:|
+| Logit | G-computation | 1 600 | [135 ; 2 863] | 680 |
+| Logit | IPW | 1 604 | [−89 ; 3 092] | 823 |
+| Logit | Appariement | 1 339 | [−244 ; 3 406] | 1 029 |
+| Logit | AIPW | 1 388 | [−21 ; 2 945] | 811 |
+| GBM | G-computation | 1 652 | [119 ; 2 939] | 710 |
+| GBM | IPW | 1 794 | [500 ; 3 504] | 811 |
+| GBM | Appariement | 1 509 | [244 ; 4 665] | 1 173 |
+| GBM | AIPW | 1 541 | [301 ; 3 026] | 762 |
 
-Les estimations ponctuelles observationnelles sont proches de la référence expérimentale, et les IC bootstrap provisoires contiennent la référence pour les quatre méthodes et les deux scores. G-computation est la plus précise dans cette première exécution pour chacun des deux scores (plus petit SE rapporté) ; l'appariement GBM est la moins précise. Ce rapprochement ne prouve pas l'ignorabilité : les facteurs non observés peuvent encore biaiser les résultats.
+Les huit intervalles bootstrap contiennent la référence expérimentale de 1 794 $. Les estimations ponctuelles corrigées se situent entre 1 339 $ et 1 794 $ avec le logit, et entre 1 509 $ et 1 794 $ avec le GBM. La g-computation a le plus petit SE parmi les estimateurs testés pour les deux scores ; l'appariement GBM a le plus grand. L'AIPW est doublement robuste au sens suivant : sous positivité et ignorabilité conditionnelle, il est consistant si le modèle d'issue des témoins ou le score de propension est correctement spécifié. La proximité des estimations avec l'essai ne démontre toutefois pas l'ignorabilité : des facteurs non observés peuvent encore biaiser ou compenser les biais.
 
-## Q6 — Placebo re75
+## Q6 — Placebo sur le revenu de 1975 (`re75`)
 
-| Échantillon | Méthode | Effet placebo ($) | IC bootstrap 95 % provisoire |
-|---|---|---:|---:|
-| NSW traités vs CPS — logit | IPW | −1 437 | [−2 339 ; −692] |
-| NSW traités vs CPS — logit | AIPW | −1 540 | [−2 741 ; −820] |
-| NSW traités vs CPS — GBM | IPW | −1 014 | [−1 599 ; −358] |
-| NSW traités vs CPS — GBM | AIPW | −1 262 | [−1 865 ; −855] |
-| NSW randomisé | IPW | 265 | [−138 ; 648] |
-| NSW randomisé | AIPW | 182 | [−167 ; 459] |
-| NSW randomisé | Différence brute | 265 | [−335 ; 865] |
+`re75` est mesuré avant le programme. Il est donc utilisé comme résultat placebo, en excluant `re75` et `u75` de l'ajustement. Seules les covariables pré-1975 sont utilisées. Les IC ci-dessous sont bootstrap percentile à 95 % (200 réplications).
 
-Le placebo observationnel est nettement différent de zéro avec les deux modèles : le dispositif NSW traité + CPS ne reproduit pas l'assignation aléatoire sur un résultat pré-traitement. C'est un avertissement empirique important contre une interprétation causale trop confiante, même si les ATT sur re78 sont proches de l'essai. Dans l'essai randomisé, les trois IC placebo contiennent zéro, ce qui est cohérent avec l'assignation aléatoire. Le placebo ne prouve pas à lui seul quelle variable omise cause le biais, mais il met en évidence que l'ajustement observé n'élimine pas toute la sélection.
+| Échantillon | Score | Méthode | Effet placebo ($) | IC bootstrap 95 % |
+|---|---|---|---:|---:|
+| NSW traités vs CPS | Logit | IPW | −1 437 | [−2 372 ; −556] |
+| NSW traités vs CPS | Logit | AIPW | −1 540 | [−2 839 ; −697] |
+| NSW traités vs CPS | GBM | IPW | −1 014 | [−1 744 ; −157] |
+| NSW traités vs CPS | GBM | AIPW | −1 262 | [−1 785 ; −696] |
+| NSW randomisé | Probabilité connue 185/445 | IPW | 265 | [−232 ; 747] |
+| NSW randomisé | Probabilité connue 185/445 | AIPW | 182 | [−237 ; 647] |
+| NSW randomisé | Différence brute | — | 265 | [−335 ; 865] |
 
-## Réponses Q4–Q6 à intégrer (version fondée sur les sorties provisoires)
+Dans la comparaison observationnelle NSW traité + CPS, les quatre IC placebo excluent zéro : les estimateurs détectent une différence préexistante sur `re75`, que le programme ne peut pas avoir causée. Cela révèle une sélection résiduelle et fragilise l'interprétation causale de la comparaison CPS, malgré la proximité des ATT sur `re78` avec la référence expérimentale. Dans l'essai randomisé, les trois IC placebo contiennent zéro, ce qui est cohérent avec l'assignation aléatoire. Le placebo ne permet pas d'identifier à lui seul la source du biais et un placebo nul ne prouverait pas l'ignorabilité.
 
-**Q4.** On restreint les témoins seulement car l'ATT porte sur les bénéficiaires NSW : exclure des traités changerait la population cible. Après pondération, le GBM ramène le déséquilibre maximal à 0,096, sous le seuil usuel de 0,1, tandis que le logit reste légèrement au-dessus (0,102 pour l'âge). En contrepartie, le GBM ne conserve que 2 730 témoins et son ESS est de 71 ; le logit a une ESS de 106. L'ESS faible signale une information effective concentrée et donc une incertitude potentiellement importante.
+## Réponses Q4–Q6 prêtes à intégrer
 
-**Q5.** La référence expérimentale est de 1 794 $ (IC 95 % [474 ; 3 115]), alors que la comparaison naïve donne −8 498 $, ce qui illustre le biais de sélection CPS. Les quatre estimateurs corrigés donnent des points entre 1 339 $ et 1 794 $ avec le logit, et entre 1 509 $ et 1 794 $ avec le GBM ; leurs IC provisoires contiennent la référence. La g-computation est la plus précise dans cette première exécution, l'appariement GBM la moins précise. L'AIPW est doublement robuste sous positivité et ignorabilité conditionnelle si au moins le modèle d'issue ou le score est correctement spécifié ; la proximité de l'essai ne prouve pas l'ignorabilité.
+**Q4 —** On restreint uniquement les témoins parce que l'ATT vise les bénéficiaires NSW : retirer des traités modifierait la population cible. Après pondération, le GBM atteint un déséquilibre maximal de 0,096, sous le seuil usuel de 0,1, contre 0,1024 pour le logit. En contrepartie, il ne conserve que 2 730 témoins et son ESS est de 71,1, contre 106,2 pour le logit. L'ESS faible indique que l'information est concentrée sur relativement peu de témoins. Le seuil SMD et l'ESS évaluent les covariables observées et la concentration des poids, pas les facteurs non mesurés.
 
-**Q6.** Le placebo utilise re75, mesuré avant le programme, sans inclure re75 ni u75 dans l'ajustement. Dans NSW traité vs CPS, IPW et AIPW produisent des placebos négatifs dont les IC provisoires excluent zéro (environ −1 014 à −1 540 $ selon le score et la méthode). Dans l'essai randomisé, les placebos IPW, AIPW et différence brute ont tous des IC contenant zéro. Ce contraste révèle une sélection résiduelle dans la comparaison CPS et fragilise l'hypothèse d'identification observationnelle. Pour un décideur public, les résultats corrigés sur re78 sont encourageants mais ne suffisent pas à justifier une généralisation sans réserve : il faut présenter l'incertitude et le biais détecté par le placebo.
+**Q5 —** L'essai NSW estime un ATT de 1 794 $ (IC 95 % [474 ; 3 115]), alors que la comparaison naïve avec CPS donne −8 498 $. Après ajustement, les quatre estimateurs produisent des points entre 1 339 $ et 1 794 $ avec le logit et entre 1 509 $ et 1 794 $ avec le GBM ; les huit IC bootstrap contiennent la référence expérimentale. La g-computation est la plus précise selon le SE bootstrap, tandis que l'appariement GBM est le moins précis. L'AIPW est doublement robuste sous positivité et ignorabilité conditionnelle si au moins l'un des deux modèles de nuisance est correctement spécifié. Retrouver la référence ne prouve pas l'ignorabilité.
 
-## Sources et limites
+**Q6 —** Le placebo prend `re75` comme résultat et exclut `re75` et `u75` des covariables. Dans NSW traité vs CPS, les placebos IPW/AIPW sont négatifs (de −1 014 $ à −1 540 $) et leurs IC à 95 % excluent zéro : l'ajustement ne supprime donc pas toute la sélection. Dans l'essai randomisé, les IC IPW, AIPW et différence brute contiennent zéro, comme attendu sous randomisation. Pour le décideur public, les résultats corrigés sur `re78` sont compatibles avec un effet positif, mais le placebo observationnel interdit de présenter l'analyse CPS comme une identification causale définitivement établie. La référence expérimentale reste l'argument le plus solide.
 
-- Consignes : `enonce_projet.pdf`, questions Q4, Q5 et Q6.
-- Données : URLs, empreintes SHA-256, schémas et effectifs dans `docs/audit_donnees.json`.
-- Les CSV bruts ne sont pas ajoutés au dépôt.
-- La source OneDrive fournie dans la conversation ne contient pas l'URL de partage (le fichier transmis ne contient que le texte « one drive »). L'alignement avec un kit privé enseignant reste donc à faire dès que son URL SharePoint exacte est disponible.
-- La reconstruction du socle Python est indépendante du kit enseignant original ; la compatibilité avec celui-ci n'est pas certifiée.
+## Figures et reproduction
+
+Les figures générées sont : `support_logit.png`, `support_gbm.png`, `love_plot_logit.png`, `love_plot_gbm.png`, `forest_att_logit.png` et `forest_att_gbm.png`. Les tableaux et résumés correspondants sont dans `results/R2/` dans l'artefact CI.
+
+Reproduction depuis la racine du dépôt :
+
+```bash
+python scripts/r2_estimators.py --bootstrap 200 --modele logit
+python scripts/r2_estimators.py --bootstrap 200 --modele gbm
+python -m pytest -q test_socle.py test_r2_estimators.py
+```
+
+## Limites à conserver dans le rendu
+
+- Le socle `projet_causal.py` est une reconstruction indépendante car le kit original du professeur et ses tests ne sont pas disponibles dans le dépôt ; la compatibilité avec ce kit n'est pas certifiée.
+- La validité causale observationnelle dépend de l'ignorabilité conditionnelle et de la positivité ; la motivation et les capacités ne sont pas mesurées dans ces données.
+- Le nombre de réplications bootstrap (200) permet la validation reproductible demandée, mais les quantiles restent soumis à une erreur Monte-Carlo ; ne pas surinterpréter de petites différences entre estimateurs.
+- Les données brutes ne sont pas redistribuées dans le dépôt. L'artefact CI contient les résultats dérivés et l'audit, pas les CSV bruts.
