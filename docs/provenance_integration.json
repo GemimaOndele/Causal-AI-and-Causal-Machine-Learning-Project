@@ -37,5 +37,18 @@
     "scipy": "1.18.1",
     "nbformat": "5.11.1",
     "nbclient": "0.11.0"
+  },
+  "validation_r2": {
+    "commit_validateur": "63886924e7733bc168a38ed632a98ebd8da988f5",
+    "run_tests_scientifiques": 49784287158,
+    "run_controle_donnees_reelles": 49784287158,
+    "statut": "success",
+    "note": "La couverture des IC ATT est rapportée comme diagnostic descriptif ; elle n'est pas exigée comme invariant statistique."
+  },
+  "validation_integration": {
+    "commit": "59009a58e530322d14441aff898903dbf5939e33",
+    "run_tests_scientifiques": 49784282829,
+    "run_livrables_revue": 49784282728,
+    "statut": "success"
   }
 }

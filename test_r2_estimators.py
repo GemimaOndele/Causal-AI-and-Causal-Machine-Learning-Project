@@ -21,6 +21,17 @@ def _toy_frame(n=800, seed=31):
     return frame, propensity
 
 
+def test_reference_coverage_is_a_diagnostic_not_a_validity_invariant():
+    # Un IC peut manquer la valeur de référence sans être mal formé.
+    from scripts.validate_r2_results import count_reference_coverage
+
+    att = pd.DataFrame({
+        "ic_bas": [0.0, 2.0, 4.0, 5.0],
+        "ic_haut": [2.0, 4.0, 6.0, 7.0],
+    })
+    assert count_reference_coverage(att, 3.0) == 1
+
+
 def test_q4_support_restricts_only_controls_and_reports_ess():
     df = pd.DataFrame({"treat": [1, 1, 1, 0, 0, 0],
                        "age": [20, 30, 40, 10, 25, 50]})
