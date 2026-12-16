@@ -36,7 +36,7 @@
       0.8928170315234872
     ],
     "borne_score_temoin_initial": [
-      0.000001,
+      1e-06,
       0.8898430920116899
     ],
     "borne_score_temoin_retenu": [
@@ -44,10 +44,10 @@
       0.8898430920116899
     ],
     "ess_temoin_pondere": 106.1975882036508,
-    "max_abs_smd_apres": 0.08878921093754537,
-    "seuil_equilibre": 0.1,
     "max_abs_smd_initial": 2.4277468150409307,
-    "max_abs_smd_apres_support": 2.1410783715290824
+    "max_abs_smd_apres_support": 2.1410783715290824,
+    "max_abs_smd_apres": 0.08878921093754537,
+    "seuil_equilibre": 0.1
   },
   "att_observationnels": [
     {
@@ -90,11 +90,11 @@
       "effet": -1437.348476530303,
       "ic_bas": -2371.5759658210477,
       "ic_haut": -556.2867660429313,
-      "n_bootstrap": 200,
+      "n_bootstrap": 200.0,
       "se": 483.6975577339705,
-      "ddl": null,
-      "n1": null,
-      "n0": null
+      "ddl": NaN,
+      "n1": NaN,
+      "n0": NaN
     },
     {
       "echantillon": "NSW_traités_vs_CPS",
@@ -102,11 +102,11 @@
       "effet": -1539.7229293149896,
       "ic_bas": -2838.8312042720936,
       "ic_haut": -696.8752672406054,
-      "n_bootstrap": 200,
+      "n_bootstrap": 200.0,
       "se": 595.2733351820204,
-      "ddl": null,
-      "n1": null,
-      "n0": null
+      "ddl": NaN,
+      "n1": NaN,
+      "n0": NaN
     },
     {
       "echantillon": "NSW_randomise",
@@ -114,11 +114,11 @@
       "effet": 265.1462985286596,
       "ic_bas": -232.32971496268772,
       "ic_haut": 746.9377896301761,
-      "n_bootstrap": 200,
+      "n_bootstrap": 200.0,
       "se": 288.28903028334247,
-      "ddl": null,
-      "n1": null,
-      "n0": null
+      "ddl": NaN,
+      "n1": NaN,
+      "n0": NaN
     },
     {
       "echantillon": "NSW_randomise",
@@ -126,11 +126,11 @@
       "effet": 182.34106627807085,
       "ic_bas": -236.94203229727373,
       "ic_haut": 646.6264697784959,
-      "n_bootstrap": 200,
+      "n_bootstrap": 200.0,
       "se": 232.61841606213068,
-      "ddl": null,
-      "n1": null,
-      "n0": null
+      "ddl": NaN,
+      "n1": NaN,
+      "n0": NaN
     },
     {
       "echantillon": "NSW_randomise",
@@ -138,11 +138,11 @@
       "effet": 265.1462985286594,
       "ic_bas": -334.6031845761213,
       "ic_haut": 864.89578163344,
-      "n_bootstrap": null,
+      "n_bootstrap": NaN,
       "se": 305.0442835509914,
       "ddl": 387.4075995122216,
-      "n1": 185,
-      "n0": 260
+      "n1": 185.0,
+      "n0": 260.0
     }
   ],
   "interpretation": {

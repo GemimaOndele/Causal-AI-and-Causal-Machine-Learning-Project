@@ -1,6 +1,6 @@
 """Contrôler et préparer le dossier de revue sans présumer les validations d'auteur."""
 from pathlib import Path
-import argparse,hashlib,json,subprocess,zipfile
+import argparse,base64,hashlib,json,subprocess,zipfile
 import fitz
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -29,6 +29,17 @@ def controler(emballer=False):
     cells=[c for c in nb['cells'] if c['cell_type']=='code']
     assert cells and all(c['execution_count'] is not None for c in cells)
     assert not any(o['output_type']=='error' for c in cells for o in c['outputs'])
+    assert str(provenance['artefact_r2']['run']) in nb['metadata']['integration']['r2'], 'Référence R2 du notebook différente du manifeste.'
+    embedded=set()
+    for cell in cells:
+        for output in cell['outputs']:
+            encoded=output.get('data',{}).get('image/png')
+            if encoded:
+                if isinstance(encoded,list):encoded=''.join(encoded)
+                embedded.add(sha(base64.b64decode(encoded)))
+    images_r2={path:digest for path,digest in provenance['artefact_r2']['sha256_resultats'].items() if path.endswith('.png')}
+    for path,digest in images_r2.items():
+        assert digest in embedded,f'Figure R2 absente ou périmée dans le notebook : {path}'
     pages={}
     for name in ['synthese_une_page_pour_revue.pdf','rapport_collectif_pour_revue.pdf']:
         with fitz.open(OUT/'pdf'/name) as doc:
@@ -41,7 +52,7 @@ def controler(emballer=False):
                     assert block[0]>=0 and block[1]>=0 and block[2]<=page.rect.width+.1 and block[3]<=page.rect.height+.1,f'Texte hors page : {name}'
             pages[name]=len(doc)
     report={'statut':'POUR REVUE — NON VALIDÉ POUR REMISE','r1_coherence':True,'r2_artefact_sha256':True,
-            'notebook_cellules_executees':len(cells),'notebook_erreurs':0,'pages_pdf':pages,
+            'notebook_cellules_executees':len(cells),'notebook_erreurs':0,'images_r2_verifiees_dans_notebook':len(images_r2),'pages_pdf':pages,
             'validations_auteur':{'Aminata_R3':'attendue','Elias_R2':'attendue','Omar_R4':'attendue'},
             'relecture_R1':'attendue','approbation_collective':'attendue','kit_et_tests_originaux':'absents',
             'donnees_brutes_incluses':False,'remise_institutionnelle':'non attestée'}
