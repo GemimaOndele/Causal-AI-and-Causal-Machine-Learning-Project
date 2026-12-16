@@ -132,4 +132,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    finally:
+        # Toujours restaurer le régresseur partagé, même si une expérience échoue.
+        cp._reg = _REG_ORIGINAL
