@@ -45,11 +45,13 @@ Fichiers : `docs/r4_stabilite.json` et `results/R4/stabilite/`.
 | DR-learner | 4,7 à 5,1 | 54 à 58 % | 770 à 1 000 $ | 0,57 à 0,86 |
 | Règle métier | — | 55 % | 938 $ | 0,58 |
 
-Les écarts entre la PR #24 et la réexécution (par exemple 862 $ contre 763 $ pour T) sont de l'ordre de cette variabilité. Dans les 20 cas, la règle est en tête sur la validation interne et le meilleur apprenant dépasse la règle sur le test. Le S-learner est retenu en validation dans 15 cas sur 20.
+Les écarts entre la PR #24 et la réexécution (par exemple 862 $ contre 763 $ pour T) sont de l'ordre de cette variabilité. Le S-learner est retenu en validation dans 15 cas sur 20. Dans les 20 cas, la règle a un meilleur Qini que l'apprenant retenu sur la validation interne ; sur ce découpage, l'apprenant retenu, évalué une seule fois sur le test, dépasse ensuite la règle, mais sans écart significatif (IC des écarts contenant 0 pour la graine 42).
 
 **B. Sans arrêt précoce** : les résultats sont identiques pour les 20 graines (S 4,25 · T 4,91 · X 4,92 · DR 4,92 points ; T cible 60 % pour 969 $). Les conclusions ne changent pas.
 
-**C. Découpage 70/30 avec 10 graines différentes** : le meilleur apprenant ne bat la règle sur le test que **4 fois sur 10**, et la règle est en tête en validation 4 fois sur 10. La règle rapporte plus qu'« envoyer à tous » **10 fois sur 10**.
+**C. Découpage 70/30 avec 10 graines différentes** : l'apprenant retenu en validation, puis évalué une seule fois sur le test, ne bat la règle que **2 fois sur 10** (comparaison confirmatoire). Sur la validation, la règle fait mieux que l'apprenant retenu 4 fois sur 10.
+
+*Remarque méthodologique (revue d'Elias).* Le maximum des quatre Qini calculés sur le test (« enveloppe oracle ») dépasse la règle 4 fois sur 10 ; c'est un maximum après sélection sur le test, optimiste par construction. Il est conservé dans `docs/r4_stabilite.json` à titre descriptif seulement et ne fonde aucune conclusion. Le test reste strictement final : aucun hyperparamètre, seuil ou choix de modèle n'en est tiré. La règle rapporte plus qu'« envoyer à tous » **10 fois sur 10**.
 
 → **Q9 tient** : aucun apprenant ne bat la règle de façon démontrée, et cibler les acheteurs d'articles femmes est la décision robuste.
 

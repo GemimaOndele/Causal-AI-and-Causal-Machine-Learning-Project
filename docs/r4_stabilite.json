@@ -117,8 +117,9 @@
       "T-learner": 3,
       "X-learner": 2
     },
-    "Règle en tête en validation (part des runs)": 1.0,
-    "Meilleur apprenant > règle sur le test (part des runs)": 1.0,
+    "Règle > apprenant retenu en validation (part des runs)": 1.0,
+    "Apprenant retenu en validation > règle sur le test (part des runs, confirmatoire)": 1.0,
+    "Enveloppe oracle descriptive : max des 4 apprenants > règle sur le test (optimiste)": 1.0,
     "Règle > envoyer à tous (part des runs)": 1.0
   },
   "B_sans_arret_precoce": {
@@ -229,8 +230,9 @@
     "Apprenant retenu (validation)": {
       "S-learner": 20
     },
-    "Règle en tête en validation (part des runs)": 1.0,
-    "Meilleur apprenant > règle sur le test (part des runs)": 1.0,
+    "Règle > apprenant retenu en validation (part des runs)": 1.0,
+    "Apprenant retenu en validation > règle sur le test (part des runs, confirmatoire)": 1.0,
+    "Enveloppe oracle descriptive : max des 4 apprenants > règle sur le test (optimiste)": 1.0,
     "Règle > envoyer à tous (part des runs)": 1.0
   },
   "C_graine_decoupage": {
@@ -343,8 +345,9 @@
       "DR-learner": 3,
       "S-learner": 2
     },
-    "Règle en tête en validation (part des runs)": 0.4,
-    "Meilleur apprenant > règle sur le test (part des runs)": 0.4,
+    "Règle > apprenant retenu en validation (part des runs)": 0.4,
+    "Apprenant retenu en validation > règle sur le test (part des runs, confirmatoire)": 0.2,
+    "Enveloppe oracle descriptive : max des 4 apprenants > règle sur le test (optimiste)": 0.4,
     "Règle > envoyer à tous (part des runs)": 1.0
   }
 }
