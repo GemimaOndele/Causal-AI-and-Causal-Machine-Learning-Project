@@ -74,6 +74,7 @@ def diagnostics_recouvrement(df: pd.DataFrame, ps: np.ndarray) -> tuple[dict, pd
         "apres_support_non_pondere": before_weighting,
         "apres_pond_att": after,
     })
+    control_weights = weights[restricted["treat"].to_numpy() == 0]
     n_control_kept = int((restricted["treat"] == 0).sum())
     n_control_original = int(controls.sum())
     summary = {
@@ -88,7 +89,11 @@ def diagnostics_recouvrement(df: pd.DataFrame, ps: np.ndarray) -> tuple[dict, pd
             float(ps_restricted[restricted["treat"].to_numpy() == 0].min()),
             float(ps_restricted[restricted["treat"].to_numpy() == 0].max()),
         ],
-        "ess_temoin_pondere": cp.taille_effective(weights[restricted["treat"].to_numpy() == 0]),
+        "ess_temoin_pondere": cp.taille_effective(control_weights),
+        "ess_sur_temoin_retenu": float(cp.taille_effective(control_weights) / n_control_kept),
+        "poids_temoin_max": float(control_weights.max()),
+        "poids_temoin_p95": float(np.quantile(control_weights, 0.95)),
+        "part_poids_max_temoin": float(control_weights.max() / control_weights.sum()),
         "max_abs_smd_initial": float(smd_table["avant_restriction"].abs().max()),
         "max_abs_smd_apres_support": float(smd_table["apres_support_non_pondere"].abs().max()),
         "max_abs_smd_apres": float(smd_table["apres_pond_att"].abs().max()),
@@ -98,7 +103,6 @@ def diagnostics_recouvrement(df: pd.DataFrame, ps: np.ndarray) -> tuple[dict, pd
 
 
 def _bootstrap_att(df: pd.DataFrame, method: str, model: str, n_boot: int, seed: int) -> dict:
-    # pipeline_att réapprend le score ET le support sur chaque échantillon bootstrap.
     estimator = lambda sample: cp.pipeline_att(
         sample, methode=method, modele=model, resultat="re78"
     )
@@ -145,7 +149,6 @@ def placebo_re75(df: pd.DataFrame, n_boot: int = 200, model: str = "logit", seed
 
 def _plot_overlap(df: pd.DataFrame, ps: np.ndarray, path: Path, model: str) -> None:
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    # L'énoncé demande explicitement la représentation sur l'échelle logit.
     logits = logit(np.clip(ps, 1e-6, 1 - 1e-6))
     bins = np.linspace(np.quantile(logits, .005), np.quantile(logits, .995), 36)
     for arm, label in ((1, "NSW traités"), (0, "Témoins CPS")):
@@ -177,7 +180,6 @@ def _plot_love(smd: pd.DataFrame, path: Path) -> None:
 
 def _plot_forest(table: pd.DataFrame, naive: dict, ols: dict,
                  reference: dict, path: Path) -> None:
-    # Q5 exige explicitement naïf, MCO simple, les quatre ATT et la référence NSW.
     rows = [
         ("Naïf NSW vs CPS", naive),
         ("MCO simple", ols),
@@ -255,3 +257,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
