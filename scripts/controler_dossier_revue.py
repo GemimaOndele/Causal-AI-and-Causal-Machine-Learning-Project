@@ -68,6 +68,22 @@ def controler(emballer=False):
     csv_r4=list((ROOT/'results/R4').glob('*.csv'))
     for path in csv_r4:
         pd.testing.assert_frame_equal(pd.read_csv(path),pd.read_csv(ROOT/'results/integration/R4'/path.name),check_exact=False,rtol=1e-10,atol=1e-12)
+    import ast
+    r3nb=json.loads((ROOT/'notebooks/causal_ai_R3_aminata_Q7_Q9.ipynb').read_text(encoding='utf-8'))
+    r3cells=[c for c in r3nb['cells'] if c['cell_type']=='code']
+    for cell in r3cells:
+        ast.parse(''.join(cell['source']))
+        assert cell['execution_count'] is not None
+        assert not any(o['output_type']=='error' for o in cell['outputs'])
+    r3=json.loads((ROOT/'docs/reproduction_R3.json').read_text(encoding='utf-8'))
+    comparer_r4(r3['uplift_moyen_predit'],source_r4['uplift_moyen_predit'])
+    r3q=pd.read_csv(ROOT/'results/R3/qini_R3.csv').set_index('modele')
+    r4q=pd.read_csv(ROOT/'results/R4/qini.csv',index_col=0)
+    for name in ['S','T','X','DR']:
+        assert np.isclose(r3q.loc[name+'-Learner','coefficient_qini'],r4q.loc[name+'-learner','Qini test'],rtol=1e-10,atol=1e-12)
+    assert r3['split']['n_test']==12808
+    for path,digest in r3['csv_sha256'].items():
+        assert sha((ROOT/path).read_bytes().replace(b'\r\n',b'\n'))==digest, f'CSV R3 différent du manifeste : {path}'
     pages={}
     for name in ['synthese_une_page_pour_revue.pdf','rapport_collectif_pour_revue.pdf']:
         with fitz.open(OUT/'pdf'/name) as doc:
@@ -79,9 +95,9 @@ def controler(emballer=False):
                 for block in page.get_text('blocks'):
                     assert block[0]>=0 and block[1]>=0 and block[2]<=page.rect.width+.1 and block[3]<=page.rect.height+.1,f'Texte hors page : {name}'
             pages[name]=len(doc)
-    report={'statut':'POUR REVUE — NON VALIDÉ POUR REMISE','r1_coherence':True,'r2_artefact_sha256':True,'r2_validation_scientifique':True,'r4_validation_auteur_pr':27,'r4_reexecution_conforme':True,'r4_csv_compares':len(csv_r4),
+    report={'statut':'POUR REVUE — NON VALIDÉ POUR REMISE','r1_coherence':True,'r2_artefact_sha256':True,'r2_validation_scientifique':True,'r4_validation_auteur_pr':27,'r4_reexecution_conforme':True,'r4_csv_compares':len(csv_r4),'r3_notebook_execute':len(r3cells),'r3_r4_coherents':True,
             'notebook_cellules_executees':len(cells),'notebook_erreurs':0,'images_r2_verifiees_dans_notebook':len(images_r2),'pages_pdf':pages,
-            'validations_auteur':{'Aminata_R3':'attendue','Elias_R2':'attendue','Omar_R4':'validation auteur reçue dans la PR #27 ; revue collective attendue'},
+            'validations_auteur':{'Aminata_R3':'contribution PR #28 reproduite ; corrections et validation finale attendues','Elias_R2':'attendue','Omar_R4':'validation auteur reçue dans la PR #27 ; revue collective attendue'},
             'relecture_R1':'attendue','approbation_collective':'attendue','kit_et_tests_originaux':'absents',
             'donnees_brutes_incluses':False,'remise_institutionnelle':'non attestée'}
     (OUT/'controle_dossier_revue.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -90,9 +106,9 @@ def controler(emballer=False):
         paths=[]
         for path in tracked:
             if not path:continue
-            allowed=(path in ['README.md','.gitignore','projet_causal.py','test_socle.py','test_r2_estimators.py','integration_collective.ipynb','requirements.txt','requirements-livrables.txt','requirements-integration-pinned.txt']
-                     or path.startswith(('docs/','scripts/','results/R1/','results/R2/','results/R4/','results/integration/')))
-            if allowed and (ROOT/path).is_file():paths.append((path,ROOT/path))
+            allowed=(path in ['README.md','.gitignore','projet_causal.py','test_socle.py','test_r2_estimators.py','integration_collective.ipynb','notebooks/causal_ai_R3_aminata_Q7_Q9.ipynb','r4_uplift_evaluation.ipynb','reports/R3_synthese_Aminata.md','requirements.txt','requirements-livrables.txt','requirements-integration-pinned.txt']
+                     or path.startswith(('docs/','scripts/','results/R1/','results/R2/','results/R4/','results/R3/','results/integration/')))
+            if allowed and path!='results/R3/predictions_R3.csv' and (ROOT/path).is_file():paths.append((path,ROOT/path))
         paths += [('livrables/'+name,OUT/'pdf'/name) for name in pages]
         paths += [('controle_dossier_revue.json',OUT/'controle_dossier_revue.json')]
         hashes={name:sha(path.read_bytes()) for name,path in paths}

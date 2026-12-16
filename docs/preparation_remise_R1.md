@@ -3,7 +3,7 @@
 ## Éléments préparés
 
 - R1 : Q1–Q3, tableaux, DAG, références numériques et notebook exécuté.
-- Intégration : notebook collectif avec 16 cellules exécutées, résultats R2 tracés jusqu'à l'artefact à 200 réplications, résultats R4 actualisés et validés par Omar dans la PR #27, comparés à la nouvelle réexécution.
+- Intégration : notebook collectif avec cellules exécutées sans erreur, résultats R2 tracés jusqu'à l'artefact à 200 réplications, résultats R4 actualisés et validés par Omar dans la PR #27, comparés à la nouvelle réexécution.
 - Documents : synthèse d'une page et rapport pour revue ; génération portable Windows/Linux.
 - Oral R1 : texte de répétition et repères visuels dans `docs/notes_orales_R1.md`.
 - Qualité : script `scripts/controler_dossier_revue.py` vérifiant la cohérence R1/R2, les empreintes des résultats R2, les cellules exécutées et les PDF. Le workflow « Livrables de revue » contrôle aussi leur génération sur Linux.
@@ -26,7 +26,7 @@ Les résultats sont dans `output/pdf/`, le rapport de contrôle dans `output/con
 | Validation | Responsable | État |
 |---|---|---|
 | R2, SMD et incertitude de l'appariement | Elias | Attendue |
-| Contribution R3, Q7, S/T et split commun | Aminata | PR #28 déposée ; revue et intégration séparées attendues |
+| Contribution R3, Q7, S/T et split commun | Aminata | PR #28 corrigée, reproduite et intégrée ; corrections et validation finale attendues |
 | Stabilité numérique R4 et conclusions Q8–Q9 | Omar | Validation auteur reçue, PR #27 ; harmonisation R3 attendue |
 | Relecture croisée R1 | Autre membre de l'équipe | Attendue |
 | Accord sur notebook, synthèse et rapport | Équipe | Attendu |

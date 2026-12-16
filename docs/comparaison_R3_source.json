@@ -1,0 +1,196 @@
+{
+  "source_pr": 28,
+  "source_commit": "9ffef7564fd1fa26f68d236dd70930aa8fb31015",
+  "syntaxe_source": [
+    {
+      "cellule": 3,
+      "erreur": "unexpected character after line continuation character (<unknown>, line 13)"
+    }
+  ],
+  "comparaison_csv": [
+    {
+      "fichier": "calibration_R3.csv",
+      "lignes_source": 38,
+      "lignes_reexecution": 38,
+      "colonnes_source": [
+        "decile",
+        "n",
+        "predit",
+        "effet",
+        "se",
+        "modele"
+      ],
+      "colonnes_reexecution": [
+        "decile",
+        "n",
+        "predit",
+        "effet",
+        "ic_bas",
+        "ic_haut",
+        "se",
+        "ddl",
+        "n1",
+        "n0",
+        "modele"
+      ],
+      "ecarts": {
+        "decile": 0.0,
+        "n": 0.0,
+        "predit": 6.360680038230981e-11,
+        "effet": 9.963302999467516e-10,
+        "se": 9.912017005786478e-10
+      }
+    },
+    {
+      "fichier": "correlations_learners_R3.csv",
+      "lignes_source": 4,
+      "lignes_reexecution": 4,
+      "colonnes_source": [
+        "modele",
+        "S",
+        "T",
+        "X",
+        "DR"
+      ],
+      "colonnes_reexecution": [
+        "modele",
+        "S",
+        "T",
+        "X",
+        "DR"
+      ],
+      "ecarts": {
+        "S": 4.043230378547591e-05,
+        "T": 4.402118996515991e-05,
+        "X": 1.7864077637930187e-05,
+        "DR": 4.402118996515991e-05
+      }
+    },
+    {
+      "fichier": "cuped_R3.csv",
+      "lignes_source": 4,
+      "lignes_reexecution": 4,
+      "colonnes_source": [
+        "campagne",
+        "indicateur",
+        "theta",
+        "effet_cuped",
+        "ic_bas",
+        "ic_haut",
+        "reduction_variance_pct"
+      ],
+      "colonnes_reexecution": [
+        "campagne",
+        "indicateur",
+        "theta",
+        "effet_cuped",
+        "ic_bas",
+        "ic_haut",
+        "reduction_variance_pct"
+      ],
+      "ecarts": {
+        "theta": 2.4545433120480077e-07,
+        "effet_cuped": 9.619313106834504e-06,
+        "ic_bas": 3.975032955572111e-06,
+        "ic_haut": 4.736406741923105e-06,
+        "reduction_variance_pct": 4.7194404878381224e-05
+      }
+    },
+    {
+      "fichier": "effets_AB_R3.csv",
+      "lignes_source": 6,
+      "lignes_reexecution": 6,
+      "colonnes_source": [
+        "campagne",
+        "indicateur",
+        "effet",
+        "ic_bas",
+        "ic_haut"
+      ],
+      "colonnes_reexecution": [
+        "campagne",
+        "indicateur",
+        "effet",
+        "ic_bas",
+        "ic_haut"
+      ],
+      "ecarts": {
+        "effet": 4.993480384399805e-06,
+        "ic_bas": 3.493762080197804e-06,
+        "ic_haut": 4.579220665767991e-06
+      }
+    },
+    {
+      "fichier": "politique_R3.csv",
+      "lignes_source": 7,
+      "lignes_reexecution": 7,
+      "colonnes_source": [
+        "politique",
+        "part_ciblee",
+        "valeur_par_client",
+        "ic_bas",
+        "ic_haut",
+        "gain_100000"
+      ],
+      "colonnes_reexecution": [
+        "politique",
+        "part_ciblee",
+        "valeur_par_client",
+        "ic_bas",
+        "ic_haut",
+        "gain_100000"
+      ],
+      "ecarts": {
+        "part_ciblee": 4.6221138028101905e-11,
+        "valeur_par_client": 4.3847500283411556e-11,
+        "ic_bas": 4.772590005489019e-11,
+        "ic_haut": 4.563989984551764e-11,
+        "gain_100000": 4.758817340189125e-09
+      }
+    },
+    {
+      "fichier": "qini_R3.csv",
+      "lignes_source": 5,
+      "lignes_reexecution": 5,
+      "colonnes_source": [
+        "modele",
+        "coefficient_qini"
+      ],
+      "colonnes_reexecution": [
+        "modele",
+        "coefficient_qini"
+      ],
+      "ecarts": {
+        "coefficient_qini": 3.492770563000465e-06
+      }
+    },
+    {
+      "fichier": "uplift_par_profil_R3.csv",
+      "lignes_source": 2,
+      "lignes_reexecution": 2,
+      "colonnes_source": [
+        "profil",
+        "n",
+        "S_Learner",
+        "T_Learner",
+        "X_Learner",
+        "DR_Learner"
+      ],
+      "colonnes_reexecution": [
+        "profil",
+        "n",
+        "S_Learner",
+        "T_Learner",
+        "X_Learner",
+        "DR_Learner"
+      ],
+      "ecarts": {
+        "n": 0.0,
+        "S_Learner": 3.734428529952871e-08,
+        "T_Learner": 3.740648379935152e-08,
+        "X_Learner": 4.48979605022215e-08,
+        "DR_Learner": 4.573680299768679e-08
+      }
+    }
+  ]
+}

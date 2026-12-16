@@ -2,7 +2,7 @@
 
 **Exécution validée :** GitHub Actions, workflow « Tests scientifiques », run [49777549838](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49777549838), commit `585fb0378b0f8ca76599f5147e868627293646f3`.
 
-Les deux jobs sont passés : tests automatisés `test_socle.py` et `test_r2_estimators.py`, puis exécution de Q4–Q6 sur les données réelles avec les modèles logit et gradient boosting. Le contrôle automatique `scripts/validate_r2_results.py` vérifie les dix SMD à chaque étape, la cohérence CSV/JSON, les huit IC ATT, les placebos observationnels et randomisés. Chaque tableau ATT/placebo utilise **200 réplications bootstrap stratifiées**, avec réestimation du score de propension et du support à chaque réplication. L'artefact `r2-real-data-results` contient les CSV, JSON et figures produits.
+Les deux jobs sont passés : tests automatisés `test_socle.py` et `test_r2_estimators.py`, puis exécution de Q4–Q6 sur les données réelles avec les modèles logit et gradient boosting. Le contrôle automatique `scripts/validate_r2_results.py` vérifie les dix SMD à chaque étape, la cohérence CSV/JSON, les huit IC ATT, les placebos observationnels et randomisés. Les tableaux ATT et les placebos IPW/AIPW utilisent **200 réplications bootstrap stratifiées** ; score et support sont réestimés pour les estimateurs observationnels. La différence brute randomisée utilise un IC de Welch. L'artefact `r2-real-data-results` contient les CSV, JSON et figures produits.
 
 Audit des données : NSW 445 observations (185 traités, 260 témoins randomisés), CPS 15 992 témoins, Hillstrom 64 000 clients (21 307 Mens, 21 387 Womens, 21 306 No E-Mail). Aucun manquant dans les colonnes auditées. Les données brutes ne sont pas ajoutées au dépôt.
 
@@ -40,9 +40,9 @@ Les huit intervalles bootstrap calculés contiennent la référence expérimenta
 
 ## Q6 — Placebo sur le revenu de 1975 (`re75`)
 
-`re75` est mesuré avant le programme. Il est donc utilisé comme résultat placebo, en excluant `re75` et `u75` de l'ajustement. Seules les covariables pré-1975 sont utilisées. Les IC ci-dessous sont bootstrap percentile à 95 % (200 réplications).
+`re75` est mesuré avant le programme. Il est donc utilisé comme résultat placebo, en excluant `re75` et `u75` de l'ajustement. Seules les covariables pré-1975 sont utilisées. Les intervalles IPW et AIPW sont des IC percentile bootstrap stratifiés à 95 % (200 réplications). L’intervalle de la différence brute NSW randomisée est un IC de Welch à 95 %.
 
-| Échantillon | Score | Méthode | Effet placebo ($) | IC bootstrap 95 % |
+| Échantillon | Score | Méthode | Effet placebo ($) | IC 95 % (bootstrap IPW/AIPW, Welch brut) |
 |---|---|---|---:|---:|
 | NSW traités vs CPS | Logit | IPW | −1 437 | [−2 372 ; −556] |
 | NSW traités vs CPS | Logit | AIPW | −1 540 | [−2 839 ; −697] |
@@ -81,3 +81,5 @@ python scripts/validate_r2_results.py
 - La validité causale observationnelle dépend de l'ignorabilité conditionnelle et de la positivité ; la motivation et les capacités ne sont pas mesurées dans ces données.
 - Le nombre de réplications bootstrap (200) permet la validation reproductible demandée, mais les quantiles restent soumis à une erreur Monte-Carlo ; ne pas surinterpréter de petites différences entre estimateurs.
 - Les données brutes ne sont pas redistribuées dans le dépôt. L'artefact CI contient les résultats dérivés et l'audit, pas les CSV bruts.
+
+Précision sur les SMD : le dénominateur fixe est sqrt((s²_traités + s²_témoins)/2), moyenne équipondérée des variances de l’échantillon initial. Il s’agit de la convention SMD de diagnostic d’équilibre ; elle ne désigne pas le pooled SD pondéré par les degrés de liberté du Cohen d. Aucun recalcul n’est nécessaire pour ce changement de libellé.

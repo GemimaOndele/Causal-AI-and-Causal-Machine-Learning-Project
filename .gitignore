@@ -9,3 +9,6 @@ references_privees/
 *.zip
 .env
 output/
+
+# Prédictions individuelles : ne pas publier
+results/R3/predictions_R3.csv

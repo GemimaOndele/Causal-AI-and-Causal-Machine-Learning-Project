@@ -13,7 +13,7 @@ cells=[md('''# Former, puis cibler — intégration collective pour revue
 
 Gémima ONDELE POUROU · Yaye Aminata DIAGNE · Elias CREMINTER · Omar KRARTI
 
-État au 16 décembre 2026. **Cette version n'est pas le rendu validé.** R1, R2 et R4 sont préassemblés à partir des contributions disponibles. R3 est déposée dans la PR #28 et reste séparée, en attente de revue et de validation par Aminata. Aucune fusion dans dev/main ni remise institutionnelle n'est attestée.
+État au 16 décembre 2026. **Cette version n'est pas le rendu validé.** R1, R2 et R4 sont préassemblés à partir des contributions disponibles. R3 est intégrée depuis la PR #28 après correction technique et reproduction ; la relecture des corrections et la validation finale d’Aminata restent attendues. Aucune fusion dans dev/main ni remise institutionnelle n'est attestée.
 
 R1 est réexécuté ; R2 utilise les résultats du run GitHub Actions __RUN_R2__, calculés avec 200 réplications par méthode et par score. L'artefact est conservé dans `results/R2/` et sa provenance dans `docs/provenance_integration.json`. Le code permet le recalcul complet via `scripts/r2_estimators.py`. Les étapes R4 sont réexécutées sur le même split. Le kit Python original et ses tests restent absents.
 ''')]
@@ -47,25 +47,16 @@ responses=r2.split('## Réponses Q4–Q6 prêtes à intégrer')[1].split('## Fig
 cells.append(md('## Réponses Q4–Q6 reçues\n'+responses))
 cells.append(md('''### Réserve méthodologique pour la revue R2
 
-Le bootstrap d'appariement est conservé conformément à l'exercice, mais sa couverture ne doit pas être présentée comme garantie : le bootstrap usuel peut échouer pour l'appariement au plus proche voisin à nombre fixe de voisins (Abadie et Imbens, 2008, https://www.nber.org/papers/t0325). Les quantiles à 200 réplications ont aussi une erreur Monte-Carlo. Elias a corrigé les SMD : les trois étapes (échantillon initial, support restreint sans poids, pondération ATT) utilisent maintenant le dénominateur de référence initial. Les résultats restent à approuver par l'auteur et en revue croisée.'''))
-cells.append(md('''# R3 — Étape 7, éléments de départ à valider par Aminata
-
-Les calculs suivants réexécutent le socle déjà disponible. Ils ne constituent pas une contribution R3 remise ou approuvée. L'invitation d'Aminata est acceptée ; sa PR #28 reste à relire séparément ; elle doit confirmer Q7 et le split S/T commun avec R4.'''))
-cells.append(code('''hill=cp.charger_hillstrom()
-print('SRM :',cp.test_srm(hill))
-rows=[];cuped_rows=[]
-for arm in ['Mens E-Mail','Womens E-Mail']:
-    d=hill[hill.segment.isin([arm,'No E-Mail'])]
-    t=(d.segment==arm).astype(int).to_numpy()
-    for outcome in ['visit','conversion','spend']:
-        rows.append({'bras':arm,'resultat':outcome,**cp.difference_moyennes(d[outcome],t)})
-    for outcome in ['visit','spend']:
-        cuped_rows.append({'bras':arm,'resultat':outcome,**cp.cuped(d[outcome],t,d.history)})
-display(pd.DataFrame(rows));display(pd.DataFrame(cuped_rows))
-'''))
-cells.append(md('''## Q7 — validation R3 attendue
-
-Pour la revue séparée de la PR #28 : vérifier la conclusion SRM, comparer effets et IC pour chaque résultat, préciser la multiplicité et expliquer la faible réduction de variance CUPED par `history`. Confirmer la covariable prétraitement et le caractère approximatif des IC qui traitent le coefficient CUPED estimé comme fixé. Les chiffres ci-dessus sont disponibles pour cette rédaction ; aucun accord d'Aminata n'est présumé.'''))
+Le bootstrap d'appariement est conservé conformément à l'exercice, mais sa couverture ne doit pas être présentée comme garantie : le bootstrap usuel peut échouer pour l'appariement au plus proche voisin à nombre fixe de voisins (Abadie et Imbens, 2008, https://www.nber.org/papers/t0325). Les quantiles à 200 réplications ont aussi une erreur Monte-Carlo. Elias a corrigé les SMD : les trois étapes (échantillon initial, support restreint sans poids, pondération ATT) utilisent maintenant le dénominateur de référence initial. Les résultats restent à approuver par l'auteur et en revue croisée. Q6 : IC bootstrap pour IPW/AIPW, IC de Welch pour la différence brute NSW randomisée. Convention SMD : moyenne équipondérée des variances initiales, fixée aux trois étapes.'''))
+# Q7 provient désormais de la contribution R3 reproduite, pas du socle de départ.
+r3=nbf.read(ROOT/'notebooks/causal_ai_R3_aminata_Q7_Q9.ipynb',as_version=4)
+cells.append(md('# R3 — contribution Aminata, PR #28, corrections d’intégration à relire'))
+for c in copy.deepcopy(r3.cells):
+    if c.cell_type=='markdown' and c.source.startswith('## Q8'):break
+    cells.append(c)
+reponses_r3=next(c.source for c in r3.cells if c.cell_type=='markdown' and c.source.startswith('# Réponses rédigées'))
+cells.append(md(reponses_r3.split('## Q8')[0]))
+cells.append(md('Les S/T/X/DR de R3 ont été reproduits avec le même split et les mêmes modèles que R4 (docs/reproduction_R3.json). Les corrélations R3 sont de Pearson, celles de R4 de Spearman. Les tableaux de classement et la comparaison R3 à taux égal restent exploratoires ; la décision collective ci-dessous conserve la règle fixe R4. Les corrections restent à relire par Aminata.'))
 r4=nbf.read(ROOT/'r4_uplift_evaluation.ipynb',as_version=4)
 for c in copy.deepcopy(r4.cells):
     if c.cell_type=='markdown':
@@ -78,17 +69,18 @@ for c in copy.deepcopy(r4.cells):
 cells.append(md('''# Validation et remise encore attendues
 
 - R1/R2/R4 : revue croisée des réponses et chiffres avant approbation.
-- R3 : PR #28 d’Aminata à relire séparément, Q7 et validation S/T (invitation acceptée).
+- R3 : PR #28 intégrée : corrections, Q7 et harmonisation S/T à relire par Aminata.
 - Recalcul complet de R2 sur l'environnement final si les dépendances ou les estimateurs changent.
 - Vérification de la synthèse une page, de l'oral cinq minutes / trois diapositives et du rapport détaillé.
 - Kit original et tests pédagogiques : non retrouvés ; ne pas déclarer leur réussite.
 - Fusion après respect des protections, puis remise par l'équipe et conservation de sa preuve.
 '''))
-nb=nbf.v4.new_notebook(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3','language':'python'},'integration':{'date':'2026-12-16','statut':'pour revue','r2':'artefact __RUN_R2__ / 200 réplications','r3':'PR #28 déposée, non intégrée'}})
+nb=nbf.v4.new_notebook(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3','language':'python'},'integration':{'date':'2026-12-16','statut':'pour revue','r2':'artefact __RUN_R2__ / 200 réplications','r3':'PR #28 reproduite et intégrée ; corrections à relire'}})
 # Le générateur lit une seule référence de provenance pour toutes les mentions du run.
 for cell in nb.cells:
     cell.source=cell.source.replace('__RUN_R2__',run_r2)
 nb.metadata['integration']['r2']=f'artefact {run_r2} / 200 réplications'
+os.environ['IPYTHONDIR']=str(ROOT/'tmp/ipython');os.environ['JUPYTER_RUNTIME_DIR']=str(ROOT/'tmp/jupyter-runtime')
 km=KernelManager(kernel_name='python3');km.kernel_spec.argv[0]=sys.executable
 NotebookClient(nb,km=km,timeout=600,resources={'metadata':{'path':str(ROOT)}}).execute()
 nbf.write(nb,ROOT/'integration_collective.ipynb')

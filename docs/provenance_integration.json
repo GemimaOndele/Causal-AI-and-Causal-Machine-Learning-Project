@@ -28,7 +28,7 @@
     }
   },
   "tests": "21 passed (test_socle.py + test_r2_estimators.py; 14 FutureWarning non bloquants), run 49777549838",
-  "r3": "PR #28 déposée par Aminata ; contribution non intégrée, revue indépendante attendue",
+  "r3": "PR #28 reproduite et intégrée après corrections ; validation des corrections attendue",
   "environnement": {
     "numpy": "2.5.5",
     "pandas": "3.1.2",
@@ -57,5 +57,11 @@
     "auteur": "Omar KRARTI",
     "perimetre": "Q8–Q9 et chiffres reproductibles ; harmonisation R3 et revue collective attendues",
     "reglage": "early_stopping inchangé ; proposition conservée pour cette intégration, sans présumer un accord collectif"
+  },
+  "validation_r3": {
+    "pr": 28,
+    "source_commit": "9ffef7564fd1fa26f68d236dd70930aa8fb31015",
+    "preuve": "docs/reproduction_R3.json",
+    "decision": "Q7 et S/T reproduits ; Q9 exploratoire harmonisé avec la règle fixe R4 ; corrections à relire par Aminata"
   }
 }
