@@ -29,19 +29,51 @@ OUT = ROOT / "results" / "R2"
 METHODS = ("regression", "ipw", "appariement", "aipw")
 
 
+def _smd_reference(x: np.ndarray, treat: np.ndarray, weights: np.ndarray,
+                   reference_sd: float) -> float:
+    """SMD pondéré avec écart-type groupé de référence, fixé avant restriction."""
+    x = np.asarray(x, dtype=float)
+    treat = np.asarray(treat, dtype=int)
+    weights = np.asarray(weights, dtype=float)
+    if reference_sd == 0:
+        difference = np.average(x[treat == 1], weights=weights[treat == 1]) - np.average(
+            x[treat == 0], weights=weights[treat == 0]
+        )
+        return 0.0 if difference == 0 else float(np.copysign(np.inf, difference))
+    mean_t = np.average(x[treat == 1], weights=weights[treat == 1])
+    mean_c = np.average(x[treat == 0], weights=weights[treat == 0])
+    return float((mean_t - mean_c) / reference_sd)
+
+
 def diagnostics_recouvrement(df: pd.DataFrame, ps: np.ndarray) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
-    """Retourne les métriques de support, les données retenues et les SMD avant/après."""
+    """Retourne les métriques de support, données retenues et SMD à échelle fixe."""
     treated = df["treat"].to_numpy() == 1
     controls = ~treated
     restricted, ps_restricted = cp.restreindre_support(df, ps)
     weights = cp.poids_att(restricted["treat"], ps_restricted)
     covariates = [c for c in cp.COVARIABLES if c in df.columns]
-    before = {c: cp.smd(df[c], df["treat"]) for c in covariates}
-    after = {
-        c: cp.smd(restricted[c], restricted["treat"], weights)
+    reference_sd = {
+        c: np.sqrt((df.loc[treated, c].var(ddof=1) + df.loc[controls, c].var(ddof=1)) / 2)
         for c in covariates
     }
-    smd_table = pd.DataFrame({"avant": before, "apres_pond_att": after})
+    initial = {
+        c: _smd_reference(df[c], df["treat"], np.ones(len(df)), reference_sd[c])
+        for c in covariates
+    }
+    before_weighting = {
+        c: _smd_reference(restricted[c], restricted["treat"],
+                          np.ones(len(restricted)), reference_sd[c])
+        for c in covariates
+    }
+    after = {
+        c: _smd_reference(restricted[c], restricted["treat"], weights, reference_sd[c])
+        for c in covariates
+    }
+    smd_table = pd.DataFrame({
+        "avant_restriction": initial,
+        "apres_support_non_pondere": before_weighting,
+        "apres_pond_att": after,
+    })
     n_control_kept = int((restricted["treat"] == 0).sum())
     n_control_original = int(controls.sum())
     summary = {
@@ -57,7 +89,8 @@ def diagnostics_recouvrement(df: pd.DataFrame, ps: np.ndarray) -> tuple[dict, pd
             float(ps_restricted[restricted["treat"].to_numpy() == 0].max()),
         ],
         "ess_temoin_pondere": cp.taille_effective(weights[restricted["treat"].to_numpy() == 0]),
-        "max_abs_smd_avant": float(smd_table["avant"].abs().max()),
+        "max_abs_smd_initial": float(smd_table["avant_restriction"].abs().max()),
+        "max_abs_smd_apres_support": float(smd_table["apres_support_non_pondere"].abs().max()),
         "max_abs_smd_apres": float(smd_table["apres_pond_att"].abs().max()),
         "seuil_equilibre": 0.1,
     }
@@ -129,7 +162,8 @@ def _plot_overlap(df: pd.DataFrame, ps: np.ndarray, path: Path, model: str) -> N
 def _plot_love(smd: pd.DataFrame, path: Path) -> None:
     fig, ax = plt.subplots(figsize=(7.5, 5))
     y = np.arange(len(smd))
-    ax.scatter(smd["avant"].abs(), y, label="Avant pondération")
+    ax.scatter(smd["avant_restriction"].abs(), y, label="Avant restriction")
+    ax.scatter(smd["apres_support_non_pondere"].abs(), y, label="Après support, sans poids")
     ax.scatter(smd["apres_pond_att"].abs(), y, label="Après pondération ATT")
     ax.axvline(.1, linestyle="--", linewidth=1, label="Seuil |SMD| = 0,1")
     ax.set(yticks=y, yticklabels=smd.index, xlabel="|SMD|",
