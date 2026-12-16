@@ -1,12 +1,12 @@
 {
   "date": "2026-12-16",
   "source_r1": "290570841484bd99f74d554263f79e443e69fc97",
-  "source_r2": "585fb0378b0f8ca76599f5147e868627293646f3",
+  "source_r2": "704ade23d76ce958f7647551b601adbfad638c43",
   "source_r4": "2418518fc79ec049c28db6f28dda7844c6be68ee",
   "artefact_r2": {
-    "run": 49777549838,
+    "run": 49849540149,
     "nom": "r2-real-data-results",
-    "commit_calcul": "585fb0378b0f8ca76599f5147e868627293646f3",
+    "commit_calcul": "704ade23d76ce958f7647551b601adbfad638c43",
     "recalcul_local": false,
     "repetitions": 200,
     "validation": "scripts/validate_r2_results.py — 8 IC ATT, placebos, SMD/ESS et cohérence CSV/JSON validés",
@@ -19,8 +19,8 @@
       "results/R2/love_plot_logit.png": "618d6fe84bbc14b997ea9edec8be5756e028dc9e4ddd4a89d07658b874bdba7b",
       "results/R2/placebo_re75_gbm.csv": "7705e701b058485f976854d5259d6ecb13c75885192a7bb78b7f2bb4ba1e6a45",
       "results/R2/placebo_re75_logit.csv": "9f145deed0d28584aad9827b6fb4f6fcb9d8b89ebb4715a2a01987f1d7497de3",
-      "results/R2/resume_r2_gbm.json": "bf6d5f617f89ac2cafb4e6e0039467115774099b5fe14635055ed71aa3dcbf60",
-      "results/R2/resume_r2_logit.json": "0676021073bc8efd8a66156aea6c5a49cfbe83775993b012f9730bd0ae366c7c",
+      "results/R2/resume_r2_gbm.json": "c8f74970977213b184823188a3adc0dd15accfa718f9a076ada0a669982e6cdf",
+      "results/R2/resume_r2_logit.json": "b20f2139a0e309a79f00cdf56244f6f1757fe6d407a0e4287264a657e7c73886",
       "results/R2/smd_gbm.csv": "4fb7f39d21597e34a18fb3b3135bb7cbe099640471e901431b130654b65ae55f",
       "results/R2/smd_logit.csv": "7643839fa736579b73f1330abef969ad94230cbe008cd9b73001b6fd0f01e0c3",
       "results/R2/support_gbm.png": "2c5944aa1301e884a5639a26d58690ade74dc4e9faeb3f4cf6390924137203ae",
@@ -39,11 +39,9 @@
     "nbclient": "0.11.0"
   },
   "validation_r2": {
-    "commit_validateur": "63886924e7733bc168a38ed632a98ebd8da988f5",
-    "run_tests_scientifiques": 49784287158,
-    "run_controle_donnees_reelles": 49784287158,
-    "statut": "success",
-    "note": "La couverture des IC ATT est rapportée comme diagnostic descriptif ; elle n'est pas exigée comme invariant statistique."
+    "commit_validateur": "704ade23d76ce958f7647551b601adbfad638c43",
+    "run_tests_scientifiques": 49849540149,
+    "statut": "success"
   },
   "validation_integration": {
     "commit": "59009a58e530322d14441aff898903dbf5939e33",
@@ -63,5 +61,6 @@
     "source_commit": "9ffef7564fd1fa26f68d236dd70930aa8fb31015",
     "preuve": "docs/reproduction_R3.json",
     "decision": "Q7 et S/T reproduits ; Q9 exploratoire harmonisé avec la règle fixe R4 ; corrections à relire par Aminata"
-  }
+  },
+  "integration_locale": "Compléments R2 récupérés depuis la tête R2 vérifiée ; tableaux et figures identiques à la version précédente, deux résumés enrichis. Les sorties historiques du notebook collectif sont conservées."
 }
