@@ -48,6 +48,9 @@ def validate_model(model: str) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
     assert overlap["n_temoin_initial"] == 15992
     assert 0 < overlap["n_temoin_retenu"] <= overlap["n_temoin_initial"]
     assert 0 < overlap["ess_temoin_pondere"] <= overlap["n_temoin_retenu"]
+    assert 0 < overlap["ess_sur_temoin_retenu"] <= 1
+    assert overlap["poids_temoin_max"] >= overlap["poids_temoin_p95"] > 0
+    assert 0 < overlap["part_poids_max_temoin"] <= 1
     for column, key in (
         ("avant_restriction", "max_abs_smd_initial"),
         ("apres_support_non_pondere", "max_abs_smd_apres_support"),
