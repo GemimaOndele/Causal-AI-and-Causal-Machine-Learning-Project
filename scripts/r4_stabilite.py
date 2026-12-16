@@ -66,6 +66,10 @@ def un_run(hill, split_seed, validation=True):
         qv = {nom: cp.courbe_qini(ya[iv], ta[iv], f(Xa.iloc[ia], ta[ia], ya[ia], Xa.iloc[iv]), e=E)['coefficient']
               for nom, f in LEARNERS.items()}
         ligne['Apprenant retenu (validation)'] = max(qv, key=qv.get)
+        retenu = max(qv, key=qv.get)
+        # Comparaison confirmatoire : l'apprenant choisi en validation, évalué une seule fois sur le test.
+        ligne['Apprenant retenu | Qini test'] = ligne[f'{retenu} | Qini test']
+        ligne['Apprenant retenu > règle sur le test'] = bool(ligne[f'{retenu} | Qini test'] > ligne['Règle métier | Qini test'])
         ligne['Règle en tête en validation'] = bool(
             cp.courbe_qini(ya[iv], ta[iv], regle(Xa)[iv], e=E)['coefficient'] > max(qv.values()))
     return ligne
@@ -122,8 +126,11 @@ def main():
         d['Envoyer à tous'] = {'gain / 100 000': plage(df, 'Envoyer à tous | gain / 100 000')}
         d['Apprenant retenu (validation)'] = df['Apprenant retenu (validation)'].value_counts().to_dict()
         d['Règle en tête en validation (part des runs)'] = float(df['Règle en tête en validation'].mean())
+        d['Règle > apprenant retenu en validation (part des runs)'] = d.pop('Règle en tête en validation (part des runs)')
+        d['Apprenant retenu en validation > règle sur le test (part des runs, confirmatoire)'] = float(df['Apprenant retenu > règle sur le test'].mean())
+        # Enveloppe oracle : maximum des quatre Qini sur le test, optimiste par construction (post-sélection).
         meilleur_ml = df[[f'{n} | Qini test' for n in LEARNERS]].max(axis=1)
-        d['Meilleur apprenant > règle sur le test (part des runs)'] = float((meilleur_ml > df['Règle métier | Qini test']).mean())
+        d['Enveloppe oracle descriptive : max des 4 apprenants > règle sur le test (optimiste)'] = float((meilleur_ml > df['Règle métier | Qini test']).mean())
         d['Règle > envoyer à tous (part des runs)'] = float(
             (df['Règle métier | gain / 100 000'] > df['Envoyer à tous | gain / 100 000']).mean())
         synthese[cle] = d
@@ -132,4 +139,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    finally:
+        # Toujours restaurer le régresseur partagé, même si une expérience échoue.
+        cp._reg = _REG_ORIGINAL

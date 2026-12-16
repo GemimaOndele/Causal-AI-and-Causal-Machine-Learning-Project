@@ -28,7 +28,7 @@
     }
   },
   "tests": "21 passed (test_socle.py + test_r2_estimators.py; 14 FutureWarning non bloquants), run 49777549838",
-  "r3": "Contribution propre et approbation attendues",
+  "r3": "PR #28 déposée par Aminata ; contribution non intégrée, revue indépendante attendue",
   "environnement": {
     "numpy": "2.5.5",
     "pandas": "3.1.2",
@@ -38,9 +38,22 @@
     "nbformat": "5.11.1",
     "nbclient": "0.11.0"
   },
+  "validation_r2": {
+    "commit_validateur": "63886924e7733bc168a38ed632a98ebd8da988f5",
+    "run_tests_scientifiques": 49784287158,
+    "run_controle_donnees_reelles": 49784287158,
+    "statut": "success",
+    "note": "La couverture des IC ATT est rapportée comme diagnostic descriptif ; elle n'est pas exigée comme invariant statistique."
+  },
+  "validation_integration": {
+    "commit": "59009a58e530322d14441aff898903dbf5939e33",
+    "run_tests_scientifiques": 49784282829,
+    "run_livrables_revue": 49784282728,
+    "statut": "success"
+  },
   "validation_r4": {
     "pr": 27,
-    "commit": "cea1cdd3517373a1c47b8d627c36884b7e3b52b0",
+    "commit": "e3f6e0845c766580709dddac5e4f4ce5f12191ea",
     "auteur": "Omar KRARTI",
     "perimetre": "Q8–Q9 et chiffres reproductibles ; harmonisation R3 et revue collective attendues",
     "reglage": "early_stopping inchangé ; proposition conservée pour cette intégration, sans présumer un accord collectif"

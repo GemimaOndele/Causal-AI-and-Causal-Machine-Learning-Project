@@ -26,7 +26,7 @@ Les résultats sont dans `output/pdf/`, le rapport de contrôle dans `output/con
 | Validation | Responsable | État |
 |---|---|---|
 | R2, SMD et incertitude de l'appariement | Elias | Attendue |
-| Contribution R3, Q7, S/T et split commun | Aminata | Attendue |
+| Contribution R3, Q7, S/T et split commun | Aminata | PR #28 déposée ; revue et intégration séparées attendues |
 | Stabilité numérique R4 et conclusions Q8–Q9 | Omar | Validation auteur reçue, PR #27 ; harmonisation R3 attendue |
 | Relecture croisée R1 | Autre membre de l'équipe | Attendue |
 | Accord sur notebook, synthèse et rapport | Équipe | Attendu |
