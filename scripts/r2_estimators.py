@@ -74,6 +74,7 @@ def diagnostics_recouvrement(df: pd.DataFrame, ps: np.ndarray) -> tuple[dict, pd
         "apres_support_non_pondere": before_weighting,
         "apres_pond_att": after,
     })
+    control_weights = weights[restricted["treat"].to_numpy() == 0]
     n_control_kept = int((restricted["treat"] == 0).sum())
     n_control_original = int(controls.sum())
     summary = {
@@ -88,7 +89,11 @@ def diagnostics_recouvrement(df: pd.DataFrame, ps: np.ndarray) -> tuple[dict, pd
             float(ps_restricted[restricted["treat"].to_numpy() == 0].min()),
             float(ps_restricted[restricted["treat"].to_numpy() == 0].max()),
         ],
-        "ess_temoin_pondere": cp.taille_effective(weights[restricted["treat"].to_numpy() == 0]),
+        "ess_temoin_pondere": cp.taille_effective(control_weights),
+        "ess_sur_temoin_retenu": float(cp.taille_effective(control_weights) / n_control_kept),
+        "poids_temoin_max": float(control_weights.max()),
+        "poids_temoin_p95": float(np.quantile(control_weights, 0.95)),
+        "part_poids_max_temoin": float(control_weights.max() / control_weights.sum()),
         "max_abs_smd_initial": float(smd_table["avant_restriction"].abs().max()),
         "max_abs_smd_apres_support": float(smd_table["apres_support_non_pondere"].abs().max()),
         "max_abs_smd_apres": float(smd_table["apres_pond_att"].abs().max()),
