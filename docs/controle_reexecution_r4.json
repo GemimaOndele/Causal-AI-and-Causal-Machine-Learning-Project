@@ -1,0 +1,26 @@
+{
+  "source": "PR #24 / commit 2418518",
+  "date": "2026-12-16",
+  "environnement": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.2",
+    "statsmodels": "0.15.0"
+  },
+  "effet_moyen_test_source": 0.03590347504205692,
+  "effet_moyen_test_reexecute": 0.03590347504205692,
+  "uplift_moyen_source": {
+    "S-learner": 0.038814088066002624,
+    "T-learner": 0.05004661329411633,
+    "X-learner": 0.05019043413961803,
+    "DR-learner": 0.04906729903528146
+  },
+  "uplift_moyen_reexecute": {
+    "S-learner": 0.03756271310350269,
+    "T-learner": 0.05012919296433753,
+    "X-learner": 0.0502689984717478,
+    "DR-learner": 0.049141493570780105
+  },
+  "conclusion": "Effets observés et règle métier reproduits ; prédictions et certaines politiques ML diffèrent. Environnement source et stabilité à vérifier avec Omar ; ne pas assimiler cette réexécution à une validation numérique exacte."
+}

@@ -1,5 +1,13 @@
 # Causal AI and Causal Machine Learning Project
 
+## Reprise collective du 16 décembre 2026
+
+Cette branche préassemble les contributions R1/R2/R4 pour revue, sans fusion dans `dev` ou `main`. Voir [le point de coordination](docs/reprise_2026-12-16.md), [le notebook collectif exécuté](integration_collective.ipynb) et [la provenance des calculs](docs/provenance_integration.json). **R3 reste à déposer et valider par Aminata ; l'oral, les approbations et la remise finale restent attendus.**
+
+Les deux réglages visuels du tableau sont enregistrés et les dates synchronisées avec `docs/planning.md` jusqu'au 16 décembre. Elias et Omar ont accepté leur accès ; l'invitation d'Aminata reste en attente au contrôle. Les PDF pour revue sont générés localement dans `output/pdf/` avec `scripts/preparer_livrables_revue.py` et `requirements-livrables.txt`.
+
+Les 20 tests du socle et de R2 passent. Le notebook exécute R1/R4 et utilise l'artefact R2 à 200 réplications (mode de recalcul disponible). Les sorties R4 réexécutées sont isolées ; les variations de certaines politiques ML doivent être examinées par Omar. Les sections historiques ci-dessous décrivent le lancement du 4 décembre et ne remplacent pas ce point actualisé.
+
 Projet ECE Paris — MSc2 Intelligence Artificielle, 2026–2027.
 
 ## Équipe et branches

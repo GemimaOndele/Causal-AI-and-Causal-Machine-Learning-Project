@@ -1,0 +1,154 @@
+{
+  "modele_score": "gbm",
+  "bootstrap_repetitions": 200,
+  "reference_experimentale_nsw": {
+    "effet": 1794.3423818501024,
+    "ic_bas": 474.0104511878344,
+    "ic_haut": 3114.6743125123703,
+    "se": 670.9965444673315,
+    "ddl": 307.13249449670695,
+    "n1": 185,
+    "n0": 260
+  },
+  "comparaison_naive_nsw_cps": {
+    "effet": -8497.516148132978,
+    "ic_bas": -9648.334681288892,
+    "ic_haut": -7346.697614977064,
+    "se": 583.432074493459,
+    "ddl": 190.4563969504821,
+    "n1": 185,
+    "n0": 15992
+  },
+  "mco_simple_nsw_cps": {
+    "effet": -8497.516148132834,
+    "ic_bas": -9644.072767738462,
+    "ic_haut": -7350.959528527207,
+    "se": 584.9886164488325
+  },
+  "recouvrement": {
+    "n_total_initial": 16177,
+    "n_traites": 185,
+    "n_temoin_initial": 15992,
+    "n_temoin_retenu": 2730,
+    "part_temoin_retenue": 0.17071035517758879,
+    "borne_score_traités": [
+      0.0026882316722827383,
+      0.9429054584454902
+    ],
+    "borne_score_temoin_initial": [
+      2.3816462710924637e-05,
+      0.9251537641204975
+    ],
+    "borne_score_temoin_retenu": [
+      0.0026882316722827383,
+      0.9251537641204975
+    ],
+    "ess_temoin_pondere": 71.11538169410912,
+    "max_abs_smd_avant": 2.4277468150409307,
+    "max_abs_smd_apres": 0.09603970079170265,
+    "seuil_equilibre": 0.1
+  },
+  "att_observationnels": [
+    {
+      "estimateur": "regression",
+      "effet": 1651.8479435413387,
+      "ic_bas": 119.02700410266337,
+      "ic_haut": 2938.5712537609174,
+      "n_bootstrap": 200,
+      "se": 709.6683958373084
+    },
+    {
+      "estimateur": "ipw",
+      "effet": 1794.499175267717,
+      "ic_bas": 499.92253273851173,
+      "ic_haut": 3504.443246784726,
+      "n_bootstrap": 200,
+      "se": 811.3066515605559
+    },
+    {
+      "estimateur": "appariement",
+      "effet": 1509.0698280128272,
+      "ic_bas": 243.80083144368356,
+      "ic_haut": 4665.203424527967,
+      "n_bootstrap": 200,
+      "se": 1172.659357632913
+    },
+    {
+      "estimateur": "aipw",
+      "effet": 1540.826126173195,
+      "ic_bas": 301.0122239879474,
+      "ic_haut": 3026.4754317807283,
+      "n_bootstrap": 200,
+      "se": 761.6022552473487
+    }
+  ],
+  "placebo_re75": [
+    {
+      "echantillon": "NSW_traités_vs_CPS",
+      "methode": "ipw",
+      "effet": -1014.3500018985872,
+      "ic_bas": -1744.1979240541202,
+      "ic_haut": -156.87159545373416,
+      "n_bootstrap": 200.0,
+      "se": 386.7457959234281,
+      "ddl": NaN,
+      "n1": NaN,
+      "n0": NaN
+    },
+    {
+      "echantillon": "NSW_traités_vs_CPS",
+      "methode": "aipw",
+      "effet": -1261.9972193111407,
+      "ic_bas": -1784.576091779258,
+      "ic_haut": -695.5783218844522,
+      "n_bootstrap": 200.0,
+      "se": 278.87008587300835,
+      "ddl": NaN,
+      "n1": NaN,
+      "n0": NaN
+    },
+    {
+      "echantillon": "NSW_randomise",
+      "methode": "ipw",
+      "effet": 265.1462985286596,
+      "ic_bas": -232.32971496268772,
+      "ic_haut": 746.9377896301761,
+      "n_bootstrap": 200.0,
+      "se": 288.28903028334247,
+      "ddl": NaN,
+      "n1": NaN,
+      "n0": NaN
+    },
+    {
+      "echantillon": "NSW_randomise",
+      "methode": "aipw",
+      "effet": 182.34106627807085,
+      "ic_bas": -236.94203229727373,
+      "ic_haut": 646.6264697784959,
+      "n_bootstrap": 200.0,
+      "se": 232.61841606213068,
+      "ddl": NaN,
+      "n1": NaN,
+      "n0": NaN
+    },
+    {
+      "echantillon": "NSW_randomise",
+      "methode": "difference_moyennes",
+      "effet": 265.1462985286594,
+      "ic_bas": -334.6031845761213,
+      "ic_haut": 864.89578163344,
+      "n_bootstrap": NaN,
+      "se": 305.0442835509914,
+      "ddl": 387.4075995122216,
+      "n1": 185.0,
+      "n0": 260.0
+    }
+  ],
+  "interpretation": {
+    "support": "Les témoins hors de l'étendue du score des traités sont exclus ; les traités définissent la population cible de l'ATT.",
+    "equilibre": "Un |SMD| inférieur à 0,1 est une règle diagnostique usuelle, pas une preuve d'absence de confusion non observée.",
+    "ess": "Une ESS faible signale que les poids concentrent l'information sur peu de témoins et rendent l'estimation instable.",
+    "aipw": "La double robustesse vaut sous ignorabilité et positivité : l'estimateur est consistant si le modèle d'issue ou le score est correctement spécifié.",
+    "placebo": "Un effet placebo non nul fragilise la stratégie d'identification ; un effet nul ne prouve pas l'ignorabilité."
+  }
+}

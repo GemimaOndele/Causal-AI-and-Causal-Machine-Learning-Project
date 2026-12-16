@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "source_r1": "290570841484bd99f74d554263f79e443e69fc97",
+  "source_r2": "db5e6db1da79b978e98332bf897f8b80c089c4f2",
+  "source_r4": "2418518fc79ec049c28db6f28dda7844c6be68ee",
+  "artefact_r2": {
+    "run": 48160879604,
+    "nom": "r2-real-data-results",
+    "commit_calcul": "7a4cd7e5fc8d634eb9383b5cd5a43403183b2e17",
+    "recalcul_local": false,
+    "repetitions": 200,
+    "sha256_resultats": {
+      "results/R2/att_gbm.csv": "a27a6c376b41a619e19629729864fbd87695a2db2da714c7c59b133a749f212a",
+      "results/R2/att_logit.csv": "b00d1e2b312041d1b993161f4348ebac13a0805d7db57ebb35420867fb7ad221",
+      "results/R2/forest_att_gbm.png": "5b81ee212c139dcad6c36aa5e790fe0a2dcf6a30bafff0ee211d6dc5224f36d7",
+      "results/R2/forest_att_logit.png": "96d27b8af662fc7a735f888af57047b2b4ea577068214a9fb01617a47e011947",
+      "results/R2/love_plot_gbm.png": "a902454a8d85fe1508507cb23a0c2573b5ca983d391d568158b08f34df0827c5",
+      "results/R2/love_plot_logit.png": "6525d57950a54f11671c8f0036b5ca33e7a39c369d7ad999230adb48137b35d1",
+      "results/R2/placebo_re75_gbm.csv": "7705e701b058485f976854d5259d6ecb13c75885192a7bb78b7f2bb4ba1e6a45",
+      "results/R2/placebo_re75_logit.csv": "9f145deed0d28584aad9827b6fb4f6fcb9d8b89ebb4715a2a01987f1d7497de3",
+      "results/R2/resume_r2_gbm.json": "a85630a7119cbf10b743343fb89692e177df4cb3cb89a89b735e2989de65d1f7",
+      "results/R2/resume_r2_logit.json": "29a41ce603dfc17e0acd3351dd8619099570ee0dfd429f75a0935d760e2f3306",
+      "results/R2/smd_gbm.csv": "799d3e22ef8121655b94b5f80441d8d4b914a94e4c27ec31d9da7cbd20d25207",
+      "results/R2/smd_logit.csv": "506f086e0bc3e7e6838fda6d7f134f9317651aa4a50b80b5b542aa05f284e077",
+      "results/R2/support_gbm.png": "2c5944aa1301e884a5639a26d58690ade74dc4e9faeb3f4cf6390924137203ae",
+      "results/R2/support_logit.png": "41027694ad123a90abcd07dca05eb5e3ffacef19adac3e55761160dea83fbc0e"
+    }
+  },
+  "tests": "20 passed",
+  "r3": "Contribution propre et approbation attendues",
+  "environnement": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "statsmodels": "0.15.0",
+    "scipy": "1.15.2",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.4"
+  }
+}

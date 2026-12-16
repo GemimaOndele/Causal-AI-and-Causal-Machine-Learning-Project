@@ -1,0 +1,4 @@
+# Dépendances facultatives pour générer et contrôler les PDF.
+reportlab>=4,<5
+Pillow>=10,<13
+PyMuPDF>=1.24,<2
