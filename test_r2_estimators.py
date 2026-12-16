@@ -46,7 +46,7 @@ def test_q4_diagnostics_flag_imbalance_and_ess():
     assert len(restricted) <= len(df)
     assert summary["ess_temoin_pondere"] > 0
     assert summary["ess_temoin_pondere"] <= summary["n_temoin_retenu"]
-    assert {"avant", "apres_pond_att"} == set(smd.columns)
+    assert {"avant_restriction", "apres_support_non_pondere", "apres_pond_att"} == set(smd.columns)
 
 
 @pytest.mark.parametrize("model", ["logit", "gbm"])
