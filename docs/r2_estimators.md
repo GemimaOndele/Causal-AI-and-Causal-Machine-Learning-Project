@@ -8,9 +8,9 @@ Cette contribution couvre exclusivement les questions Q4, Q5 et Q6 de l'énoncé
 - Les distributions des scores sont représentées sur l'échelle logit.
 - Le support commun conserve tous les traités et les témoins dont le score est compris dans l'étendue observée chez les traités. Cette restriction conserve la population cible de l'ATT.
 - Les poids ATT valent 1 pour les traités et `e(X)/(1-e(X))` pour les témoins, normalisés pour que leur somme soit égale au nombre de traités.
-- L'équilibre est évalué par SMD avant/après pondération (love plot), en conservant le même écart-type groupé non pondéré calculé sur l'échantillon initial comme dénominateur de référence ; seule la différence de moyennes est pondérée. Cette convention rend les deux SMD directement comparables. L'ESS des témoins pondérés est `(sum w)^2 / sum(w^2)`.
+- L'équilibre est décomposé en trois étapes dans le love plot : avant restriction, après restriction du support sans pondération, puis après pondération ATT. Les trois SMD utilisent le même écart-type groupé non pondéré calculé sur l'échantillon initial comme dénominateur de référence. Cela permet de distinguer l'amélioration due au retrait des témoins hors support de celle due aux poids ATT. L'ESS des témoins pondérés est `(sum w)^2 / sum(w^2)`.
 
-**Résultats réels.** Le logit conserve 5 796 témoins (36,2 %) et donne une ESS de 106,2 ; son SMD absolu maximal après pondération vaut 0,1024. Le GBM conserve 2 730 témoins (17,1 %), ESS 71,1, et atteint 0,0960. Le GBM passe donc le seuil diagnostique de 0,1 mais avec davantage de concentration des poids. Le seuil SMD ne démontre pas l'absence de confusion non observée. Les SMD avant/après utilisent le même écart-type groupé de référence, calculé avant restriction du support.
+**Résultats réels.** Le logit conserve 5 796 témoins (36,2 %) et donne une ESS de 106,2 ; son SMD absolu maximal après pondération vaut 0,1024. Le GBM conserve 2 730 témoins (17,1 %), ESS 71,1, et atteint 0,0960. Le GBM passe donc le seuil diagnostique de 0,1 mais avec davantage de concentration des poids. Le seuil SMD ne démontre pas l'absence de confusion non observée. Les SMD des trois étapes utilisent le même écart-type groupé de référence, calculé sur l'échantillon initial.
 
 ## Q5 — ATT : g-computation, IPW, appariement et AIPW
 
