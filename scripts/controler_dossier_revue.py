@@ -108,7 +108,7 @@ def controler(emballer=False):
             if not path:continue
             allowed=(path in ['README.md','.gitignore','projet_causal.py','test_socle.py','test_r2_estimators.py','integration_collective.ipynb','notebooks/causal_ai_R3_aminata_Q7_Q9.ipynb','r4_uplift_evaluation.ipynb','reports/R3_synthese_Aminata.md','requirements.txt','requirements-livrables.txt','requirements-integration-pinned.txt']
                      or path.startswith(('docs/','scripts/','results/R1/','results/R2/','results/R4/','results/R3/','results/integration/')))
-            if allowed and path!='results/R3/predictions_R3.csv' and (ROOT/path).is_file():paths.append((path,ROOT/path))
+            if allowed and 'notes_orales' not in path and path!='results/R3/predictions_R3.csv' and (ROOT/path).is_file():paths.append((path,ROOT/path))
         paths += [('livrables/'+name,OUT/'pdf'/name) for name in pages]
         paths += [('controle_dossier_revue.json',OUT/'controle_dossier_revue.json')]
         hashes={name:sha(path.read_bytes()) for name,path in paths}

@@ -71,7 +71,7 @@ cells.append(md('''# Validation et remise encore attendues
 - R1/R2/R4 : revue croisée des réponses et chiffres avant approbation.
 - R3 : PR #28 intégrée : corrections, Q7 et harmonisation S/T à relire par Aminata.
 - Recalcul complet de R2 sur l'environnement final si les dépendances ou les estimateurs changent.
-- Vérification de la synthèse une page, de l'oral cinq minutes / trois diapositives et du rapport détaillé.
+- Vérification de la synthèse une page, du rapport détaillé.
 - Kit original et tests pédagogiques : non retrouvés ; ne pas déclarer leur réussite.
 - Fusion après respect des protections, puis remise par l'équipe et conservation de sa preuve.
 '''))

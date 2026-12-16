@@ -76,11 +76,11 @@ Modifications des réponses : Spearman 0,75–0,92 (au lieu de 0,76–0,91) ; up
 - **Découpage commun** : `cp.preparer_uplift(hill, bras='femmes', resultat='visit', seed=42)`, 70/30 stratifié sur le traitement. Il sert à la fois aux S/T (R3) et aux X/DR (R4).
 - **S/T-learners** : R4 les recalcule avec `cp.s_learner` et `cp.t_learner` (régresseur `cp._reg()`). Si Aminata utilise les mêmes fonctions, elle doit trouver S = 3,76 et T = 5,01 points d'uplift moyen sur le test, et les mêmes Qini.
 - **Lien avec Q7** : l'effet Femmes vs Aucun sur `visit` est de +4,5 points [3,9 ; 5,2] sur l'ensemble de l'échantillon (SRM : p = 0,90). Le +3,6 points du test R4 est un sous-échantillon de 30 % ; il est compatible.
-- **Message commun pour l'oral** : l'e-mail Femmes augmente les visites d'environ 4 à 5 points en moyenne. Ce gain se concentre presque entièrement chez les acheteurs d'articles femmes ; le ML causal confirme ce ciblage, mais ne le dépasse pas.
+- **Message commun pour la présentation écrite** : l'e-mail Femmes augmente les visites d'environ 4 à 5 points en moyenne. Ce gain se concentre presque entièrement chez les acheteurs d'articles femmes ; le ML causal confirme ce ciblage, mais ne le dépasse pas.
 
 ## 6. Corrections restantes
 
 1. **Aminata (R3)** : confirmer qu'elle utilise le même découpage et les mêmes S/T, et retrouver S 3,76 / T 5,01 points. Il n'y a encore aucune PR R3.
-2. **Choix collectif sur l'arrêt précoce** : passer `early_stopping=False` dans `cp._reg()` rendrait les résultats indépendants de la graine (expérience B). Mais ce changement touche le code commun (S/T de R3) et ferait bouger tous les chiffres ML. Ma proposition : **garder la version actuelle pour la remise** et signaler cette limite à l'oral. Je ne l'ai pas modifié sans l'accord d'Aminata et de Gémima.
+2. **Choix collectif sur l'arrêt précoce** : passer `early_stopping=False` dans `cp._reg()` rendrait les résultats indépendants de la graine (expérience B). Mais ce changement touche le code commun (S/T de R3) et ferait bouger tous les chiffres ML. Ma proposition : **garder la version actuelle pour la remise** et signaler cette limite à la présentation écrite. Je ne l'ai pas modifié sans l'accord d'Aminata et de Gémima.
 3. **Notebook collectif** : seul le texte de Q8–Q9 et des lectures R4 a été mis à jour. Ses tableaux R4 étaient déjà ceux de la réexécution. La réexécution intégrale finale prévue par Gémima reste à faire.
 4. **PDF** : le paragraphe « Contrôle de réexécution R4 » du générateur est mis à jour. Les PDF sont à régénérer avec `scripts/preparer_livrables_revue.py`.

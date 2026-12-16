@@ -24,7 +24,7 @@ R3 rapporte Pearson (0,735 à 0,923) ; R4 Spearman (0,749 à 0,917). La règle d
 
 ## À valider
 
-Aminata : corrections, Q7, sortie CUPED, statut exploratoire Q9 et harmonisation S/T. Elias : clôture de ses remarques de revue et validation R2. Omar : confirmation de la formulation commune. Équipe : relecture R1, approbation finale, oral et remise avec preuve. Les tests pédagogiques originaux restent absents.
+Aminata : corrections, Q7, sortie CUPED, statut exploratoire Q9 et harmonisation S/T. Elias : clôture de ses remarques de revue et validation R2. Omar : confirmation de la formulation commune. Équipe : relecture R1, approbation finale, remise avec preuve. Les tests pédagogiques originaux restent absents.
 
 ## Archives mentionnées par l’utilisateur
 
