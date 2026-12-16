@@ -49,6 +49,25 @@ def controler(emballer=False):
     images_r2={path:digest for path,digest in provenance['artefact_r2']['sha256_resultats'].items() if path.endswith('.png')}
     for path,digest in images_r2.items():
         assert digest in embedded,f'Figure R2 absente ou périmée dans le notebook : {path}'
+    # La réexécution doit reproduire les chiffres explicitement validés par R4.
+    import numpy as np
+    import pandas as pd
+    source_r4=json.loads((ROOT/'docs/r4_resultats.json').read_text(encoding='utf-8'))
+    recalcul_r4=json.loads((ROOT/'docs/resultats_integration_r4.json').read_text(encoding='utf-8'))
+    def comparer_r4(a,b):
+        if isinstance(a,dict):
+            assert a.keys()==b.keys(), 'Structure JSON R4 différente'
+            for k in a:comparer_r4(a[k],b[k])
+        elif isinstance(a,list):
+            assert len(a)==len(b)
+            for x,y in zip(a,b):comparer_r4(x,y)
+        elif isinstance(a,(int,float)):
+            assert np.isclose(a,b,rtol=1e-10,atol=1e-12,equal_nan=True), 'Chiffre R4 différent de la validation auteur'
+        else:assert a==b
+    comparer_r4(source_r4,recalcul_r4)
+    csv_r4=list((ROOT/'results/R4').glob('*.csv'))
+    for path in csv_r4:
+        pd.testing.assert_frame_equal(pd.read_csv(path),pd.read_csv(ROOT/'results/integration/R4'/path.name),check_exact=False,rtol=1e-10,atol=1e-12)
     pages={}
     for name in ['synthese_une_page_pour_revue.pdf','rapport_collectif_pour_revue.pdf']:
         with fitz.open(OUT/'pdf'/name) as doc:
@@ -60,9 +79,9 @@ def controler(emballer=False):
                 for block in page.get_text('blocks'):
                     assert block[0]>=0 and block[1]>=0 and block[2]<=page.rect.width+.1 and block[3]<=page.rect.height+.1,f'Texte hors page : {name}'
             pages[name]=len(doc)
-    report={'statut':'POUR REVUE — NON VALIDÉ POUR REMISE','r1_coherence':True,'r2_artefact_sha256':True,'r2_validation_scientifique':True,
+    report={'statut':'POUR REVUE — NON VALIDÉ POUR REMISE','r1_coherence':True,'r2_artefact_sha256':True,'r2_validation_scientifique':True,'r4_validation_auteur_pr':27,'r4_reexecution_conforme':True,'r4_csv_compares':len(csv_r4),
             'notebook_cellules_executees':len(cells),'notebook_erreurs':0,'images_r2_verifiees_dans_notebook':len(images_r2),'pages_pdf':pages,
-            'validations_auteur':{'Aminata_R3':'attendue','Elias_R2':'attendue','Omar_R4':'attendue'},
+            'validations_auteur':{'Aminata_R3':'attendue','Elias_R2':'attendue','Omar_R4':'validation auteur reçue dans la PR #27 ; revue collective attendue'},
             'relecture_R1':'attendue','approbation_collective':'attendue','kit_et_tests_originaux':'absents',
             'donnees_brutes_incluses':False,'remise_institutionnelle':'non attestée'}
     (OUT/'controle_dossier_revue.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')

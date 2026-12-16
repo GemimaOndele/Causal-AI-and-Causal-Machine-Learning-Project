@@ -37,5 +37,12 @@
     "scipy": "1.18.1",
     "nbformat": "5.11.1",
     "nbclient": "0.11.0"
+  },
+  "validation_r4": {
+    "pr": 27,
+    "commit": "cea1cdd3517373a1c47b8d627c36884b7e3b52b0",
+    "auteur": "Omar KRARTI",
+    "perimetre": "Q8–Q9 et chiffres reproductibles ; harmonisation R3 et revue collective attendues",
+    "reglage": "early_stopping inchangé ; proposition conservée pour cette intégration, sans présumer un accord collectif"
   }
 }
