@@ -26,7 +26,7 @@ Les intervalles sont des IC percentile bootstrap à 95 %, avec bootstrap stratif
 
 ## Q6 — Placebo sur le revenu de 1975
 
-`re75` est antérieur au programme et sert de résultat placebo. L'ajustement exclut `re75` et `u75` et utilise uniquement les covariables pré-1975. IPW et AIPW sont calculés sur NSW traité + CPS, puis répétés dans l'essai randomisé avec la probabilité d'assignation connue (185/445). Les IC sont bootstrap percentile à 95 % (200 réplications).
+`re75` est antérieur au programme et sert de résultat placebo. L'ajustement exclut `re75` et `u75` et utilise uniquement les covariables pré-1975. IPW et AIPW sont calculés sur NSW traité + CPS, puis répétés dans l'essai randomisé avec la probabilité d'assignation connue (185/445). IPW et AIPW utilisent des IC percentile bootstrap stratifiés à 95 % (200 réplications). La différence brute randomisée utilise un IC de Welch à 95 %.
 
 **Résultats réels.** Dans NSW traité + CPS, les quatre effets placebo (IPW/AIPW avec logit/GBM) sont négatifs, de −1 014 $ à −1 540 $, et leurs IC excluent zéro. Dans l'essai randomisé, les IC IPW, AIPW et différence brute contiennent zéro. Le contraste révèle une sélection résiduelle dans la comparaison CPS et fragilise l'identification observationnelle.
 
@@ -46,7 +46,7 @@ python scripts/r2_estimators.py --bootstrap 200 --modele gbm
 python -m pytest -q test_socle.py test_r2_estimators.py
 ```
 
-Validation GitHub Actions : run [49777549838](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49777549838), deux jobs réussis (tests + données réelles). Le contrôle `scripts/validate_r2_results.py` valide la cohérence des SMD, les huit IC ATT et les placebos. L'artefact `r2-real-data-results` contient les résultats CSV/JSON et les six figures.
+Validation GitHub Actions : run [49849540149](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49849540149), deux jobs réussis (tests + données réelles). Le contrôle `scripts/validate_r2_results.py` valide la cohérence des SMD, les huit IC ATT et les placebos. L'artefact `r2-real-data-results` contient les résultats CSV/JSON et les six figures.
 
 ## Limites
 
