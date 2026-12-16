@@ -46,7 +46,7 @@ python scripts/r2_estimators.py --bootstrap 200 --modele gbm
 python -m pytest -q test_socle.py test_r2_estimators.py
 ```
 
-Validation GitHub Actions : run [49777549838](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49777549838), deux jobs réussis (tests + données réelles). Le contrôle `scripts/validate_r2_results.py` valide la cohérence des SMD, les huit IC ATT et les placebos. L'artefact `r2-real-data-results` contient les résultats CSV/JSON et les six figures.
+Validation GitHub Actions la plus récente : run [49827955327](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49827955327), commit `fb37f1c4eb309cd5da76d599c8f88b4572d1df09`, deux jobs réussis (tests unitaires + données réelles, logit et GBM). Le contrôle `scripts/validate_r2_results.py` valide la cohérence des SMD, les huit IC ATT et les placebos. L'artefact `r2-real-data-results` contient les résultats CSV/JSON et les six figures.
 
 ## Limites
 
