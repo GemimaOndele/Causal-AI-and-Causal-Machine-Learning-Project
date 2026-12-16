@@ -1,11 +1,13 @@
 """Préassembler les contributions reçues, avec provenance et réserves explicites."""
 from pathlib import Path
-import os,sys,copy
+import os,sys,copy,json
 import nbformat as nbf
 from nbclient import NotebookClient
 from jupyter_client import KernelManager
 
 ROOT=Path(__file__).resolve().parents[1];os.chdir(ROOT)
+provenance=json.loads((ROOT/'docs/provenance_integration.json').read_text(encoding='utf-8'))
+run_r2=str(provenance['artefact_r2']['run'])
 md=nbf.v4.new_markdown_cell;code=nbf.v4.new_code_cell
 cells=[md('''# Former, puis cibler — intégration collective pour revue
 
@@ -13,7 +15,7 @@ Gémima ONDELE POUROU · Yaye Aminata DIAGNE · Elias CREMINTER · Omar KRARTI
 
 État au 16 décembre 2026. **Cette version n'est pas le rendu validé.** R1, R2 et R4 sont préassemblés à partir des contributions disponibles. R3 reste à déposer et à valider par Aminata. Aucune fusion dans dev/main ni remise institutionnelle n'est attestée.
 
-R1 est réexécuté ; R2 utilise les résultats du run GitHub Actions 48160879604, calculés avec 200 réplications par méthode et par score. L'artefact est conservé dans `results/R2/` et sa provenance dans `docs/provenance_integration.json`. Le code permet le recalcul complet via `scripts/r2_estimators.py`. Les étapes R4 sont réexécutées sur le même split. Le kit Python original et ses tests restent absents.
+R1 est réexécuté ; R2 utilise les résultats du run GitHub Actions __RUN_R2__, calculés avec 200 réplications par méthode et par score. L'artefact est conservé dans `results/R2/` et sa provenance dans `docs/provenance_integration.json`. Le code permet le recalcul complet via `scripts/r2_estimators.py`. Les étapes R4 sont réexécutées sur le même split. Le kit Python original et ses tests restent absents.
 ''')]
 r1=nbf.read(ROOT/'results/R1/R1_identification_execute.ipynb',as_version=4)
 cells.extend(copy.deepcopy(r1.cells))
@@ -45,10 +47,10 @@ responses=r2.split('## Réponses Q4–Q6 prêtes à intégrer')[1].split('## Fig
 cells.append(md('## Réponses Q4–Q6 reçues\n'+responses))
 cells.append(md('''### Réserve méthodologique pour la revue R2
 
-Le bootstrap d'appariement est conservé conformément à l'exercice, mais sa couverture ne doit pas être présentée comme garantie : le bootstrap usuel peut échouer pour l'appariement au plus proche voisin à nombre fixe de voisins (Abadie et Imbens, 2008, https://www.nber.org/papers/t0325). Les quantiles à 200 réplications ont aussi une erreur Monte-Carlo. Le dénominateur de SMD est recalculé après restriction dans le script R2 : la comparaison avant/après support n'utilise donc pas exactement la même standardisation. Ces points sont à relire avec Elias avant validation finale.'''))
+Le bootstrap d'appariement est conservé conformément à l'exercice, mais sa couverture ne doit pas être présentée comme garantie : le bootstrap usuel peut échouer pour l'appariement au plus proche voisin à nombre fixe de voisins (Abadie et Imbens, 2008, https://www.nber.org/papers/t0325). Les quantiles à 200 réplications ont aussi une erreur Monte-Carlo. Elias a corrigé les SMD : les trois étapes (échantillon initial, support restreint sans poids, pondération ATT) utilisent maintenant le dénominateur de référence initial. Les résultats restent à approuver par l'auteur et en revue croisée.'''))
 cells.append(md('''# R3 — Étape 7, éléments de départ à valider par Aminata
 
-Les calculs suivants réexécutent le socle déjà disponible. Ils ne constituent pas une contribution R3 remise ou approuvée. Aminata doit accepter l'invitation, fournir sa PR, rédiger Q7 et confirmer le split S/T commun avec R4.'''))
+Les calculs suivants réexécutent le socle déjà disponible. Ils ne constituent pas une contribution R3 remise ou approuvée. L'invitation d'Aminata est acceptée ; elle doit fournir sa PR, rédiger Q7 et confirmer le split S/T commun avec R4.'''))
 cells.append(code('''hill=cp.charger_hillstrom()
 print('SRM :',cp.test_srm(hill))
 rows=[];cuped_rows=[]
@@ -76,13 +78,17 @@ for c in copy.deepcopy(r4.cells):
 cells.append(md('''# Validation et remise encore attendues
 
 - R1/R2/R4 : revue croisée des réponses et chiffres avant approbation.
-- R3 : invitation et PR propres à Aminata, Q7 et validation S/T.
+- R3 : PR propre à Aminata, Q7 et validation S/T (invitation acceptée).
 - Recalcul complet de R2 sur l'environnement final si les dépendances ou les estimateurs changent.
 - Vérification de la synthèse une page, de l'oral cinq minutes / trois diapositives et du rapport détaillé.
 - Kit original et tests pédagogiques : non retrouvés ; ne pas déclarer leur réussite.
 - Fusion après respect des protections, puis remise par l'équipe et conservation de sa preuve.
 '''))
-nb=nbf.v4.new_notebook(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3','language':'python'},'integration':{'date':'2026-12-16','statut':'pour revue','r2':'artefact 48160879604 / 200 réplications','r3':'non remis'}})
+nb=nbf.v4.new_notebook(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3','language':'python'},'integration':{'date':'2026-12-16','statut':'pour revue','r2':'artefact __RUN_R2__ / 200 réplications','r3':'non remis'}})
+# Le générateur lit une seule référence de provenance pour toutes les mentions du run.
+for cell in nb.cells:
+    cell.source=cell.source.replace('__RUN_R2__',run_r2)
+nb.metadata['integration']['r2']=f'artefact {run_r2} / 200 réplications'
 km=KernelManager(kernel_name='python3');km.kernel_spec.argv[0]=sys.executable
 NotebookClient(nb,km=km,timeout=600,resources={'metadata':{'path':str(ROOT)}}).execute()
 nbf.write(nb,ROOT/'integration_collective.ipynb')
