@@ -1,0 +1,5 @@
+campagne,indicateur,theta,effet_cuped,ic_bas,ic_haut,reduction_variance_pct
+Mens E-Mail,visit,0.000091,0.07641,0.06979,0.08303,0.4442
+Mens E-Mail,spend,0.001217,0.76744,0.48282,1.05208,0.0434
+Womens E-Mail,visit,0.000083,0.04509,0.03877,0.05142,0.4004
+Womens E-Mail,spend,0.001032,0.42270,0.16730,0.67811,0.0378
