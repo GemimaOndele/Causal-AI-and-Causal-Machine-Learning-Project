@@ -29,16 +29,39 @@ OUT = ROOT / "results" / "R2"
 METHODS = ("regression", "ipw", "appariement", "aipw")
 
 
+def _smd_reference(x: np.ndarray, treat: np.ndarray, weights: np.ndarray,
+                   reference_sd: float) -> float:
+    """SMD pondéré avec écart-type groupé de référence, fixé avant restriction."""
+    x = np.asarray(x, dtype=float)
+    treat = np.asarray(treat, dtype=int)
+    weights = np.asarray(weights, dtype=float)
+    if reference_sd == 0:
+        difference = np.average(x[treat == 1], weights=weights[treat == 1]) - np.average(
+            x[treat == 0], weights=weights[treat == 0]
+        )
+        return 0.0 if difference == 0 else float(np.copysign(np.inf, difference))
+    mean_t = np.average(x[treat == 1], weights=weights[treat == 1])
+    mean_c = np.average(x[treat == 0], weights=weights[treat == 0])
+    return float((mean_t - mean_c) / reference_sd)
+
+
 def diagnostics_recouvrement(df: pd.DataFrame, ps: np.ndarray) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
-    """Retourne les métriques de support, les données retenues et les SMD avant/après."""
+    """Retourne les métriques de support, données retenues et SMD à échelle fixe."""
     treated = df["treat"].to_numpy() == 1
     controls = ~treated
     restricted, ps_restricted = cp.restreindre_support(df, ps)
     weights = cp.poids_att(restricted["treat"], ps_restricted)
     covariates = [c for c in cp.COVARIABLES if c in df.columns]
-    before = {c: cp.smd(df[c], df["treat"]) for c in covariates}
+    reference_sd = {
+        c: np.sqrt((df.loc[treated, c].var(ddof=1) + df.loc[controls, c].var(ddof=1)) / 2)
+        for c in covariates
+    }
+    before = {
+        c: _smd_reference(df[c], df["treat"], np.ones(len(df)), reference_sd[c])
+        for c in covariates
+    }
     after = {
-        c: cp.smd(restricted[c], restricted["treat"], weights)
+        c: _smd_reference(restricted[c], restricted["treat"], weights, reference_sd[c])
         for c in covariates
     }
     smd_table = pd.DataFrame({"avant": before, "apres_pond_att": after})
