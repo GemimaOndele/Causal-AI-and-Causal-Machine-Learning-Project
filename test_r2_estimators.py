@@ -190,3 +190,16 @@ def test_q4_reports_weight_concentration_diagnostics():
     assert 0 < summary["ess_sur_temoin_retenu"] <= 1
     assert summary["poids_temoin_max"] >= summary["poids_temoin_p95"] > 0
     assert 0 < summary["part_poids_max_temoin"] <= 1
+
+
+def test_q6_randomized_raw_difference_reports_welch_interval():
+    rng = np.random.default_rng(20261216)
+    treatment = np.r_[np.ones(185, dtype=int), np.zeros(260, dtype=int)]
+    outcome = 500 + rng.normal(0, 150, len(treatment))
+    result = cp.difference_moyennes(outcome, treatment)
+
+    assert result["n1"] == 185
+    assert result["n0"] == 260
+    assert result["ddl"] > 0
+    assert result["ic_bas"] < result["effet"] < result["ic_haut"]
+    assert "n_bootstrap" not in result
