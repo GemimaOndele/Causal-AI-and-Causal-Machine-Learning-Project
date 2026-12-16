@@ -1,8 +1,8 @@
 # Résultats réels R2 — validation sur données NSW/CPS
 
-**Exécution validée :** GitHub Actions, workflow « Tests scientifiques », run [48160879604](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/48160879604), commit `7a4cd7e5fc8d634eb9383b5cd5a43403183b2e17`.
+**Exécution validée :** GitHub Actions, workflow « Tests scientifiques », run [49777549838](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49777549838), commit `585fb0378b0f8ca76599f5147e868627293646f3`.
 
-Les deux jobs sont passés : tests automatisés `test_socle.py` et `test_r2_estimators.py`, puis exécution de Q4–Q6 sur les données réelles avec les modèles logit et gradient boosting. Chaque tableau ATT/placebo utilise **200 réplications bootstrap stratifiées**, avec réestimation du score de propension et du support à chaque réplication. L'artefact `r2-real-data-results` contient les CSV, JSON et figures produits.
+Les deux jobs sont passés : tests automatisés `test_socle.py` et `test_r2_estimators.py`, puis exécution de Q4–Q6 sur les données réelles avec les modèles logit et gradient boosting. Le contrôle automatique `scripts/validate_r2_results.py` vérifie les dix SMD à chaque étape, la cohérence CSV/JSON, les huit IC ATT, les placebos observationnels et randomisés. Chaque tableau ATT/placebo utilise **200 réplications bootstrap stratifiées**, avec réestimation du score de propension et du support à chaque réplication. L'artefact `r2-real-data-results` contient les CSV, JSON et figures produits.
 
 Audit des données : NSW 445 observations (185 traités, 260 témoins randomisés), CPS 15 992 témoins, Hillstrom 64 000 clients (21 307 Mens, 21 387 Womens, 21 306 No E-Mail). Aucun manquant dans les colonnes auditées. Les données brutes ne sont pas ajoutées au dépôt.
 
@@ -13,10 +13,11 @@ Audit des données : NSW 445 observations (185 traités, 260 témoins randomisé
 | Témoins CPS initiaux | 15 992 | 15 992 |
 | Témoins conservés sur support commun | 5 796 (36,2 %) | 2 730 (17,1 %) |
 | ESS des témoins pondérés | 106,2 | 71,1 |
-| Max. `|SMD|` avant pondération | 2,428 | 2,428 |
-| Max. `|SMD|` après pondération | 0,1024 | 0,0960 |
+| Max. `|SMD|` avant restriction | 2,4277 | 2,4277 |
+| Max. `|SMD|` après support, sans poids | 2,1411 | 1,8902 |
+| Max. `|SMD|` après pondération ATT | **0,0888** | **0,0653** |
 
-Le support est défini par l'étendue du score chez les traités : tous les traités sont conservés et les témoins situés hors de cette étendue sont retirés. Cette règle préserve la population cible de l'ATT. Après pondération ATT, le GBM passe le seuil diagnostique usuel de 0,1 pour le déséquilibre maximal (0,096), tandis que le logit le dépasse légèrement (0,1024). Le GBM améliore donc l'équilibre mesuré, mais ne conserve que 2 730 témoins et son ESS est de 71,1, contre 106,2 pour le logit. Ce compromis indique une pondération plus concentrée et une précision potentiellement plus fragile. Le seuil `|SMD| < 0,1` est un diagnostic sur les covariables observées, pas une preuve d'absence de confusion non observée.
+Les trois colonnes SMD sont calculées avec le même écart-type groupé de référence, fixé sur l'échantillon initial. Le support est défini par l'étendue du score chez les traités : les 185 traités sont conservés et seuls les témoins hors de cette étendue sont retirés. Cette règle préserve la population cible de l'ATT. La restriction seule améliore déjà l'équilibre (SMD maximal de 2,4277 à 2,1411 pour le logit et 1,8902 pour le GBM), mais ne suffit pas. Après pondération ATT, les deux modèles passent le seuil diagnostique usuel de 0,1 : 0,0888 pour le logit et 0,0653 pour le GBM. Le GBM obtient le meilleur équilibre mesuré, mais ne conserve que 2 730 témoins et son ESS est de 71,1, contre 106,2 pour le logit. Ce compromis indique une pondération plus concentrée et une précision potentiellement plus fragile. Le seuil `|SMD| < 0,1` et l'ESS décrivent les covariables observées et la concentration des poids ; ils ne prouvent pas l'absence de confusion non observée.
 
 ## Q5 — ATT sur le revenu de 1978 (`re78`)
 
@@ -55,7 +56,7 @@ Dans la comparaison observationnelle NSW traité + CPS, les quatre IC placebo ex
 
 ## Réponses Q4–Q6 prêtes à intégrer
 
-**Q4 —** On restreint uniquement les témoins parce que l'ATT vise les bénéficiaires NSW : retirer des traités modifierait la population cible. Après pondération, le GBM atteint un déséquilibre maximal de 0,096, sous le seuil usuel de 0,1, contre 0,1024 pour le logit. En contrepartie, il ne conserve que 2 730 témoins et son ESS est de 71,1, contre 106,2 pour le logit. L'ESS faible indique que l'information est concentrée sur relativement peu de témoins. Le seuil SMD et l'ESS évaluent les covariables observées et la concentration des poids, pas les facteurs non mesurés.
+**Q4 —** On restreint uniquement les témoins parce que l'ATT vise les bénéficiaires NSW : retirer des traités modifierait la population cible. Les SMD sont comparés sur une échelle fixe, avec le même écart-type groupé de référence avant restriction, après restriction et après pondération. La restriction seule réduit le SMD maximal à 2,1411 (logit) et 1,8902 (GBM). Après pondération ATT, les deux modèles passent le seuil de 0,1 : 0,0888 pour le logit et 0,0653 pour le GBM. Le GBM équilibre mieux les covariables mesurées, mais ne conserve que 2 730 témoins et son ESS est de 71,1, contre 106,2 pour le logit : ses poids sont plus concentrés. Ces diagnostics ne prouvent pas l'absence de confusion non observée.
 
 **Q5 —** L'essai NSW estime un ATT de 1 794 $ (IC 95 % [474 ; 3 115]), alors que la comparaison naïve avec CPS donne −8 498 $. Après ajustement, les quatre estimateurs produisent des points entre 1 339 $ et 1 794 $ avec le logit et entre 1 509 $ et 1 794 $ avec le GBM ; les huit IC bootstrap contiennent la référence expérimentale. La g-computation est la plus précise selon le SE bootstrap, tandis que l'appariement GBM est le moins précis. L'AIPW est doublement robuste sous positivité et ignorabilité conditionnelle si au moins l'un des deux modèles de nuisance est correctement spécifié. Retrouver la référence ne prouve pas l'ignorabilité.
 
@@ -71,6 +72,7 @@ Reproduction depuis la racine du dépôt :
 python scripts/r2_estimators.py --bootstrap 200 --modele logit
 python scripts/r2_estimators.py --bootstrap 200 --modele gbm
 python -m pytest -q test_socle.py test_r2_estimators.py
+python scripts/validate_r2_results.py
 ```
 
 ## Limites à conserver dans le rendu
