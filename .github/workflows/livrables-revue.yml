@@ -31,3 +31,14 @@ jobs:
             output/dossier_revue_Gemima.zip
           if-no-files-found: error
           retention-days: 30
+      - name: Générer le rapport et la synthèse de remise
+        run: python scripts/generer_rapport.py --police-portable
+      - name: Emballer le dossier collectif
+        run: python scripts/emballer_rendu_collectif.py
+      - name: Archiver le dossier collectif pour validation
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendu-collectif-pour-validation
+          path: output/Causal_AI_Rendu_Collectif_Pour_Validation.zip
+          if-no-files-found: error
+          retention-days: 30
