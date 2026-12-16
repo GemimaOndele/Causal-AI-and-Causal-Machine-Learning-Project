@@ -1,8 +1,9 @@
 """Contrôles de cohérence des résultats R2 calculés sur les données réelles.
 
 À exécuter après les deux appels à scripts/r2_estimators.py.
-Échoue explicitement si les huit IC ATT, les placebos ou les diagnostics
-SMD/ESS ne respectent pas les invariants annoncés dans le rapport.
+Échoue si la structure des IC ATT, les placebos ou les diagnostics SMD/ESS
+sont incohérents. La couverture de la référence expérimentale est rapportée
+comme diagnostic descriptif, sans exiger que tous les IC la contiennent.
 """
 from __future__ import annotations
 
