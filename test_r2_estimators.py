@@ -152,3 +152,21 @@ def test_q6_placebo_ipw_and_aipw_are_null_in_randomized_trial_with_known_probabi
     aipw = cp.att_aipw(frame, ps_known, resultat="re75", placebo=True)
     assert ipw == pytest.approx(0, abs=30)
     assert aipw == pytest.approx(0, abs=30)
+
+
+def test_q4_smd_uses_same_pre_restriction_standard_deviation():
+    # The post-weighting SMD must use the pooled SD from the original sample,
+    # not a newly shrunken SD after common-support restriction.
+    from scripts.r2_estimators import _smd_reference
+
+    x = np.array([0., 2., 4., 6., 8., 10.])
+    treatment = np.array([1, 1, 1, 0, 0, 0])
+    weights = np.array([1., 1., 1., 1., 3., 1.])
+    reference_sd = np.sqrt((x[treatment == 1].var(ddof=1) +
+                            x[treatment == 0].var(ddof=1)) / 2)
+    observed = _smd_reference(x, treatment, weights, reference_sd)
+    expected = (
+        np.average(x[treatment == 1], weights=weights[treatment == 1]) -
+        np.average(x[treatment == 0], weights=weights[treatment == 0])
+    ) / reference_sd
+    assert observed == pytest.approx(expected)
