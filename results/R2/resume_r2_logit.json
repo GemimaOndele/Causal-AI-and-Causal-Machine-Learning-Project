@@ -44,6 +44,10 @@
       0.8898430920116899
     ],
     "ess_temoin_pondere": 106.1975882036508,
+    "ess_sur_temoin_retenu": 0.01832256525252774,
+    "poids_temoin_max": 7.747232873051015,
+    "poids_temoin_p95": 0.08278832721668541,
+    "part_poids_max_temoin": 0.0418769344489244,
     "max_abs_smd_initial": 2.4277468150409307,
     "max_abs_smd_apres_support": 2.1410783715290824,
     "max_abs_smd_apres": 0.08878921093754537,
