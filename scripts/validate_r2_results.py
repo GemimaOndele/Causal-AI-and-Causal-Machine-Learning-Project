@@ -81,7 +81,15 @@ def validate_model(model: str) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
         f"{model}: les IC placebo randomisés doivent contenir zéro"
     )
     assert (observational["n_bootstrap"] == 200).all()
-    assert (randomized[randomized["methode"] != "difference_moyennes"]["n_bootstrap"] == 200).all()
+    randomized_bootstrap = randomized[randomized["methode"] != "difference_moyennes"]
+    raw_difference = randomized[randomized["methode"] == "difference_moyennes"]
+    assert (randomized_bootstrap["n_bootstrap"] == 200).all()
+    assert len(raw_difference) == 1
+    assert raw_difference["ddl"].notna().all()
+    assert raw_difference["n1"].eq(185).all()
+    assert raw_difference["n0"].eq(260).all()
+    assert raw_difference["ic_bas"].le(raw_difference["effet"]).all()
+    assert raw_difference["ic_haut"].ge(raw_difference["effet"]).all()
     return summary, smd, placebo
 
 
