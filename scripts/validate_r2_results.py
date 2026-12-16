@@ -48,6 +48,9 @@ def validate_model(model: str) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
     assert overlap["n_temoin_initial"] == 15992
     assert 0 < overlap["n_temoin_retenu"] <= overlap["n_temoin_initial"]
     assert 0 < overlap["ess_temoin_pondere"] <= overlap["n_temoin_retenu"]
+    assert 0 < overlap["ess_sur_temoin_retenu"] <= 1
+    assert overlap["poids_temoin_max"] >= overlap["poids_temoin_p95"] > 0
+    assert 0 < overlap["part_poids_max_temoin"] <= 1
     for column, key in (
         ("avant_restriction", "max_abs_smd_initial"),
         ("apres_support_non_pondere", "max_abs_smd_apres_support"),
@@ -78,7 +81,15 @@ def validate_model(model: str) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
         f"{model}: les IC placebo randomisés doivent contenir zéro"
     )
     assert (observational["n_bootstrap"] == 200).all()
-    assert (randomized[randomized["methode"] != "difference_moyennes"]["n_bootstrap"] == 200).all()
+    randomized_bootstrap = randomized[randomized["methode"] != "difference_moyennes"]
+    raw_difference = randomized[randomized["methode"] == "difference_moyennes"]
+    assert (randomized_bootstrap["n_bootstrap"] == 200).all()
+    assert len(raw_difference) == 1
+    assert raw_difference["ddl"].notna().all()
+    assert raw_difference["n1"].eq(185).all()
+    assert raw_difference["n0"].eq(260).all()
+    assert raw_difference["ic_bas"].le(raw_difference["effet"]).all()
+    assert raw_difference["ic_haut"].ge(raw_difference["effet"]).all()
     return summary, smd, placebo
 
 
@@ -103,3 +114,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
