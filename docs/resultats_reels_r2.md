@@ -1,6 +1,6 @@
 # Résultats réels R2 — validation sur données NSW/CPS
 
-**Exécution validée :** GitHub Actions, workflow « Tests scientifiques », run [49777549838](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49777549838), commit `585fb0378b0f8ca76599f5147e868627293646f3`.
+**Exécution validée :** GitHub Actions, workflow « Tests scientifiques », run [49849540149](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49849540149), commit `704ade23d76ce958f7647551b601adbfad638c43`.
 
 Les deux jobs sont passés : tests automatisés `test_socle.py` et `test_r2_estimators.py`, puis exécution de Q4–Q6 sur les données réelles avec les modèles logit et gradient boosting. Le contrôle automatique `scripts/validate_r2_results.py` vérifie les dix SMD à chaque étape, la cohérence CSV/JSON, les huit IC ATT, les placebos observationnels et randomisés. Les tableaux ATT et les placebos IPW/AIPW utilisent **200 réplications bootstrap stratifiées** ; score et support sont réestimés pour les estimateurs observationnels. La différence brute randomisée utilise un IC de Welch. L'artefact `r2-real-data-results` contient les CSV, JSON et figures produits.
 
@@ -37,6 +37,10 @@ Comparaison naïve NSW traité vs CPS : **−8 498 $**, IC de Welch à 95 % **[�
 | GBM | AIPW | 1 541 | [301 ; 3 026] | 762 |
 
 Les huit intervalles bootstrap calculés contiennent la référence expérimentale de 1 794 $. Les estimations ponctuelles corrigées se situent entre 1 339 $ et 1 794 $ avec le logit, et entre 1 509 $ et 1 794 $ avec le GBM. **Réserve d'inférence :** pour l'appariement au plus proche voisin avec remise et nombre fixe de voisins, le bootstrap ordinaire peut être inconsistant (Abadie & Imbens, 2008). Son intervalle est présenté pour la comparaison demandée, mais ne doit pas être interprété comme une garantie de couverture à 95 %. La g-computation a le plus petit SE parmi les estimateurs testés pour les deux scores ; l'appariement GBM a le plus grand. L'AIPW est doublement robuste au sens suivant : sous positivité et ignorabilité conditionnelle, il est consistant si le modèle d'issue des témoins ou le score de propension est correctement spécifié. La proximité des estimations avec l'essai ne démontre toutefois pas l'ignorabilité : des facteurs non observés peuvent encore biaiser ou compenser les biais.
+
+### Concentration des poids
+
+Logit : ESS / témoins retenus = 1,83 %, poids max = 7,75 (4,19 % du poids total), P95 = 0,083. GBM : 2,60 %, max = 14,43 (7,80 % du poids total), P95 = 0,193. La concentration demeure importante malgré un équilibre moyen amélioré.
 
 ## Q6 — Placebo sur le revenu de 1975 (`re75`)
 
