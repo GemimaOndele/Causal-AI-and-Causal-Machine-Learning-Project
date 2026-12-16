@@ -12,7 +12,7 @@ Enfin, en Q6, nous utilisons le revenu de 1975 comme placebo, puisqu'il précèd
 
 ## Trois résultats à retenir
 
-- **Q4 —** présenter le compromis équilibre / support / ESS entre logit et GBM ; préciser que le SMD est calculé avec un écart-type de référence fixe.
+- **Q4 —** présenter le compromis équilibre / support / ESS : SMD maximal après pondération 0,0888 (logit) et 0,0653 (GBM), ESS 106,2 contre 71,1 ; préciser que le SMD est calculé avec un écart-type de référence fixe.
 - **Q5 —** référence NSW : +1 794 $ (IC Welch [474 ; 3 115]) ; contraste naïf NSW/CPS : −8 498 $ ; huit IC calculés contenant la référence, avec réserve d'inférence pour le bootstrap du matching.
 - **Q6 —** placebo `re75` négatif dans NSW traité/CPS, non significatif dans NSW randomisé : indice de sélection préexistante.
 
