@@ -1,6 +1,6 @@
 # R1 — Identification causale et premières estimations NSW
 
-Contribution originale à relire et intégrer au rapport partagé. Résultats issus du notebook `demarrage_projet.ipynb` (versions publiques auditées, non encore comparées au kit pédagogique original). Les estimations sont en dollars constants de 1982.
+Résultats issus du notebook `demarrage_projet.ipynb` (versions publiques auditées, non comparées au kit pédagogique original). Les estimations sont en dollars constants de 1982.
 
 ## Référence expérimentale et Q1
 
@@ -71,6 +71,15 @@ Le revenu re78 est le résultat, non une covariable d'ajustement. Une variable t
 | T ← M → R75 ← R74 → Y | R75 | Fermé | Fermé |
 | T ← M → R75 → Y | — | Ouvert | Fermé |
 | T ← M → Y | — | Ouvert | Ouvert |
+
+## Réponses synthétiques
+
+
+**Q1.** L'essai identifie l'effet moyen de l'affectation au programme parmi les 445 candidats éligibles NSW (185 traités, 260 témoins), sous randomisation, cohérence et absence d'interférence. Il ne représente pas automatiquement l'effet dans toute la population active. Dans la population randomisée, ATE et ATT coïncident en espérance. L'ajustement prétraitement sert surtout à corriger les déséquilibres aléatoires et éventuellement à gagner en précision ; ici, il déplace le point estimé de 123,63 $ et augmente légèrement l'erreur standard, donc il n'apporte pas de gain de précision observé.
+
+**Q2.** Le contraste NSW traité–CPS témoin vaut −8 497,52 $, alors que la référence randomisée vaut +1 794,34 $. Avec la décomposition « naïf = ATT + biais de sélection », le biais approximatif est −8 497,52 − 1 794,34 = −10 291,86 $. Il est négatif parce que les bénéficiaires NSW ont été recrutés parmi des personnes en difficulté, tandis que CPS représente une population active beaucoup plus large et différente. Ce calcul est une approximation : l'ATE expérimental sert de proxy à l'ATT des bénéficiaires et les deux estimations comportent une incertitude.
+
+**Q3.** Les chemins backdoor ouverts incluent notamment T ← D → Y, T ← R74 → Y, T ← R75 → Y et T ← M → Y, ainsi que les chemins indirects détaillés dans l'inventaire. Ajuster sur D, R74 et R75 bloque les chemins observés, mais laisse ouvert T ← M → Y. L'identification observationnelle exige donc une hypothèse d'ignorabilité conditionnelle qui neutralise la confusion résiduelle par M, ainsi que la positivité et la cohérence. Il ne faut pas ajuster sur re78, qui est le résultat, ni sur une variable post-traitement telle que l'emploi trouvé pendant le programme ; il faut conserver re75, qui est pré-traitement et peut confondre T et Y.
 
 ## Transmission à R2
 
