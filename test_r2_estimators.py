@@ -29,7 +29,7 @@ def test_reference_coverage_is_a_diagnostic_not_a_validity_invariant():
         "ic_bas": [0.0, 2.0, 4.0, 5.0],
         "ic_haut": [2.0, 4.0, 6.0, 7.0],
     })
-    assert count_reference_coverage(att, 3.0) == 2
+    assert count_reference_coverage(att, 3.0) == 1
 
 
 def test_q4_support_restricts_only_controls_and_reports_ess():
