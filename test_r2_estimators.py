@@ -181,3 +181,12 @@ def test_q4_smd_uses_same_pre_restriction_standard_deviation():
         np.average(x[treatment == 0], weights=weights[treatment == 0])
     ) / reference_sd
     assert observed == pytest.approx(expected)
+
+
+
+def test_q4_reports_weight_concentration_diagnostics():
+    df, ps = _toy_frame(n=1200, seed=91)
+    summary, restricted, _ = diagnostics_recouvrement(df, ps)
+    assert 0 < summary["ess_sur_temoin_retenu"] <= 1
+    assert summary["poids_temoin_max"] >= summary["poids_temoin_p95"] > 0
+    assert 0 < summary["part_poids_max_temoin"] <= 1
