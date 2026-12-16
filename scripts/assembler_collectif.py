@@ -69,7 +69,7 @@ for c in copy.deepcopy(r4.cells):
     if c.cell_type=='markdown':
         c.source=c.source.replace("identifié sans hypothèse d'ignorabilité", "identifié grâce à l'ignorabilité issue de la randomisation, sous cohérence et absence d'interférence")
         if 'Q8 — Réponse' in c.source or 'Q9 — Réponse' in c.source:
-            c.source='**Texte de la contribution R4 à harmoniser par Omar.** Les chiffres de ce texte sont ceux de la PR #24 ; les tableaux recalculés ci-dessus peuvent différer pour les modèles ML. Les effets observés et la règle métier sont reproduits. Voir `docs/controle_reexecution_r4.json`.\n\n'+c.source
+            c.source='**Texte R4 validé par Omar (R4).** Les chiffres de ce texte sont ceux de la réexécution reproductible (graine 42), identiques aux tableaux ci-dessus. Les chiffres d\'origine de la PR #24 pour les modèles ML sont remplacés. Voir `docs/validation_R4.md` et `docs/r4_stabilite.json`.\n\n'+c.source
     else:
         c.source=c.source.replace("Path('results/R4')","Path('results/integration/R4')").replace("Path('docs/r4_resultats.json')","Path('docs/resultats_integration_r4.json')")
     cells.append(c)
