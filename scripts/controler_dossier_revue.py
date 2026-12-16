@@ -20,10 +20,19 @@ def controler(emballer=False):
         assert abs(r['reference_experimentale_nsw']['effet']-r1['reference']['effet'])<1e-6
         assert len(r['att_observationnels'])==4
     provenance=json.loads((ROOT/'docs/provenance_integration.json').read_text(encoding='utf-8'))
+    # Deux contrôles complémentaires : cohérence des résultats R2 et fidélité
+    # aux fichiers de l'artefact explicitement cité par la provenance.
+    import sys
+    sys.path.insert(0,str(ROOT/'scripts'))
+    from validate_r2_results import validate_model
+    for model in ('logit','gbm'):
+        validate_model(model)
+    r2_fichiers=list((ROOT/'results/R2').glob('*.csv'))+list((ROOT/'results/R2').glob('*.json'))
+    assert r2_fichiers and all(p.stat().st_size>0 for p in r2_fichiers), 'Résultats R2 manquants ou vides'
     for path,expected in provenance['artefact_r2']['sha256_resultats'].items():
         raw=(ROOT/path).read_bytes()
-        # Le manifeste de l'artefact CI est en LF ; Git peut convertir les textes en CRLF.
-        if Path(path).suffix in ['.json','.csv','.md','.py','.ipynb']:raw=raw.replace(b'\r\n',b'\n')
+        if Path(path).suffix in ['.json','.csv','.md','.py','.ipynb']:
+            raw=raw.replace(b'\r\n',b'\n')
         assert sha(raw)==expected,f'Artefact R2 différent : {path}'
     nb=json.loads((ROOT/'integration_collective.ipynb').read_text(encoding='utf-8'))
     cells=[c for c in nb['cells'] if c['cell_type']=='code']
@@ -51,7 +60,7 @@ def controler(emballer=False):
                 for block in page.get_text('blocks'):
                     assert block[0]>=0 and block[1]>=0 and block[2]<=page.rect.width+.1 and block[3]<=page.rect.height+.1,f'Texte hors page : {name}'
             pages[name]=len(doc)
-    report={'statut':'POUR REVUE — NON VALIDÉ POUR REMISE','r1_coherence':True,'r2_artefact_sha256':True,
+    report={'statut':'POUR REVUE — NON VALIDÉ POUR REMISE','r1_coherence':True,'r2_artefact_sha256':True,'r2_validation_scientifique':True,
             'notebook_cellules_executees':len(cells),'notebook_erreurs':0,'images_r2_verifiees_dans_notebook':len(images_r2),'pages_pdf':pages,
             'validations_auteur':{'Aminata_R3':'attendue','Elias_R2':'attendue','Omar_R4':'attendue'},
             'relecture_R1':'attendue','approbation_collective':'attendue','kit_et_tests_originaux':'absents',
