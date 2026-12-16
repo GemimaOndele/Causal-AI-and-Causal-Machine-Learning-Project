@@ -25,7 +25,7 @@ Référence expérimentale NSW : **1 794 $**, IC de Welch à 95 % **[474 ; 3 115
 
 Comparaison naïve NSW traité vs CPS : **−8 498 $**, IC de Welch à 95 % **[−9 648 ; −7 347]**. Le MCO simple `re78 ~ treat` donne également −8 498 $ (IC HC3 **[−9 644 ; −7 351]**) : sans covariables, il reproduit le contraste brut.
 
-| Score | Estimateur | ATT ($) | IC bootstrap 95 % | SE bootstrap ($) |
+| Score | Estimateur | ATT ($) | IC à 95 % | SE bootstrap ($) |
 |---|---|---:|---:|---:|
 | Logit | G-computation | 1 600 | [135 ; 2 863] | 680 |
 | Logit | IPW | 1 604 | [−89 ; 3 092] | 823 |
@@ -40,7 +40,7 @@ Les huit intervalles bootstrap calculés contiennent la référence expérimenta
 
 ## Q6 — Placebo sur le revenu de 1975 (`re75`)
 
-`re75` est mesuré avant le programme. Il est donc utilisé comme résultat placebo, en excluant `re75` et `u75` de l'ajustement. Seules les covariables pré-1975 sont utilisées. Les IC ci-dessous sont bootstrap percentile à 95 % (200 réplications).
+`re75` est mesuré avant le programme. Il est donc utilisé comme résultat placebo, en excluant `re75` et `u75` de l'ajustement. Seules les covariables pré-1975 sont utilisées. Les intervalles IPW et AIPW sont des IC percentile bootstrap stratifiés à 95 % (200 réplications). L'intervalle de la différence brute NSW randomisée est un IC de Welch à 95 %.
 
 | Échantillon | Score | Méthode | Effet placebo ($) | IC bootstrap 95 % |
 |---|---|---|---:|---:|
