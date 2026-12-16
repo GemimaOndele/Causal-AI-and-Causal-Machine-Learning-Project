@@ -8,6 +8,8 @@ Les deux réglages visuels du tableau sont enregistrés et les dates synchronis�
 
 Les 20 tests du socle et de R2 passent. Le notebook exécute R1/R4 et utilise l'artefact R2 à 200 réplications (mode de recalcul disponible). Les sorties R4 réexécutées sont isolées ; les variations de certaines politiques ML doivent être examinées par Omar. Les sections historiques ci-dessous décrivent le lancement du 4 décembre et ne remplacent pas ce point actualisé.
 
+Pour la préparation de Gémima : [notes orales R1](docs/notes_orales_R1.md), [procédure de préparation du rendu](docs/preparation_remise_R1.md) et contrôles du workflow « Livrables de revue ». Générer les PDF puis lancer `python scripts/controler_dossier_revue.py --emballer` pour obtenir un ZIP pour revue avec manifeste, sans données brutes ni supports pédagogiques. Les validations des trois autres membres restent attendues.
+
 Projet ECE Paris — MSc2 Intelligence Artificielle, 2026–2027.
 
 ## Équipe et branches

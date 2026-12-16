@@ -1,0 +1,78 @@
+"""Contrôler et préparer le dossier de revue sans présumer les validations d'auteur."""
+from pathlib import Path
+import argparse,hashlib,json,subprocess,zipfile
+import fitz
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'output';OUT.mkdir(exist_ok=True)
+
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+
+def controler(emballer=False):
+    # Contrôle croisé des résultats publiés, sans relancer ni modifier les estimateurs.
+    r1=json.loads((ROOT/'results/R1/resume_r1.json').read_text(encoding='utf-8'))
+    assert abs(r1['reference']['effet']-1794.34238185)<1e-4
+    assert abs(r1['naif']['effet']+8497.51614813)<1e-4
+    assert (r1['backdoor_total'],r1['backdoor_ouverts'],r1['backdoor_residuels'])==(26,16,1)
+    for model in ['logit','gbm']:
+        r=json.loads((ROOT/f'results/R2/resume_r2_{model}.json').read_text(encoding='utf-8'))
+        assert r['bootstrap_repetitions']==200
+        assert abs(r['reference_experimentale_nsw']['effet']-r1['reference']['effet'])<1e-6
+        assert len(r['att_observationnels'])==4
+    provenance=json.loads((ROOT/'docs/provenance_integration.json').read_text(encoding='utf-8'))
+    for path,expected in provenance['artefact_r2']['sha256_resultats'].items():
+        raw=(ROOT/path).read_bytes()
+        # Le manifeste de l'artefact CI est en LF ; Git peut convertir les textes en CRLF.
+        if Path(path).suffix in ['.json','.csv','.md','.py','.ipynb']:raw=raw.replace(b'\r\n',b'\n')
+        assert sha(raw)==expected,f'Artefact R2 différent : {path}'
+    nb=json.loads((ROOT/'integration_collective.ipynb').read_text(encoding='utf-8'))
+    cells=[c for c in nb['cells'] if c['cell_type']=='code']
+    assert cells and all(c['execution_count'] is not None for c in cells)
+    assert not any(o['output_type']=='error' for c in cells for o in c['outputs'])
+    pages={}
+    for name in ['synthese_une_page_pour_revue.pdf','rapport_collectif_pour_revue.pdf']:
+        with fitz.open(OUT/'pdf'/name) as doc:
+            text='\n'.join(p.get_text() for p in doc)
+            assert 'pour revue' in text.lower(),f'Statut de revue manquant : {name}'
+            assert '\ufffd' not in text,f'Caractère invalide dans {name}'
+            assert len(doc)==1 if name.startswith('synthese') else len(doc)>=1
+            for page in doc:
+                for block in page.get_text('blocks'):
+                    assert block[0]>=0 and block[1]>=0 and block[2]<=page.rect.width+.1 and block[3]<=page.rect.height+.1,f'Texte hors page : {name}'
+            pages[name]=len(doc)
+    report={'statut':'POUR REVUE — NON VALIDÉ POUR REMISE','r1_coherence':True,'r2_artefact_sha256':True,
+            'notebook_cellules_executees':len(cells),'notebook_erreurs':0,'pages_pdf':pages,
+            'validations_auteur':{'Aminata_R3':'attendue','Elias_R2':'attendue','Omar_R4':'attendue'},
+            'relecture_R1':'attendue','approbation_collective':'attendue','kit_et_tests_originaux':'absents',
+            'donnees_brutes_incluses':False,'remise_institutionnelle':'non attestée'}
+    (OUT/'controle_dossier_revue.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+    if emballer:
+        tracked=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode('utf-8').split('\0')
+        paths=[]
+        for path in tracked:
+            if not path:continue
+            allowed=(path in ['README.md','.gitignore','projet_causal.py','test_socle.py','test_r2_estimators.py','integration_collective.ipynb','requirements.txt','requirements-livrables.txt','requirements-integration-pinned.txt']
+                     or path.startswith(('docs/','scripts/','results/R1/','results/R2/','results/R4/','results/integration/')))
+            if allowed and (ROOT/path).is_file():paths.append((path,ROOT/path))
+        paths += [('livrables/'+name,OUT/'pdf'/name) for name in pages]
+        paths += [('controle_dossier_revue.json',OUT/'controle_dossier_revue.json')]
+        hashes={name:sha(path.read_bytes()) for name,path in paths}
+        manifest={'commit_source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+                  'statut':report['statut'],'fichiers_sha256':hashes,'validations_auteur':report['validations_auteur']}
+        target=OUT/'dossier_revue_Gemima.zip'
+        with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+            for name,path in paths:z.write(path,name)
+            z.writestr('manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2))
+        with zipfile.ZipFile(target) as z:
+            assert z.testzip() is None
+            assert not any(n.startswith(('donnees/','references_privees/','.git/')) for n in z.namelist())
+            assert {n for n in z.namelist() if n.endswith('.pdf')}=={'livrables/'+n for n in pages}
+            for name,expected in hashes.items():assert sha(z.read(name))==expected
+        print(f'Archive contrôlée : {target} ({len(paths)} fichiers + manifeste)',flush=True)
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+    return report
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--emballer',action='store_true',help='Créer le ZIP de revue après contrôle.')
+    controler(parser.parse_args().emballer)

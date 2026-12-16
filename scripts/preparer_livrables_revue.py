@@ -1,5 +1,6 @@
 """Produire une synthèse une page et un rapport de revue à partir des résultats reçus."""
 from pathlib import Path
+import argparse
 import json,re,html,hashlib
 from datetime import datetime
 from reportlab.lib import colors
@@ -10,8 +11,15 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'output/pdf';OUT.mkdir(parents=True,exist_ok=True)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--police-portable',action='store_true',help='Utiliser les polices incluses avec ReportLab, même sur Windows.')
+args=parser.parse_args()
+import reportlab
+POLICES_CALIBRI=not args.police_portable and all((Path('C:/Windows/Fonts')/f).is_file() for f in ['calibri.ttf','calibrib.ttf'])
 for name,file in [('Corps','calibri.ttf'),('Gras','calibrib.ttf')]:
-    pdfmetrics.registerFont(TTFont(name,str(Path('C:/Windows/Fonts')/file)))
+    font=(Path('C:/Windows/Fonts')/file if POLICES_CALIBRI else
+          Path(reportlab.__file__).parent/'fonts'/('Vera.ttf' if name=='Corps' else 'VeraBd.ttf'))
+    pdfmetrics.registerFont(TTFont(name,str(font)))
 pdfmetrics.registerFontFamily('Corps',normal='Corps',bold='Gras',italic='Corps',boldItalic='Gras')
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='Corps',fontName='Corps',fontSize=10.2,leading=14,spaceAfter=7,textColor=colors.HexColor('#243247')))
@@ -20,6 +28,10 @@ styles.add(ParagraphStyle(name='Rubrique',fontName='Gras',fontSize=14,leading=18
 styles.add(ParagraphStyle(name='SousRubrique',fontName='Gras',fontSize=11,leading=15,spaceBefore=9,spaceAfter=5,keepWithNext=True))
 styles.add(ParagraphStyle(name='Petit',fontName='Corps',fontSize=8.5,leading=11,spaceAfter=5,textColor=colors.HexColor('#52606d')))
 styles.add(ParagraphStyle(name='Cellule',fontName='Corps',fontSize=8.6,leading=11))
+# Vera est plus large que Calibri ; garder la synthèse sur une page sur Linux aussi.
+if not POLICES_CALIBRI:
+    for name in ['Corps','Petit','Cellule']:
+        styles[name].fontSize*=.94;styles[name].leading*=.94
 W=A4[0]-88
 
 def fmt(value):return f'{value:,.0f}'.replace(',',' ')

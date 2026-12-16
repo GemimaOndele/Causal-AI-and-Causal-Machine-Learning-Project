@@ -78,4 +78,4 @@ Référence de comparaison : 1 794,34 $ (IC 95 % [474,01 ; 3 114,67]). Comparer 
 
 ## Limites et statut
 
-Cette rédaction complète les éléments théoriques de Q1–Q3 à partir des résultats du notebook déjà exécuté. Elle ne prétend pas valider le code avec les tests originaux absents. Les tableaux détaillés des moyennes, le DAG graphique final et l'intégration dans le notebook officiel sont à vérifier. Les supports de cours et les CSV ne sont pas redistribués ici.
+Cette rédaction complète les éléments théoriques de Q1–Q3 à partir des résultats du notebook exécuté. Les tableaux de moyennes, les SMD, le DAG et l'inventaire des chemins sont produits dans `results/R1/` ; le notebook individuel et la partie R1 du notebook collectif sont exécutés. La vérification technique R1 est disponible, tandis que la relecture croisée reste attendue. Le notebook et les tests pédagogiques originaux étant absents, leur compatibilité ne peut pas être déclarée. Les supports de cours et les CSV bruts ne sont pas redistribués ici.
