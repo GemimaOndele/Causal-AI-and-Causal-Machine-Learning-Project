@@ -10,7 +10,7 @@ Cette contribution couvre exclusivement les questions Q4, Q5 et Q6 de l'énoncé
 - Les poids ATT valent 1 pour les traités et `e(X)/(1-e(X))` pour les témoins, normalisés pour que leur somme soit égale au nombre de traités.
 - L'équilibre est décomposé en trois étapes dans le love plot : avant restriction, après restriction du support sans pondération, puis après pondération ATT. Les trois SMD utilisent le même écart-type groupé non pondéré calculé sur l'échantillon initial comme dénominateur de référence. Cela permet de distinguer l'amélioration due au retrait des témoins hors support de celle due aux poids ATT. L'ESS des témoins pondérés est `(sum w)^2 / sum(w^2)`.
 
-**Résultats réels.** Le logit conserve 5 796 témoins (36,2 %) et donne une ESS de 106,2 ; son SMD absolu maximal après pondération vaut 0,1024. Le GBM conserve 2 730 témoins (17,1 %), ESS 71,1, et atteint 0,0960. Le GBM passe donc le seuil diagnostique de 0,1 mais avec davantage de concentration des poids. Le seuil SMD ne démontre pas l'absence de confusion non observée. Les SMD des trois étapes utilisent le même écart-type groupé de référence, calculé sur l'échantillon initial.
+**Résultats réels.** Le logit conserve 5 796 témoins (36,2 %) et donne une ESS de 106,2 ; le SMD absolu maximal vaut 2,4277 avant restriction, 2,1411 après restriction sans poids, puis 0,0888 après pondération ATT. Le GBM conserve 2 730 témoins (17,1 %), ESS 71,1 ; les maxima correspondants sont 2,4277, 1,8902 et 0,0653. Les deux modèles passent donc le seuil diagnostique de 0,1 après pondération, avec un meilleur équilibre mesuré pour le GBM mais une ESS plus faible. Les trois étapes utilisent le même écart-type groupé de référence, calculé sur l'échantillon initial. Le seuil SMD ne démontre pas l'absence de confusion non observée.
 
 ## Q5 — ATT : g-computation, IPW, appariement et AIPW
 
@@ -32,7 +32,7 @@ Les intervalles sont des IC percentile bootstrap à 95 %, avec bootstrap stratif
 
 ## Réponses rédigées prêtes à intégrer
 
-**Q4.** On restreint uniquement les témoins parce que l'ATT vise les bénéficiaires NSW : retirer des traités modifierait la population cible. Après pondération, le GBM atteint un déséquilibre maximal de 0,096, sous le seuil usuel de 0,1, contre 0,1024 pour le logit. En contrepartie, il ne conserve que 2 730 témoins et son ESS est de 71,1, contre 106,2 pour le logit. L'ESS faible indique que l'information est concentrée sur relativement peu de témoins. Le seuil SMD et l'ESS évaluent les covariables observées et la concentration des poids, pas les facteurs non mesurés.
+**Q4.** On restreint uniquement les témoins parce que l'ATT vise les bénéficiaires NSW : retirer des traités modifierait la population cible. Avec un dénominateur SMD fixe, le déséquilibre maximal passe de 2,4277 avant restriction à 2,1411 (logit) et 1,8902 (GBM) après restriction sans poids, puis à 0,0888 et 0,0653 après pondération ATT. Les deux modèles passent donc le seuil usuel de 0,1. Le GBM équilibre mieux les covariables mesurées, mais ne conserve que 2 730 témoins et son ESS est de 71,1, contre 106,2 pour le logit : ses poids sont plus concentrés. Ces diagnostics ne prouvent pas l'absence de confusion non observée.
 
 **Q5.** L'essai NSW estime un ATT de 1 794 $ (IC 95 % [474 ; 3 115]), alors que la comparaison naïve avec CPS donne −8 498 $. Après ajustement, les quatre estimateurs produisent des points entre 1 339 $ et 1 794 $ avec le logit et entre 1 509 $ et 1 794 $ avec le GBM ; les huit IC bootstrap contiennent la référence expérimentale. La g-computation est la plus précise selon le SE bootstrap, tandis que l'appariement GBM est le moins précis. L'AIPW est doublement robuste sous positivité et ignorabilité conditionnelle si au moins l'un des deux modèles de nuisance est correctement spécifié. Retrouver la référence ne prouve pas l'ignorabilité.
 
@@ -46,7 +46,7 @@ python scripts/r2_estimators.py --bootstrap 200 --modele gbm
 python -m pytest -q test_socle.py test_r2_estimators.py
 ```
 
-Validation GitHub Actions : run [48160879604](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/48160879604), deux jobs réussis (tests + données réelles). L'artefact `r2-real-data-results` contient les résultats CSV/JSON et les six figures.
+Validation GitHub Actions : run [49777549838](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49777549838), deux jobs réussis (tests + données réelles). Le contrôle `scripts/validate_r2_results.py` valide la cohérence des SMD, les huit IC ATT et les placebos. L'artefact `r2-real-data-results` contient les résultats CSV/JSON et les six figures.
 
 ## Limites
 
