@@ -46,7 +46,7 @@ python scripts/r2_estimators.py --bootstrap 200 --modele gbm
 python -m pytest -q test_socle.py test_r2_estimators.py
 ```
 
-Validation GitHub Actions la plus récente : run [49843884461](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49843884461), commit `c2cf4b85579fd5c3304b6565459fd34f58cbcc84`, deux jobs réussis (`tests` et `real-data-r2`). Les tests exécutent `test_socle.py` et `test_r2_estimators.py` ; le job réel audite les CSV publics, vérifie les effectifs, exécute Q4–Q6 avec Logit et GBM, contrôle les résultats et archive les artefacts. La dernière modification ajoute un test de l'IC de Welch de la différence brute NSW randomisée et renforce ses contrôles de validation. L'artefact `r2-real-data-results` contient les résultats CSV/JSON et les six figures. Cette validation porte sur la tête R2 `c2cf4b8` ; elle ne vaut pas validation après synchronisation avec R1.
+Validation GitHub Actions la plus récente sur la tête R2 synchronisée : run [49849540149](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49849540149), commit `704ade23d76ce958f7647551b601adbfad638c43`, deux jobs réussis (`tests` et `real-data-r2`). Les tests exécutent `test_socle.py` et `test_r2_estimators.py` ; le job réel audite les CSV publics, vérifie les effectifs, exécute Q4–Q6 avec Logit et GBM, contrôle les résultats et archive les artefacts. La dernière modification ajoute un test de l'IC de Welch de la différence brute NSW randomisée et renforce ses contrôles de validation. L'artefact `r2-real-data-results` contient les résultats CSV/JSON et les six figures. Cette validation porte sur la tête R2 `704ade2`, synchronisée avec la base R1.
 
 ## Limites
 
