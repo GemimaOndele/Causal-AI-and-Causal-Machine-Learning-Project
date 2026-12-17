@@ -1,6 +1,6 @@
 # R1 — Identification causale et premières estimations NSW
 
-Contribution originale à relire et intégrer au rapport partagé. Résultats issus du notebook `demarrage_projet.ipynb` (versions publiques auditées, non encore comparées au kit pédagogique original). Les estimations sont en dollars constants de 1982.
+Résultats issus du notebook `demarrage_projet.ipynb` (versions publiques auditées, non encore comparées au kit pédagogique original). Les estimations sont en dollars constants de 1982.
 
 ## Référence expérimentale et Q1
 
@@ -82,7 +82,7 @@ Le revenu re78 est le résultat, non une covariable d'ajustement. Une variable t
 
 ## Transmission à R2
 
-Référence de comparaison : 1 794,34 $ (IC 95 % [474,01 ; 3 114,67]). Comparer les ATT observationnels à cette estimation en conservant les unités et en documentant le recouvrement, les SMD, la taille effective et les intervalles bootstrap. Les résultats d'Elias complètent ce diagnostic : le GBM améliore le SMD maximal pondéré (0,0960 contre 0,1024 pour le logit), mais conserve moins de témoins et présente une ESS plus faible (71,1 contre 106,2). Son placebo observationnel sur re75 détecte une sélection résiduelle. Ces résultats renforcent la prudence déjà imposée par le chemin non observé passant par M. La proximité des ATT corrigés avec la référence expérimentale ne démontre donc pas l'ignorabilité.
+Référence de comparaison : 1 794,34 $ (IC 95 % [474,01 ; 3 114,67]). Comparer les ATT observationnels à cette estimation en conservant les unités et en documentant le recouvrement, les SMD, la taille effective et les intervalles bootstrap. Les résultats d'Elias complètent ce diagnostic : le GBM améliore le SMD maximal pondéré (0,0653 contre 0,0888 pour le logit, échelle fixe de référence), mais conserve moins de témoins et présente une ESS plus faible (71,1 contre 106,2). Son placebo observationnel sur re75 détecte une sélection résiduelle. Ces résultats renforcent la prudence déjà imposée par le chemin non observé passant par M. La proximité des ATT corrigés avec la référence expérimentale ne démontre donc pas l'ignorabilité.
 
 ## Limites et statut
 
