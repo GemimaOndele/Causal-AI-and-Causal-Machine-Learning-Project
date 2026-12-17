@@ -20,7 +20,13 @@ for name,file in [('Corps','calibri.ttf'),('Gras','calibrib.ttf')]:
     font=(Path('C:/Windows/Fonts')/file if POLICES_CALIBRI else
           Path(reportlab.__file__).parent/'fonts'/('Vera.ttf' if name=='Corps' else 'VeraBd.ttf'))
     pdfmetrics.registerFont(TTFont(name,str(font)))
-pdfmetrics.registerFontFamily('Corps',normal='Corps',bold='Gras',italic='Corps',boldItalic='Gras')
+# Italiques réelles pour le rendu de *…* : Calibri (calibrii/calibriz) ou Vera (VeraIt/VeraBI).
+for name,calibri,vera in [('Italique','calibrii.ttf','VeraIt.ttf'),('GrasItalique','calibriz.ttf','VeraBI.ttf')]:
+    font=Path('C:/Windows/Fonts')/calibri
+    if not (POLICES_CALIBRI and font.is_file()):
+        font=Path(reportlab.__file__).parent/'fonts'/vera
+    pdfmetrics.registerFont(TTFont(name,str(font)))
+pdfmetrics.registerFontFamily('Corps',normal='Corps',bold='Gras',italic='Italique',boldItalic='GrasItalique')
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='Corps',fontName='Corps',fontSize=10.2,leading=14,spaceAfter=7,textColor=colors.HexColor('#243247')))
 styles.add(ParagraphStyle(name='TitreProjet',fontName='Gras',fontSize=24,leading=29,textColor=colors.HexColor('#173254'),spaceAfter=14))
@@ -122,8 +128,8 @@ rows=[['Bras','Résultat','Réduction de variance']]+[[r['bras'],r['resultat'],f
 story +=[table(rows),p("La réduction obtenue est faible (0,04 à 0,44 %). history est une covariable prétraitement. Ces IC CUPED restent approximatifs car le coefficient estimé est traité comme fixé. Les six comparaisons au contrôle ne sont pas corrigées pour multiplicité ; elles ne suffisent pas à prouver Mens supérieur à Womens.")]
 story +=[p('Harmonisation R3/R4','Rubrique'),p('La contribution R3 a été reproduite : même split stratifié 70/30 seed 42, mêmes variables et modèles du module commun, arrêt précoce inchangé. Les uplifts moyens S/T/X/DR sont 3,756 / 5,013 / 5,027 / 4,914 points. R3 rapporte les corrélations de Pearson, R4 celles de Spearman. Le Qini S régénéré est 0,00780549. La comparaison R3 à taux égal (gain S 973 $ contre 926 $, écart 47 $) reste exploratoire : le taux dépend des prédictions sur le test. Elle ne sert pas à sélectionner une politique. La décision collective conserve la règle fixe womens = 1 de R4 ; aucune supériorité du ML n’est démontrée. Voir docs/reproduction_R3.json et docs/revue_R3_integration.md.'),PageBreak()]
 text=(ROOT/'docs/r4_uplift_evaluation.md').read_text(encoding='utf-8')
-# Le paragraphe « Contrôle de réexécution R4 » ci-dessous reprend déjà l'encadré de validation du markdown.
-text='\n'.join(l for l in text.splitlines() if not l.startswith('> '))
+# Le paragraphe « Contrôle de réexécution R4 » ci-dessous reprend déjà l'encadré de validation du markdown : on ne retire que cet encadré.
+text='\n'.join(l for l in text.splitlines() if not l.startswith('> **Validation R4'))
 text=text.replace("identifié sans hypothèse d'ignorabilité", "identifié grâce à la randomisation, sous cohérence et absence d'interférence")
 story +=[p('Contrôle de réexécution R4','Rubrique'),p("Validation R4 (Omar) : les chiffres et figures de cette section sont ceux de la réexécution reproductible (graine 42), identiques sous Python 3.12 avec scikit-learn 1.4 à 1.8 et 1 à 4 threads, et identiques aux sorties du notebook collectif. Les chiffres d'origine de la PR #24 pour les modèles ML ne se reproduisent pas (code et données identiques) et sont remplacés ; le gain de T passe ainsi d'environ 862 à 763 $ pour 100 000 clients. Les effets observés, le gain de la règle métier (938 $) et l'écart de 755 $ vs tous sont inchangés. Un contrôle sur 20 graines du régresseur et 10 découpages confirme les conclusions Q8-Q9 (voir docs/validation_R4.md).")]
 story+=markdown(text)
