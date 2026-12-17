@@ -1,10 +1,10 @@
 # R1 — Identification causale et premières estimations NSW
 
-Résultats issus du notebook `demarrage_projet.ipynb` (versions publiques auditées, non comparées au kit pédagogique original). Les estimations sont en dollars constants de 1982.
+Contribution originale à relire et intégrer au rapport partagé. Résultats issus du notebook `demarrage_projet.ipynb` (versions publiques auditées, non encore comparées au kit pédagogique original). Les estimations sont en dollars constants de 1982.
 
 ## Référence expérimentale et Q1
 
-L'échantillon NSW compte 445 personnes (185 traitées, 260 témoins). Sous randomisation effective, cohérence du traitement et absence d'interférence, la différence de moyennes identifie l'effet moyen de l'affectation dans la population expérimentale éligible. Si affectation et traitement reçu coïncident, elle estime l'ATE du programme ; ATT et ATE coïncident en espérance dans cette population randomisée. L'ajustement prétraitement vise à absorber les déséquilibres aléatoires et éventuellement améliorer la précision. Ici, l'ajustement déplace l'estimation de 123,63 $ et ne réduit pas l'erreur standard (670,997 contre 694,170 $). Ce n'est pas une garantie de précision ni une preuve de biais de la randomisation.
+L'échantillon NSW comprend 445 candidats éligibles (185 affectés au programme et 260 témoins). La question causale porte sur cette population expérimentale, et non sur l'ensemble de la population active américaine. Sous randomisation effective, cohérence du traitement et absence d'interférence, la différence de moyennes identifie l'effet moyen de l'affectation au programme dans ces candidats (ATE de l'affectation ; si l'affectation correspond exactement au traitement reçu, ATE du traitement). Dans cette population randomisée, ATE et ATT coïncident en espérance. L'ajustement sur les covariables mesurées avant le traitement peut corriger de petits déséquilibres dus au hasard et améliorer la précision, mais il n'est pas nécessaire pour supprimer une confusion systématique créée par l'affectation aléatoire. Ici, l'ajustement déplace l'estimation de 123,63 $ et ne réduit pas l'erreur standard (670,997 contre 694,170 $) : il n'améliore donc pas la précision dans cette réalisation.
 
 | Estimation | Effet | IC 95 % | Erreur standard |
 |---|---:|---|---:|
@@ -29,13 +29,13 @@ La comparaison brute de 185 bénéficiaires NSW à 15 992 témoins CPS suggère 
 | u74 | -0,094 | 1,487 |
 | u75 | -0,177 | 1,192 |
 
-Les SMD montrent des déséquilibres majeurs entre NSW et CPS, notamment sur les revenus antérieurs. L'essai présente aussi quelques déséquilibres finis (par exemple nodegree), ce qui est compatible avec la randomisation sans la démontrer à lui seul. Le seuil 0,1 est un diagnostic usuel, non une condition nécessaire ou suffisante de causalité.
+Les SMD montrent des déséquilibres majeurs entre NSW et CPS, notamment sur les revenus antérieurs. L'essai présente aussi quelques déséquilibres finis (par exemple nodegree), ce qui est compatible avec la randomisation sans la démontrer à lui seul. Le seuil |SMD| < 0,1 est une règle diagnostique usuelle, pas une preuve d'échangeabilité ni une condition suffisante de causalité. Pour comparer l'équilibre avant et après pondération dans R2, le dénominateur de standardisation doit rester commun (écart-type groupé non pondéré de référence) ; seule la différence de moyennes est alors recalculée avec les poids. Cette convention évite qu'un changement du dénominateur soit confondu avec une amélioration de l'équilibre.
 
 ## Q3 — Graphe et identification
 
 Dans le DAG proposé, D représente les caractéristiques démographiques, R74/R75 les revenus antérieurs, M la motivation/capacités non observées, T le programme et Y le revenu postérieur. La lettre M désigne ici une cause commune potentielle, non un médiateur. Les chemins directs de confusion comprennent T ← D → Y, T ← R74 → Y, T ← R75 → Y et T ← M → Y. Les chemins indirects passant par les revenus ou la démographie sont recensés ci-dessous.
 
-Le contrôle de D, R74 et R75 bloque les chemins ouverts passant par ces variables en tant que non-collisionneurs ; il ne bloque pas T ← M → Y. Dans le DAG proposé, aucun ensemble de variables observées ne suffit donc à garantir l'identification. L'estimation observationnelle suppose une ignorabilité conditionnelle (pour l'ATT, indépendance de Y(0) et T conditionnellement à X), le recouvrement et la cohérence. L'hypothèse peut être justifiée par une modification du DAG dans laquelle M ne constitue plus une cause commune directe résiduelle. Les revenus antérieurs peuvent jouer un rôle de proxy, sans garantir cette hypothèse.
+Le contrôle de D, R74 et R75 bloque les chemins ouverts passant par ces variables en tant que non-collisionneurs ; il ne bloque pas T ← M → Y. Dans le DAG proposé, aucun ensemble de variables observées ne suffit donc à garantir l'identification. L'estimation observationnelle de l'ATT suppose notamment l'ignorabilité conditionnelle de Y(0) sachant X chez les traités, ainsi que le recouvrement (positivité) et la cohérence. Cette hypothèse ne découle pas du DAG proposé : elle exige de supposer que, conditionnellement aux covariables observées, la motivation/capacité non observée ne crée plus de confusion résiduelle. Les revenus antérieurs peuvent jouer un rôle de proxy, sans garantir cette hypothèse.
 
 Le revenu re78 est le résultat, non une covariable d'ajustement. Une variable telle que l'emploi trouvé pendant le programme est post-traitement et risque d'être un médiateur ou un collisionneur. En revanche re75 précède le programme et ouvre un chemin de confusion T ← R75 → Y si elle est omise ; elle doit être conservée avec les autres causes communes observées. Les indicateurs u74/u75 sont dérivés des revenus antérieurs, non de nouvelles causes indépendantes.
 
@@ -72,8 +72,7 @@ Le revenu re78 est le résultat, non une covariable d'ajustement. Une variable t
 | T ← M → R75 → Y | — | Ouvert | Fermé |
 | T ← M → Y | — | Ouvert | Ouvert |
 
-## Réponses synthétiques
-
+## Réponses synthétiques prêtes à intégrer
 
 **Q1.** L'essai identifie l'effet moyen de l'affectation au programme parmi les 445 candidats éligibles NSW (185 traités, 260 témoins), sous randomisation, cohérence et absence d'interférence. Il ne représente pas automatiquement l'effet dans toute la population active. Dans la population randomisée, ATE et ATT coïncident en espérance. L'ajustement prétraitement sert surtout à corriger les déséquilibres aléatoires et éventuellement à gagner en précision ; ici, il déplace le point estimé de 123,63 $ et augmente légèrement l'erreur standard, donc il n'apporte pas de gain de précision observé.
 
@@ -83,8 +82,8 @@ Le revenu re78 est le résultat, non une covariable d'ajustement. Une variable t
 
 ## Transmission à R2
 
-Référence de comparaison : 1 794,34 $ (IC 95 % [474,01 ; 3 114,67]). Comparer les ATT observationnels à cette estimation en conservant les unités et en documentant le recouvrement, les SMD, la taille effective et les intervalles bootstrap. La proximité de la référence ne démontre pas l'ignorabilité.
+Référence de comparaison : 1 794,34 $ (IC 95 % [474,01 ; 3 114,67]). Comparer les ATT observationnels à cette estimation en conservant les unités et en documentant le recouvrement, les SMD, la taille effective et les intervalles bootstrap. Les résultats d'Elias complètent ce diagnostic : le GBM améliore le SMD maximal pondéré (0,0960 contre 0,1024 pour le logit), mais conserve moins de témoins et présente une ESS plus faible (71,1 contre 106,2). Son placebo observationnel sur re75 détecte une sélection résiduelle. Ces résultats renforcent la prudence déjà imposée par le chemin non observé passant par M. La proximité des ATT corrigés avec la référence expérimentale ne démontre donc pas l'ignorabilité.
 
 ## Limites et statut
 
-Cette rédaction complète les éléments théoriques de Q1–Q3 à partir des résultats du notebook exécuté. Les tableaux de moyennes, les SMD, le DAG et l'inventaire des chemins sont produits dans `results/R1/` ; le notebook individuel et la partie R1 du notebook collectif sont exécutés. La vérification technique R1 est disponible, tandis que la relecture croisée reste attendue. Le notebook et les tests pédagogiques originaux étant absents, leur compatibilité ne peut pas être déclarée. Les supports de cours et les CSV bruts ne sont pas redistribués ici.
+Cette rédaction complète les éléments théoriques de Q1–Q3 à partir des résultats du notebook déjà exécuté. Elle ne prétend pas valider le code avec les tests originaux absents. Les tableaux détaillés des moyennes, le DAG graphique final et l'intégration dans le notebook officiel sont à vérifier. Les supports de cours et les CSV ne sont pas redistribués ici.
