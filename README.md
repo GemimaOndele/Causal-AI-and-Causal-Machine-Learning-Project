@@ -27,7 +27,7 @@ python -m pytest -q test_socle.py test_r2_estimators.py
 python scripts/validate_r2_results.py
 ```
 
-Le notebook collectif utilise des résultats R2 calculés à 200 réplications. Le script R2 permet de les recalculer ; voir `docs/r2_estimators.md` pour les commandes. Les données brutes sont téléchargées localement, pas redistribuées. Les résultats du notebook collectif reproduits sur bed97a0 sont conservés ; les derniers diagnostics R2 (run 49849540149, commit 704ade2) enrichissent les résumés sans modifier les tableaux et figures.
+Le notebook collectif utilise des résultats R2 calculés à 200 réplications. Le script R2 permet de les recalculer ; voir `docs/r2_estimators.md` pour les commandes. Les données brutes sont téléchargées localement, pas redistribuées. Les résultats du notebook collectif sont conservés dans la branche d'intégration ; les derniers diagnostics R2 (run 49849540149, commit 704ade2) enrichissent les résumés sans modifier les tableaux et figures.
 
 Pour générer les PDF : `python -m pip install -r requirements-livrables.txt`, puis `python scripts/generer_rapport.py --police-portable`.
 
