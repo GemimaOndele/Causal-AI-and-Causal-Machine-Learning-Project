@@ -1,0 +1,457 @@
+{
+  "projet": {
+    "id": "PVT_kwHOB6osr84BumcC",
+    "title": "Causal-AI-and-Causal-Machine-Learning-Project",
+    "public": true,
+    "views": {
+      "nodes": [
+        {
+          "name": "View 1",
+          "layout": "TABLE_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Vue d’ensemble",
+          "layout": "TABLE_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Kanban",
+          "layout": "BOARD_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Feuille de route",
+          "layout": "ROADMAP_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Par responsable",
+          "layout": "TABLE_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Tâches scientifiques",
+          "layout": "TABLE_LAYOUT",
+          "filter": "label:LaLonde,Hillstrom"
+        },
+        {
+          "name": "Livrables",
+          "layout": "TABLE_LAYOUT",
+          "filter": "label:livrable"
+        }
+      ]
+    },
+    "fields": {
+      "nodes": [
+        {},
+        {},
+        {
+          "id": "PVTSSF_lAHOB6osr84BumcCzhsqJ8A",
+          "name": "Status",
+          "options": [
+            {
+              "id": "ab782bb9",
+              "name": "À faire"
+            },
+            {
+              "id": "160ef1e3",
+              "name": "En cours"
+            },
+            {
+              "id": "7aa24234",
+              "name": "En revue"
+            },
+            {
+              "id": "f5243d50",
+              "name": "Terminé"
+            },
+            {
+              "id": "db1ad0ca",
+              "name": "Bloqué"
+            }
+          ]
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "id": "PVTSSF_lAHOB6osr84BumcCzhsqKAU",
+          "name": "Priorité",
+          "options": [
+            {
+              "id": "ecfe3f65",
+              "name": "P0 — Obligatoire"
+            },
+            {
+              "id": "00cb687e",
+              "name": "P1 — Amélioration"
+            }
+          ]
+        },
+        {
+          "id": "PVTSSF_lAHOB6osr84BumcCzhsqKXw",
+          "name": "Nature",
+          "options": [
+            {
+              "id": "78ab5eee",
+              "name": "Développement"
+            },
+            {
+              "id": "b67b7826",
+              "name": "Analyse"
+            },
+            {
+              "id": "893d9007",
+              "name": "Test"
+            },
+            {
+              "id": "25a8d0bd",
+              "name": "Documentation"
+            }
+          ]
+        },
+        {
+          "id": "PVTSSF_lAHOB6osr84BumcCzhsqKX4",
+          "name": "Partie",
+          "options": [
+            {
+              "id": "e3ee0524",
+              "name": "LaLonde"
+            },
+            {
+              "id": "69c06158",
+              "name": "Hillstrom"
+            },
+            {
+              "id": "c000b780",
+              "name": "Transverse"
+            }
+          ]
+        },
+        {},
+        {},
+        {}
+      ]
+    },
+    "items": {
+      "nodes": [
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOduZ8",
+          "content": {
+            "number": 1,
+            "title": "CML-01 — Initialisation GitHub et environnement",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/1"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "En cours"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOduqs",
+          "content": {
+            "number": 2,
+            "title": "CML-02 — Chargement des datasets",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/2"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "En revue"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOdvJc",
+          "content": {
+            "number": 3,
+            "title": "CML-03 — Référence expérimentale et Q1",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/3"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "En revue"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOdvvs",
+          "content": {
+            "number": 4,
+            "title": "CML-04 — Comparaison naïve et Q2",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/4"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "En revue"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOdwJw",
+          "content": {
+            "number": 5,
+            "title": "CML-05 — DAG et Q3",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/5"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOdw18",
+          "content": {
+            "number": 6,
+            "title": "CML-06 — Scores de propension",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/6"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOdxeQ",
+          "content": {
+            "number": 7,
+            "title": "CML-07 — Support commun et poids ATT",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/7"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOdyNg",
+          "content": {
+            "number": 8,
+            "title": "CML-08 — SMD, taille effective, love plot et Q4",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/8"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOdyz8",
+          "content": {
+            "number": 9,
+            "title": "CML-09 — Quatre estimateurs ATT",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/9"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOdzUM",
+          "content": {
+            "number": 10,
+            "title": "CML-10 — Bootstrap, forest plot et Q5",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/10"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd8jE",
+          "content": {
+            "number": 11,
+            "title": "CML-11 — Test placebo et Q6",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/11"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd8pM",
+          "content": {
+            "number": 12,
+            "title": "CML-12 — A/B test et SRM",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/12"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "En cours"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd8vI",
+          "content": {
+            "number": 13,
+            "title": "CML-13 — CUPED et Q7",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/13"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "En cours"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd81A",
+          "content": {
+            "number": 14,
+            "title": "CML-14 — Split commun et S/T-Learner",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/14"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd87k",
+          "content": {
+            "number": 15,
+            "title": "CML-15 — X-Learner et DR-Learner",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/15"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd9Dg",
+          "content": {
+            "number": 16,
+            "title": "CML-16 — Comparaison des apprenants et Q8",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/16"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd9KE",
+          "content": {
+            "number": 17,
+            "title": "CML-17 — Qini et calibration",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/17"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd9RI",
+          "content": {
+            "number": 18,
+            "title": "CML-18 — Politique de ciblage et Q9",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/18"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd9Xs",
+          "content": {
+            "number": 19,
+            "title": "CML-19 — Intégration et tests complets",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/19"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "En cours"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd9cQ",
+          "content": {
+            "number": 20,
+            "title": "CML-20 — Rapport PDF et synthèse",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/20"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd9hc",
+          "content": {
+            "number": 21,
+            "title": "CML-21 — Relecture et contrôle des livrables",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/21"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        },
+        {
+          "id": "PVTI_lAHOB6osr84BumcCzhOd9m4",
+          "content": {
+            "number": 22,
+            "title": "CML-22 — Fusion finale et dépôt",
+            "url": "https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues/22"
+          },
+          "fieldValueByName": {
+            "name": "À faire"
+          },
+          "statut_verifie": "À faire"
+        }
+      ]
+    }
+  },
+  "branches": [
+    "R1-causal-identification",
+    "R2-causal-estimators",
+    "R3-ab-testing-uplift",
+    "R4-uplift-evaluation",
+    "dev",
+    "main"
+  ],
+  "protections": {
+    "main": {
+      "revues": 1,
+      "tests": [
+        "tests"
+      ],
+      "branche_a_jour": true,
+      "admins": true,
+      "conversations": true,
+      "force_push": false,
+      "suppression": false
+    },
+    "dev": {
+      "revues": 1,
+      "tests": [
+        "tests"
+      ],
+      "branche_a_jour": true,
+      "admins": true,
+      "conversations": true,
+      "force_push": false,
+      "suppression": false
+    }
+  },
+  "nombre_tickets": 22,
+  "invitations_en_attente": [
+    "omk181920",
+    "yayeaminata12",
+    "eliascre"
+  ],
+  "limitations": [
+    "Les trois invitations au dépôt doivent être acceptées avant affectation aux comptes.",
+    "La vue Par responsable est une table avec responsables visibles ; le regroupement visuel et les champs de date de la roadmap restent à régler dans l’interface.",
+    "Kit original de code, notebook et tests indisponible dans le ZIP local.",
+    "Analyses complètes et livrables finaux à intégrer ; PR brouillon, aucune fusion effectuée."
+  ]
+}

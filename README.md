@@ -11,16 +11,56 @@ Projet ECE Paris — MSc2 Intelligence Artificielle, 2026–2027.
 | A/B testing, CUPED, S/T-Learner, Q7–Q8 | Yaye Aminata DIAGNE (`yayeaminata12`) | `R3-ab-testing-uplift` |
 | X/DR-Learner, évaluation, décision, Q8–Q9 | Omar KRARTI (`omk181920`) | `R4-uplift-evaluation` |
 
-Contributions par pull request vers `dev`, puis validation collective avant intégration dans `main`.
+Dernière séance : **mercredi 16 décembre 2026** (heure et modalités de remise à confirmer). Cibles internes : développement avant le 13 décembre, intégration le 13, rapport le 14, relecture le 15. Les descriptions des 22 tickets ont été replanifiées. Voir `docs/planning.md` pour les dates et la synchronisation du tableau Projects.
 
-Échéance : **4 décembre 2026 à 18h30 (Europe/Paris)**.
+Les contributions passent par une pull request vers `dev`, puis par une validation collective vers `main`. Les deux branches nécessitent une revue, la résolution des conversations et le contrôle `tests` réussi sur une branche à jour. Les invitations doivent être acceptées avant affectation aux comptes des collaborateurs.
 
-## Référentiel et publication
+[Tableau de suivi public](https://github.com/users/GemimaOndele/projects/8) · [22 tickets CML](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/issues)
 
-Les cinq PDF pédagogiques et le kit original sont consultés localement. Leur publication nécessite des droits explicites. Aucun droit de redistribution des supports, tests ou données ne découle de la visibilité publique du dépôt. Aucune licence globale n'est attribuée à ce stade.
+Les six vues du tableau sont créées. La vue Par responsable expose les responsables sous forme de table ; son regroupement visuel et les champs de date de la roadmap restent à régler dans l’interface.
 
-Les données NSW, CPS et Hillstrom doivent faire l'objet d'une vérification de provenance, de schéma et de compatibilité avec le kit original avant analyse. Les résultats scientifiques seront ajoutés après exécution et validation.
+## État du socle
 
-## Suivi
+Le kit ZIP disponible localement contient seulement `enonce_projet.pdf` et `projet_ml_causal.pdf`. Le squelette `projet_causal.py`, `enonce_projet.ipynb`, `test_projet.py` et les CSV originaux n'y figurent pas. Le code de ce dépôt et son notebook de démarrage ont été écrits indépendamment à partir des exigences des cinq PDF. **Leur compatibilité avec les interfaces et tests originaux reste à confirmer.**
 
-Les tickets CML-01 à CML-22 décrivent les tâches, responsables et critères de validation. Un ticket créé ne signifie pas que son travail est terminé.
+`projet_causal.py` contient les chargeurs, Welch, SMD, diagnostics, propensions, quatre estimateurs ATT, bootstrap, CUPED, S/T/X/DR learners, Qini et évaluation des politiques. `test_socle.py` comporte sept tests indépendants sur données simulées ; ils ne remplacent pas les tests du professeur.
+
+`demarrage_projet.ipynb` est exécuté pour le chargement, la référence NSW, le contraste naïf et l'A/B test Hillstrom. Q1–Q3 sont documentées dans `docs/r1_identification.md`. Les expériences R2 et R3/R4 restantes et leurs réponses doivent être validées collectivement. Les premières sorties sont enregistrées dans `docs/premiers_resultats.json`.
+
+## Installation et reproduction
+
+Python 3.12 recommandé. Depuis la racine du dépôt :
+
+```console
+python -m venv .venv
+# Windows : .venv\Scripts\activate
+# macOS/Linux : source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/recuperer_donnees.py
+python -m pytest -q test_socle.py
+python scripts/preparer_notebook.py
+python scripts/r1_diagnostics.py
+```
+
+Le script de récupération vérifie les effectifs attendus et enregistre les URL, colonnes et SHA-256 dans `docs/audit_donnees.json`. Les fichiers bruts restent dans `donnees/`, exclus de Git. Les bibliothèques causales toutes faites ne sont pas utilisées.
+
+## Sources et décisions scientifiques
+
+- NSW et CPS : versions `causaldata` diffusées par [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/), documentées et reliées aux échantillons de [Dehejia et Wahba / NBER](https://users.nber.org/~rdehejia/nswdata.html). NSW : 445 personnes (185 traitées), CPS : 15 992 témoins.
+- Hillstrom : 64 000 clients, trois bras. [Publication de Kevin Hillstrom, mars 2008](https://blog.minethatdata.com/2008/03/?m=1). Le CSV original a été récupéré par HTTP après échec HTTPS ; son contenu tabulaire est strictement identique au miroir W-Tran (les octets diffèrent). Voir les audits.
+- La spécification `matrice_ps`, le régresseur de base et les signatures sont reconstruits : à comparer au kit original dès sa récupération.
+- Le bootstrap réestime propension et support à chaque réplication ; les témoins seulement sont restreints au support des traités.
+- La SMD utilise un dénominateur non pondéré fixe. Qini utilise le gain Horvitz–Thompson divisé par N, avec ex aequo regroupés. Ces conventions sont explicites pour faciliter la comparaison aux tests originaux.
+- Un score de propension se juge aussi au recouvrement, à l'équilibre et à la taille effective. Le DAG avec motivation non observée ne permet pas de déclarer l'ignorabilité acquise.
+- Choisir le meilleur modèle sur le test puis annoncer sa performance comme indépendante produit un biais de sélection ; prévoir une validation distincte ou déclarer cette limite.
+
+## Livrables à finaliser
+
+1. Notebook complet exécuté, réponses Q1–Q9, code complété et tests vérifiés.
+2. Synthèse PDF **d'une page** : deux questions, méthodes, chiffres avec IC, limites et deux recommandations.
+3. Oral de cinq minutes par binôme, trois diapositives maximum.
+4. Rapport détaillé complémentaire souhaité par l'équipe.
+
+## Droits et publication
+
+Les cinq PDF, leurs extractions, le kit original, les tests pédagogiques et les CSV sont conservés localement. Leur accès public ne constitue pas une autorisation générale de redistribution. Ils ne sont pas publiés dans ce dépôt. Aucune licence globale n'est attribuée avant clarification des droits. Les fichiers de code présents ici sont des créations indépendantes de l'équipe assistée ; aucun corrigé ou test original n'est repris.
