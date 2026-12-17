@@ -42,7 +42,7 @@ W=A4[0]-88
 
 def fmt(value):return f'{value:,.0f}'.replace(',',' ')
 def clean(text):
-    text=text.replace('−','-').replace('–','-').replace('—','-').replace('τ̂','tau').replace('μ̂','mu').replace('φ','phi').replace('τ','tau').replace('μ','mu').replace('₀','0').replace('₁','1').replace('≈','environ ').replace('→',' vers ').replace('←',' <- ').replace('×',' x ')
+    text=text.replace('−','-').replace('–','-').replace('—','-').replace('τ̂','tau').replace('μ̂','mu').replace('φ','phi').replace('τ','tau').replace('μ','mu').replace('₀','0').replace('₁','1').replace('≈','environ ').replace('→',' -> ').replace('←',' <- ').replace('×',' x ')
     text=re.sub(r'\[([^]]+)\]\(([^)]+)\)',r'\1 (\2)',text)
     text=html.escape(text)
     text=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',text)
