@@ -33,6 +33,8 @@ jobs:
           retention-days: 30
       - name: Générer le rapport et la synthèse de remise
         run: python scripts/generer_rapport.py --police-portable
+      - name: Contrôler le texte des PDF (symboles R4, markdown)
+        run: python scripts/controler_texte_pdf.py
       - name: Emballer le dossier collectif
         run: python scripts/emballer_rendu_collectif.py
       - name: Archiver le dossier collectif pour validation
