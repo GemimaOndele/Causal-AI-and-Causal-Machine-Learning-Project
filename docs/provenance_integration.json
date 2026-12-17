@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "source_r1": "290570841484bd99f74d554263f79e443e69fc97",
   "source_r2": "704ade23d76ce958f7647551b601adbfad638c43",
   "source_r4": "2418518fc79ec049c28db6f28dda7844c6be68ee",
@@ -44,23 +44,23 @@
     "statut": "success"
   },
   "validation_integration": {
-    "commit": "59009a58e530322d14441aff898903dbf5939e33",
-    "run_tests_scientifiques": 49784282829,
-    "run_livrables_revue": 49784282728,
-    "statut": "success"
+    "commit_precedent": "b69f444462a956b02c48d2aac1dd54257fc1aba2",
+    "run_tests_scientifiques": 50070714917,
+    "run_livrables_revue": 50070715118,
+    "statut": "success sur le commit précédent ; relance requise après actualisation du générateur de rapport"
   },
   "validation_r4": {
     "pr": 27,
     "commit": "e3f6e0845c766580709dddac5e4f4ce5f12191ea",
     "auteur": "Omar KRARTI",
-    "perimetre": "Q8–Q9 et chiffres reproductibles ; harmonisation R3 et revue collective attendues",
+    "perimetre": "Q8-Q9 et chiffres reproductibles ; revue d'Omar reçue sur 1719b52, approbation à renouveler sur la tête actuelle",
     "reglage": "early_stopping inchangé ; proposition conservée pour cette intégration, sans présumer un accord collectif"
   },
   "validation_r3": {
     "pr": 28,
     "source_commit": "9ffef7564fd1fa26f68d236dd70930aa8fb31015",
     "preuve": "docs/reproduction_R3.json",
-    "decision": "Q7 et S/T reproduits ; Q9 exploratoire harmonisé avec la règle fixe R4 ; corrections à relire par Aminata"
+    "decision": "Corrections Q7-Q9 relues et approuvées par Aminata sur le commit 1719b52 ; approbation à renouveler sur la tête actuelle après synchronisation"
   },
   "integration_locale": "Compléments R2 récupérés depuis la tête R2 vérifiée ; tableaux et figures identiques à la version précédente, deux résumés enrichis. Les sorties historiques du notebook collectif sont conservées."
 }
