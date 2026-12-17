@@ -1,8 +1,8 @@
 # Résultats réels R2 — validation sur données NSW/CPS
 
-**Exécution validée la plus récente sur la branche R2 :** GitHub Actions, workflow « Tests scientifiques », run [49827955327](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49827955327), commit `fb37f1c4eb309cd5da76d599c8f88b4572d1df09`. Les deux jobs `tests` et `real-data-r2` sont terminés avec succès. Le job tests exécute `pytest -q test_socle.py test_r2_estimators.py` ; le job réel audite les CSV, vérifie les effectifs, exécute Q4–Q6 avec logit et GBM, valide les résultats et archive les artefacts sans données brutes.
+**Exécution validée la plus récente sur la branche R2 :** GitHub Actions, workflow « Tests scientifiques », run [49849540149](https://github.com/GemimaOndele/Causal-AI-and-Causal-Machine-Learning-Project/actions/runs/49849540149), commit `704ade23d76ce958f7647551b601adbfad638c43`. Les deux jobs `tests` et `real-data-r2` sont terminés avec succès. Le job tests exécute `pytest -q test_socle.py test_r2_estimators.py` ; le job réel audite les CSV, vérifie les effectifs, exécute Q4–Q6 avec logit et GBM, valide les résultats et archive les artefacts sans données brutes.
 
-Les deux jobs du dernier run sont passés : tests automatisés `test_socle.py` et `test_r2_estimators.py` (**22 tests réussis**) puis exécution de Q4–Q6 sur les données réelles avec les modèles logit et gradient boosting. Le job réel a validé les dix SMD à chaque étape, la cohérence CSV/JSON, les huit IC ATT et les placebos. Aucun échec n'est signalé dans ce run. Le contrôle automatique `scripts/validate_r2_results.py` vérifie les dix SMD à chaque étape, la cohérence CSV/JSON, les huit IC ATT, les placebos observationnels et randomisés. Chaque tableau ATT/placebo utilise **200 réplications bootstrap stratifiées**, avec réestimation du score de propension et du support à chaque réplication. L'artefact `r2-real-data-results` contient les CSV, JSON et figures produits.
+Les deux jobs du dernier run sont passés : tests automatisés `test_socle.py` et `test_r2_estimators.py` (**22 tests réussis**) puis exécution de Q4–Q6 sur les données réelles avec les modèles logit et gradient boosting. Le job réel a validé les dix SMD à chaque étape, la cohérence CSV/JSON, les huit IC ATT et les placebos. Aucun échec n'est signalé dans ce run. Le contrôle automatique `scripts/validate_r2_results.py` vérifie les dix SMD à chaque étape, la cohérence CSV/JSON, les huit IC ATT, les placebos observationnels et randomisés. Les IC des estimateurs ATT et des placebos IPW/AIPW utilisent **200 réplications bootstrap stratifiées**, avec réestimation du score de propension et du support à chaque réplication. La différence brute NSW randomisée utilise un IC de Welch, pas un bootstrap. L'artefact `r2-real-data-results` contient les CSV, JSON et figures produits.
 
 Audit des données : NSW 445 observations (185 traités, 260 témoins randomisés), CPS 15 992 témoins, Hillstrom 64 000 clients (21 307 Mens, 21 387 Womens, 21 306 No E-Mail). Aucun manquant dans les colonnes auditées. Les données brutes ne sont pas ajoutées au dépôt.
 
@@ -42,7 +42,7 @@ Les huit intervalles bootstrap calculés contiennent la référence expérimenta
 
 `re75` est mesuré avant le programme. Il est donc utilisé comme résultat placebo, en excluant `re75` et `u75` de l'ajustement. Seules les covariables pré-1975 sont utilisées. Les intervalles IPW et AIPW sont des IC percentile bootstrap stratifiés à 95 % (200 réplications). L'intervalle de la différence brute NSW randomisée est un IC de Welch à 95 %.
 
-| Échantillon | Score | Méthode | Effet placebo ($) | IC bootstrap 95 % |
+| Échantillon | Score | Méthode | Effet placebo ($) | IC à 95 % (méthode précisée) |
 |---|---|---|---:|---:|
 | NSW traités vs CPS | Logit | IPW | −1 437 | [−2 372 ; −556] |
 | NSW traités vs CPS | Logit | AIPW | −1 540 | [−2 839 ; −697] |
