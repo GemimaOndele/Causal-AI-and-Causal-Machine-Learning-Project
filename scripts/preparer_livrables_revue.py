@@ -13,7 +13,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'output/pdf';OUT.mkdir(parents=True,exist_ok=True)
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--police-portable',action='store_true',help='Utiliser les polices incluses avec ReportLab, même sur Windows.')
+parser.add_argument('--date-version',default=None,help='Date affichée dans les PDF (JJ/MM/AAAA). Par défaut : date de génération.')
 args=parser.parse_args()
+DATE_VERSION=args.date_version or datetime.now().strftime('%d/%m/%Y')
 import reportlab
 POLICES_CALIBRI=not args.police_portable and all((Path('C:/Windows/Fonts')/f).is_file() for f in ['calibri.ttf','calibrib.ttf'])
 for name,file in [('Corps','calibri.ttf'),('Gras','calibrib.ttf')]:
@@ -56,7 +58,7 @@ def table(rows,widths=None):
     return t
 def footer(canvas,doc):
     canvas.saveState();canvas.setStrokeColor(colors.HexColor('#d9e2ec'));canvas.line(44,40,A4[0]-44,40)
-    canvas.setFont('Corps',8);canvas.setFillColor(colors.HexColor('#52606d'));canvas.drawString(44,28,'ECE Paris | Causal Machine Learning | Version pour revue - 16/12/2026')
+    canvas.setFont('Corps',8);canvas.setFillColor(colors.HexColor('#52606d'));canvas.drawString(44,28,f'ECE Paris | Causal Machine Learning | Version pour revue - {DATE_VERSION}')
     canvas.drawRightString(A4[0]-44,28,str(doc.page));canvas.restoreState()
 def build(path,story):SimpleDocTemplate(str(path),pagesize=A4,leftMargin=44,rightMargin=44,topMargin=40,bottomMargin=54,title='Former, puis cibler - version pour revue',author='Equipe Causal AI and Causal Machine Learning').build(story,onFirstPage=footer,onLaterPages=footer)
 def image(path):
@@ -82,7 +84,7 @@ summary=[p('Former, puis cibler','TitreProjet'),p('Synthèse scientifique - une 
  p('Deux recommandations','Rubrique'),
  p("**1. Politique publique :** privilégier la preuve randomisée et présenter l'analyse CPS comme sensible à la sélection résiduelle. **2. Marketing :** tester prospectivement la règle simple ciblant les acheteurs d'articles femmes avant de la généraliser ; mesurer marge et désabonnements réels."),
  p("Limites : confusion non observée, ESS faible (106 logit / 71 GBM), erreur Monte-Carlo avec 200 bootstrap, réserve sur le bootstrap d'appariement, un seul split et données Hillstrom de 2008. IC exploratoires non corrigés pour multiplicité.",'Petit'),
- p("Statut : contributions R1/R2/R4 reçues ; R3 #28 reproduite ; corrections et S/T à valider par Aminata, revues croisées et rendu final attendus. Squelette et tests originaux absents. Sources : résultats R1 ; artefact R2 du run 49777549838 ; PR R4 #24 et validation #27. Aucune remise institutionnelle n'est attestée.",'Petit')]
+ p("Statut au moment de la génération : contributions R1–R4 intégrées dans le dossier de revue ; la contribution R3 (#28) est reproduite, mais sa relecture actualisée par Aminata reste à confirmer sur la tête courante. La validation R4 de référence est la PR #27 (la PR #24 a été remplacée). Les revues croisées et la validation finale de l'équipe restent distinctes des contrôles automatisés. Les contrôles de cohérence des artefacts ne valent pas réexécution complète des notebooks R3/R4 dans cette CI. Squelette et tests originaux absents. Sources : résultats R1 ; artefact R2 du run 49777549838 ; PR R3 #28 et validation R4 #27. Aucune remise institutionnelle n'est attestée.",'Petit')]
 build(OUT/'synthese_une_page_pour_revue.pdf',summary)
 
 def markdown(text):
