@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "source_r1": "290570841484bd99f74d554263f79e443e69fc97",
   "source_r2": "704ade23d76ce958f7647551b601adbfad638c43",
   "source_r4": "2418518fc79ec049c28db6f28dda7844c6be68ee",
@@ -27,8 +27,8 @@
       "results/R2/support_logit.png": "41027694ad123a90abcd07dca05eb5e3ffacef19adac3e55761160dea83fbc0e"
     }
   },
-  "tests": "21 passed (test_socle.py + test_r2_estimators.py; 14 FutureWarning non bloquants), run 49777549838",
-  "r3": "PR #28 reproduite et intégrée après corrections ; validation des corrections attendue",
+  "tests": "Tests scientifiques verts sur la tête 12e7740 (run 50365045019 : tests + real-data-r2) ; livrables de revue verts (run 50365045100).",
+  "r3": "PR #28 reproduite et intégrée après corrections ; approbation d’Aminata reçue sur une tête antérieure, renouvellement attendu sur la tête courante.",
   "environnement": {
     "numpy": "2.5.5",
     "pandas": "3.1.2",
@@ -44,23 +44,23 @@
     "statut": "success"
   },
   "validation_integration": {
-    "commit_precedent": "b69f444462a956b02c48d2aac1dd54257fc1aba2",
-    "run_tests_scientifiques": 50070714917,
-    "run_livrables_revue": 50070715118,
-    "statut": "success sur le commit précédent ; relance requise après actualisation du générateur de rapport"
+    "commit": "12e7740ecba691d287d409dd1ec8d7b333e8690a",
+    "run_tests_scientifiques": 50365045019,
+    "run_livrables_revue": 50365045100,
+    "statut": "success — jobs tests et real-data-r2 ; génération PDF, contrôles et archivage des livrables"
   },
   "validation_r4": {
     "pr": 27,
     "commit": "e3f6e0845c766580709dddac5e4f4ce5f12191ea",
     "auteur": "Omar KRARTI",
-    "perimetre": "Q8-Q9 et chiffres reproductibles ; revue d'Omar reçue sur 1719b52, approbation à renouveler sur la tête actuelle",
+    "perimetre": "Q8-Q9 et chiffres reproductibles ; approbation d’Omar reçue sur une tête antérieure, renouvellement attendu sur la tête courante",
     "reglage": "early_stopping inchangé ; proposition conservée pour cette intégration, sans présumer un accord collectif"
   },
   "validation_r3": {
     "pr": 28,
     "source_commit": "9ffef7564fd1fa26f68d236dd70930aa8fb31015",
     "preuve": "docs/reproduction_R3.json",
-    "decision": "Corrections Q7-Q9 relues et approuvées par Aminata sur le commit 1719b52 ; approbation à renouveler sur la tête actuelle après synchronisation"
+    "decision": "Corrections Q7-Q9 relues et approuvées par Aminata sur le commit 1719b52 ; approbation à renouveler sur la tête courante."
   },
   "integration_locale": "Compléments R2 récupérés depuis la tête R2 vérifiée ; tableaux et figures identiques à la version précédente, deux résumés enrichis. Les sorties historiques du notebook collectif sont conservées."
 }
