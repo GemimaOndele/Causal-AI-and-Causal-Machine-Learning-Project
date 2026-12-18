@@ -29,7 +29,7 @@ python scripts/validate_r2_results.py
 
 Le notebook collectif utilise des résultats R2 calculés à 200 réplications. Le script R2 permet de les recalculer ; voir `docs/r2_estimators.md` pour les commandes. Les données brutes sont téléchargées localement, pas redistribuées. Les résultats du notebook collectif sont conservés dans la branche d'intégration ; les derniers diagnostics R2 (run 49849540149, commit 704ade2) enrichissent les résumés sans modifier les tableaux et figures.
 
-Pour générer les PDF : `python -m pip install -r requirements-livrables.txt`, puis `python scripts/generer_rapport.py --police-portable`.
+Pour générer les livrables de revue : `python -m pip install -r requirements-livrables.txt`, puis `python scripts/preparer_livrables_revue.py --police-portable --date-version JJ/MM/AAAA` et `python scripts/generer_rapport.py --police-portable --date-version JJ/MM/AAAA`. La date de version est explicite et doit correspondre à la date réelle de génération.
 
 ## Limites scientifiques
 
