@@ -1,0 +1,15 @@
+{
+  "run_source": 49777549838,
+  "commit_source": "585fb0378b0f8ca76599f5147e868627293646f3",
+  "fichiers_restaures": [
+    "results/R2/love_plot_gbm.png",
+    "results/R2/love_plot_logit.png",
+    "results/R2/resume_r2_gbm.json",
+    "results/R2/resume_r2_logit.json",
+    "results/R2/smd_gbm.csv",
+    "results/R2/smd_logit.csv"
+  ],
+  "fichiers_controles": 14,
+  "manifeste_modifie": false,
+  "validations_auteur": "attendues"
+}

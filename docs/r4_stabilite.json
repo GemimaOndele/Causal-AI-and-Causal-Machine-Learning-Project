@@ -1,0 +1,353 @@
+{
+  "environnement": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1"
+  },
+  "n_graines": 20,
+  "n_decoupages": 10,
+  "A_graine_regresseur": {
+    "S-learner": {
+      "uplift moyen": [
+        0.04086,
+        0.04479
+      ],
+      "Qini test": [
+        0.00714,
+        0.00852
+      ],
+      "part ciblée": [
+        0.53615,
+        0.56668
+      ],
+      "gain / 100 000": [
+        874.45347,
+        1007.65147
+      ],
+      "accord règle": [
+        0.98079,
+        0.99914
+      ]
+    },
+    "T-learner": {
+      "uplift moyen": [
+        0.04689,
+        0.05158
+      ],
+      "Qini test": [
+        0.00721,
+        0.00896
+      ],
+      "part ciblée": [
+        0.56925,
+        0.62164
+      ],
+      "gain / 100 000": [
+        792.78576,
+        1015.14678
+      ],
+      "accord règle": [
+        0.84322,
+        0.94355
+      ]
+    },
+    "X-learner": {
+      "uplift moyen": [
+        0.04725,
+        0.05173
+      ],
+      "Qini test": [
+        0.00687,
+        0.00867
+      ],
+      "part ciblée": [
+        0.54122,
+        0.58534
+      ],
+      "gain / 100 000": [
+        923.48532,
+        1028.41974
+      ],
+      "accord règle": [
+        0.94824,
+        0.99852
+      ]
+    },
+    "DR-learner": {
+      "uplift moyen": [
+        0.04733,
+        0.05135
+      ],
+      "Qini test": [
+        0.00566,
+        0.00855
+      ],
+      "part ciblée": [
+        0.54435,
+        0.58401
+      ],
+      "gain / 100 000": [
+        771.39288,
+        1000.46846
+      ],
+      "accord règle": [
+        0.94878,
+        0.99235
+      ]
+    },
+    "Règle métier": {
+      "Qini test": [
+        0.00581,
+        0.00581
+      ],
+      "gain / 100 000": [
+        938.16365,
+        938.16365
+      ]
+    },
+    "Envoyer à tous": {
+      "gain / 100 000": [
+        183.01062,
+        183.01062
+      ]
+    },
+    "Apprenant retenu (validation)": {
+      "S-learner": 15,
+      "T-learner": 3,
+      "X-learner": 2
+    },
+    "Règle > apprenant retenu en validation (part des runs)": 1.0,
+    "Apprenant retenu en validation > règle sur le test (part des runs, confirmatoire)": 1.0,
+    "Enveloppe oracle descriptive : max des 4 apprenants > règle sur le test (optimiste)": 1.0,
+    "Règle > envoyer à tous (part des runs)": 1.0
+  },
+  "B_sans_arret_precoce": {
+    "S-learner": {
+      "uplift moyen": [
+        0.04252,
+        0.04252
+      ],
+      "Qini test": [
+        0.00726,
+        0.00726
+      ],
+      "part ciblée": [
+        0.56535,
+        0.56535
+      ],
+      "gain / 100 000": [
+        902.40475,
+        902.40475
+      ],
+      "accord règle": [
+        0.9804,
+        0.9804
+      ]
+    },
+    "T-learner": {
+      "uplift moyen": [
+        0.04909,
+        0.04909
+      ],
+      "Qini test": [
+        0.00824,
+        0.00824
+      ],
+      "part ciblée": [
+        0.60244,
+        0.60244
+      ],
+      "gain / 100 000": [
+        968.76952,
+        968.76952
+      ],
+      "accord règle": [
+        0.89772,
+        0.89772
+      ]
+    },
+    "X-learner": {
+      "uplift moyen": [
+        0.0492,
+        0.0492
+      ],
+      "Qini test": [
+        0.00767,
+        0.00767
+      ],
+      "part ciblée": [
+        0.55411,
+        0.55411
+      ],
+      "gain / 100 000": [
+        999.84385,
+        999.84385
+      ],
+      "accord règle": [
+        0.97837,
+        0.97837
+      ]
+    },
+    "DR-learner": {
+      "uplift moyen": [
+        0.04922,
+        0.04922
+      ],
+      "Qini test": [
+        0.00711,
+        0.00711
+      ],
+      "part ciblée": [
+        0.55785,
+        0.55785
+      ],
+      "gain / 100 000": [
+        936.13367,
+        936.13367
+      ],
+      "accord règle": [
+        0.9587,
+        0.9587
+      ]
+    },
+    "Règle métier": {
+      "Qini test": [
+        0.00581,
+        0.00581
+      ],
+      "gain / 100 000": [
+        938.16365,
+        938.16365
+      ]
+    },
+    "Envoyer à tous": {
+      "gain / 100 000": [
+        183.01062,
+        183.01062
+      ]
+    },
+    "Apprenant retenu (validation)": {
+      "S-learner": 20
+    },
+    "Règle > apprenant retenu en validation (part des runs)": 1.0,
+    "Apprenant retenu en validation > règle sur le test (part des runs, confirmatoire)": 1.0,
+    "Enveloppe oracle descriptive : max des 4 apprenants > règle sur le test (optimiste)": 1.0,
+    "Règle > envoyer à tous (part des runs)": 1.0
+  },
+  "C_graine_decoupage": {
+    "S-learner": {
+      "uplift moyen": [
+        0.03484,
+        0.04198
+      ],
+      "Qini test": [
+        0.00665,
+        0.00918
+      ],
+      "part ciblée": [
+        0.47587,
+        0.55239
+      ],
+      "gain / 100 000": [
+        1082.13616,
+        1699.71893
+      ],
+      "accord règle": [
+        0.92864,
+        0.98938
+      ]
+    },
+    "T-learner": {
+      "uplift moyen": [
+        0.03978,
+        0.04794
+      ],
+      "Qini test": [
+        0.00504,
+        0.00938
+      ],
+      "part ciblée": [
+        0.51843,
+        0.63335
+      ],
+      "gain / 100 000": [
+        903.49781,
+        1745.78389
+      ],
+      "accord règle": [
+        0.8319,
+        0.91818
+      ]
+    },
+    "X-learner": {
+      "uplift moyen": [
+        0.0397,
+        0.04772
+      ],
+      "Qini test": [
+        0.00654,
+        0.00995
+      ],
+      "part ciblée": [
+        0.51179,
+        0.5926
+      ],
+      "gain / 100 000": [
+        1116.33354,
+        1965.17801
+      ],
+      "accord règle": [
+        0.92122,
+        0.98399
+      ]
+    },
+    "DR-learner": {
+      "uplift moyen": [
+        0.04086,
+        0.04829
+      ],
+      "Qini test": [
+        0.00577,
+        0.00969
+      ],
+      "part ciblée": [
+        0.51187,
+        0.56566
+      ],
+      "gain / 100 000": [
+        1072.76702,
+        1908.807
+      ],
+      "accord règle": [
+        0.93301,
+        0.99016
+      ]
+    },
+    "Règle métier": {
+      "Qini test": [
+        0.00733,
+        0.01069
+      ],
+      "gain / 100 000": [
+        1116.48969,
+        2109.77514
+      ]
+    },
+    "Envoyer à tous": {
+      "gain / 100 000": [
+        370.3935,
+        1541.53654
+      ]
+    },
+    "Apprenant retenu (validation)": {
+      "X-learner": 5,
+      "DR-learner": 3,
+      "S-learner": 2
+    },
+    "Règle > apprenant retenu en validation (part des runs)": 0.4,
+    "Apprenant retenu en validation > règle sur le test (part des runs, confirmatoire)": 0.2,
+    "Enveloppe oracle descriptive : max des 4 apprenants > règle sur le test (optimiste)": 0.4,
+    "Règle > envoyer à tous (part des runs)": 1.0
+  }
+}

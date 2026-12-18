@@ -1,0 +1,27 @@
+chemin,ouvert_sans_controle,ouvert_apres
+T ← D → R74 → R75 ← M → Y,False,False
+T ← D → R74 → R75 → Y,True,False
+T ← D → R74 → Y,True,False
+T ← D → R75 ← M → Y,False,False
+T ← D → R75 ← R74 → Y,False,False
+T ← D → R75 → Y,True,False
+T ← D → Y,True,False
+T ← M → R75 ← D → R74 → Y,False,False
+T ← M → R75 ← D → Y,False,False
+T ← M → R75 ← R74 ← D → Y,False,False
+T ← M → R75 ← R74 → Y,False,False
+T ← M → R75 → Y,True,False
+T ← M → Y,True,True
+T ← R74 ← D → R75 ← M → Y,False,False
+T ← R74 ← D → R75 → Y,True,False
+T ← R74 ← D → Y,True,False
+T ← R74 → R75 ← D → Y,False,False
+T ← R74 → R75 ← M → Y,False,False
+T ← R74 → R75 → Y,True,False
+T ← R74 → Y,True,False
+T ← R75 ← D → R74 → Y,True,False
+T ← R75 ← D → Y,True,False
+T ← R75 ← M → Y,True,False
+T ← R75 ← R74 ← D → Y,True,False
+T ← R75 ← R74 → Y,True,False
+T ← R75 → Y,True,False

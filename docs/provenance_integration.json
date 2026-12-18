@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-18",
+  "source_r1": "290570841484bd99f74d554263f79e443e69fc97",
+  "source_r2": "704ade23d76ce958f7647551b601adbfad638c43",
+  "source_r4": "2418518fc79ec049c28db6f28dda7844c6be68ee",
+  "artefact_r2": {
+    "run": 49849540149,
+    "nom": "r2-real-data-results",
+    "commit_calcul": "704ade23d76ce958f7647551b601adbfad638c43",
+    "recalcul_local": false,
+    "repetitions": 200,
+    "validation": "scripts/validate_r2_results.py — 8 IC ATT, placebos, SMD/ESS et cohérence CSV/JSON validés",
+    "sha256_resultats": {
+      "results/R2/att_gbm.csv": "a27a6c376b41a619e19629729864fbd87695a2db2da714c7c59b133a749f212a",
+      "results/R2/att_logit.csv": "b00d1e2b312041d1b993161f4348ebac13a0805d7db57ebb35420867fb7ad221",
+      "results/R2/forest_att_gbm.png": "5b81ee212c139dcad6c36aa5e790fe0a2dcf6a30bafff0ee211d6dc5224f36d7",
+      "results/R2/forest_att_logit.png": "96d27b8af662fc7a735f888af57047b2b4ea577068214a9fb01617a47e011947",
+      "results/R2/love_plot_gbm.png": "4ee40e5bd472ceb1144d4aff18ad83239c6ef898a591b1938e5a29cd0344b684",
+      "results/R2/love_plot_logit.png": "618d6fe84bbc14b997ea9edec8be5756e028dc9e4ddd4a89d07658b874bdba7b",
+      "results/R2/placebo_re75_gbm.csv": "7705e701b058485f976854d5259d6ecb13c75885192a7bb78b7f2bb4ba1e6a45",
+      "results/R2/placebo_re75_logit.csv": "9f145deed0d28584aad9827b6fb4f6fcb9d8b89ebb4715a2a01987f1d7497de3",
+      "results/R2/resume_r2_gbm.json": "c8f74970977213b184823188a3adc0dd15accfa718f9a076ada0a669982e6cdf",
+      "results/R2/resume_r2_logit.json": "b20f2139a0e309a79f00cdf56244f6f1757fe6d407a0e4287264a657e7c73886",
+      "results/R2/smd_gbm.csv": "4fb7f39d21597e34a18fb3b3135bb7cbe099640471e901431b130654b65ae55f",
+      "results/R2/smd_logit.csv": "7643839fa736579b73f1330abef969ad94230cbe008cd9b73001b6fd0f01e0c3",
+      "results/R2/support_gbm.png": "2c5944aa1301e884a5639a26d58690ade74dc4e9faeb3f4cf6390924137203ae",
+      "results/R2/support_logit.png": "41027694ad123a90abcd07dca05eb5e3ffacef19adac3e55761160dea83fbc0e"
+    }
+  },
+  "tests": "Sur la tête PR actuelle bcf57d3 : Tests scientifiques #260 (push, run 50377604065) et #261 (pull_request, run 50377609031), incluant tests et real-data-r2 ; Livrables de revue #118 (push, run 50377604082) et #119 (pull_request, run 50377608942). Les quatre runs sont success.",
+  "r3": "PR #28 reproduite et intégrée après corrections ; la revue d'Aminata du 18/12 à 20:01 est DISMISSED après le commit bcf57d3 de 20:02 et ne constitue pas une approbation active de la tête courante.",
+  "environnement": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0"
+  },
+  "validation_r2": {
+    "commit_validateur": "704ade23d76ce958f7647551b601adbfad638c43",
+    "run_tests_scientifiques": 49849540149,
+    "statut": "success"
+  },
+  "validation_integration": {
+    "commit": "bcf57d30333274c876798caa91e66e36dfde791b",
+    "tests_scientifiques_push": 50377604065,
+    "tests_scientifiques_pull_request": 50377609031,
+    "livrables_revue_push": 50377604082,
+    "livrables_revue_pull_request": 50377608942,
+    "statut": "success — les quatre runs push et pull_request sont verts ; tests, real-data-r2, génération et contrôles des livrables."
+  },
+  "validation_r4": {
+    "pr": 27,
+    "commit": "e3f6e0845c766580709dddac5e4f4ce5f12191ea",
+    "auteur": "Omar KRARTI",
+    "perimetre": "Omar a soumis une revue APPROVED sur la tête bcf57d3 le 18/12/2026 à 21:07 ; approbation R4 active sur cette tête.",
+    "reglage": "early_stopping inchangé ; proposition conservée pour cette intégration, sans présumer un accord collectif",
+    "validation_humaine": "Omar : APPROVED sur bcf57d3 ; Aminata : dernière revue DISMISSED ; Elias : COMMENTED, approbation technique d'intégration non encore donnée."
+  },
+  "validation_r3": {
+    "pr": 28,
+    "source_commit": "9ffef7564fd1fa26f68d236dd70930aa8fb31015",
+    "preuve": "docs/reproduction_R3.json",
+    "decision": "Corrections Q7-Q9 relues par Aminata sur une tête antérieure ; sa revue du 18/12 à 20:01 est DISMISSED après le commit bcf57d3 de 20:02. Aucun APPROVE d'Aminata n'est actif sur la tête courante."
+  },
+  "integration_locale": "Compléments R2 récupérés depuis la tête R2 vérifiée ; tableaux et figures identiques à la version précédente, deux résumés enrichis. Les sorties historiques du notebook collectif sont conservées."
+}
