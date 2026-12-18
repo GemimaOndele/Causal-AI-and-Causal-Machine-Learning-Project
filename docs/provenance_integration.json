@@ -27,8 +27,8 @@
       "results/R2/support_logit.png": "41027694ad123a90abcd07dca05eb5e3ffacef19adac3e55761160dea83fbc0e"
     }
   },
-  "tests": "Tests scientifiques verts sur la tête 12e7740 (run 50365045019 : tests + real-data-r2) ; livrables de revue verts (run 50365045100).",
-  "r3": "PR #28 reproduite et intégrée après corrections ; approbation d’Aminata reçue sur une tête antérieure, renouvellement attendu sur la tête courante.",
+  "tests": "Sur la tête PR actuelle bcf57d3 : Tests scientifiques #260 (push, run 50377604065) et #261 (pull_request, run 50377609031), incluant tests et real-data-r2 ; Livrables de revue #118 (push, run 50377604082) et #119 (pull_request, run 50377608942). Les quatre runs sont success.",
+  "r3": "PR #28 reproduite et intégrée après corrections ; la revue d'Aminata du 18/12 à 20:01 est DISMISSED après le commit bcf57d3 de 20:02 et ne constitue pas une approbation active de la tête courante.",
   "environnement": {
     "numpy": "2.5.5",
     "pandas": "3.1.2",
@@ -44,23 +44,26 @@
     "statut": "success"
   },
   "validation_integration": {
-    "commit": "12e7740ecba691d287d409dd1ec8d7b333e8690a",
-    "run_tests_scientifiques": 50365045019,
-    "run_livrables_revue": 50365045100,
-    "statut": "success — jobs tests et real-data-r2 ; génération PDF, contrôles et archivage des livrables"
+    "commit": "bcf57d30333274c876798caa91e66e36dfde791b",
+    "tests_scientifiques_push": 50377604065,
+    "tests_scientifiques_pull_request": 50377609031,
+    "livrables_revue_push": 50377604082,
+    "livrables_revue_pull_request": 50377608942,
+    "statut": "success — les quatre runs push et pull_request sont verts ; tests, real-data-r2, génération et contrôles des livrables."
   },
   "validation_r4": {
     "pr": 27,
     "commit": "e3f6e0845c766580709dddac5e4f4ce5f12191ea",
     "auteur": "Omar KRARTI",
-    "perimetre": "Q8-Q9 et chiffres reproductibles ; approbation d’Omar reçue sur une tête antérieure, renouvellement attendu sur la tête courante",
-    "reglage": "early_stopping inchangé ; proposition conservée pour cette intégration, sans présumer un accord collectif"
+    "perimetre": "Omar a soumis une revue APPROVED sur la tête bcf57d3 le 18/12/2026 à 21:07 ; approbation R4 active sur cette tête.",
+    "reglage": "early_stopping inchangé ; proposition conservée pour cette intégration, sans présumer un accord collectif",
+    "validation_humaine": "Omar : APPROVED sur bcf57d3 ; Aminata : dernière revue DISMISSED ; Elias : COMMENTED, approbation technique d'intégration non encore donnée."
   },
   "validation_r3": {
     "pr": 28,
     "source_commit": "9ffef7564fd1fa26f68d236dd70930aa8fb31015",
     "preuve": "docs/reproduction_R3.json",
-    "decision": "Corrections Q7-Q9 relues et approuvées par Aminata sur le commit 1719b52 ; approbation à renouveler sur la tête courante."
+    "decision": "Corrections Q7-Q9 relues par Aminata sur une tête antérieure ; sa revue du 18/12 à 20:01 est DISMISSED après le commit bcf57d3 de 20:02. Aucun APPROVE d'Aminata n'est actif sur la tête courante."
   },
   "integration_locale": "Compléments R2 récupérés depuis la tête R2 vérifiée ; tableaux et figures identiques à la version précédente, deux résumés enrichis. Les sorties historiques du notebook collectif sont conservées."
 }
