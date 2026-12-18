@@ -13,7 +13,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'output/pdf';OUT.mkdir(parents=True,exist_ok=True)
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--police-portable',action='store_true',help='Utiliser les polices incluses avec ReportLab, même sur Windows.')
+parser.add_argument('--date-version',default=None,help='Date affichée dans les PDF (JJ/MM/AAAA). Par défaut : date de génération.')
 args=parser.parse_args()
+DATE_VERSION=args.date_version or datetime.now().strftime('%d/%m/%Y')
 import reportlab
 POLICES_CALIBRI=not args.police_portable and all((Path('C:/Windows/Fonts')/f).is_file() for f in ['calibri.ttf','calibrib.ttf'])
 for name,file in [('Corps','calibri.ttf'),('Gras','calibrib.ttf')]:
@@ -56,7 +58,7 @@ def table(rows,widths=None):
     return t
 def footer(canvas,doc):
     canvas.saveState();canvas.setStrokeColor(colors.HexColor('#d9e2ec'));canvas.line(44,40,A4[0]-44,40)
-    canvas.setFont('Corps',8);canvas.setFillColor(colors.HexColor('#52606d'));canvas.drawString(44,28,'ECE Paris | Causal Machine Learning | Projet collectif - 17/12/2026')
+    canvas.setFont('Corps',8);canvas.setFillColor(colors.HexColor('#52606d'));canvas.drawString(44,28,f'ECE Paris | Causal Machine Learning | Projet collectif - {DATE_VERSION}')
     canvas.drawRightString(A4[0]-44,28,str(doc.page));canvas.restoreState()
 def build(path,story):SimpleDocTemplate(str(path),pagesize=A4,leftMargin=44,rightMargin=44,topMargin=40,bottomMargin=54,title='Former, puis cibler',author='Equipe Causal AI and Causal Machine Learning').build(story,onFirstPage=footer,onLaterPages=footer)
 def image(path):
@@ -106,7 +108,7 @@ def markdown(text):
         result.append(p(' '.join(paragraph)))
     return result
 
-story=[p('ECE Paris | MSc 2 Intelligence Artificielle','Petit'),Spacer(1,35),p('Former, puis cibler','TitreProjet'),p('Du biais de sélection à la décision marketing','Rubrique'),p('Rapport collectif — Causal AI and Causal Machine Learning'),Spacer(1,22),p('Gémima ONDELE POUROU · Elias CREMINTER · Yaye Aminata DIAGNE · Omar KRARTI'),p('16 décembre 2026'),Spacer(1,20),p('Objectifs','Rubrique'),p("Nous étudions deux décisions à partir de données réelles : mesurer l'effet causal du programme NSW sur les revenus, puis identifier une politique de ciblage d'e-mail promotionnel dans l'expérience Hillstrom."),table([['Partie','Responsable','Questions'],['Identification causale','Gémima','Q1-Q3'],['Estimateurs causaux','Elias','Q4-Q6'],['A/B test, CUPED, S/T','Aminata','Q7-Q8'],['X/DR, Qini et politique','Omar','Q8-Q9']]),p('Principaux résultats','Rubrique'),p("L'essai NSW indique un effet positif. Le placebo observationnel révèle cependant une sélection résiduelle. Pour Hillstrom, une règle métier simple obtient un gain estimé sans que le ML démontre un avantage. Les conclusions sont conditionnelles aux hypothèses exposées dans ce rapport."),p('Plan : identification et estimations NSW ; recouvrement, ATT et placebo ; expérimentation Hillstrom ; méta-apprenants et décision ; limites et reproductibilité.'),PageBreak()]
+story=[p('ECE Paris | MSc 2 Intelligence Artificielle','Petit'),Spacer(1,35),p('Former, puis cibler','TitreProjet'),p('Du biais de sélection à la décision marketing','Rubrique'),p('Rapport collectif — Causal AI and Causal Machine Learning'),Spacer(1,22),p('Gémima ONDELE POUROU · Elias CREMINTER · Yaye Aminata DIAGNE · Omar KRARTI'),p(DATE_VERSION),Spacer(1,20),p('Objectifs','Rubrique'),p("Nous étudions deux décisions à partir de données réelles : mesurer l'effet causal du programme NSW sur les revenus, puis identifier une politique de ciblage d'e-mail promotionnel dans l'expérience Hillstrom."),table([['Partie','Responsable','Questions'],['Identification causale','Gémima','Q1-Q3'],['Estimateurs causaux','Elias','Q4-Q6'],['A/B test, CUPED, S/T','Aminata','Q7-Q8'],['X/DR, Qini et politique','Omar','Q8-Q9']]),p('Principaux résultats','Rubrique'),p("L'essai NSW indique un effet positif. Le placebo observationnel révèle cependant une sélection résiduelle. Pour Hillstrom, une règle métier simple obtient un gain estimé sans que le ML démontre un avantage. Les conclusions sont conditionnelles aux hypothèses exposées dans ce rapport."),p('Plan : identification et estimations NSW ; recouvrement, ATT et placebo ; expérimentation Hillstrom ; méta-apprenants et décision ; limites et reproductibilité.'),PageBreak()]
 text=(ROOT/'docs/r1_identification.md').read_text(encoding='utf-8').split('### Inventaire exhaustif')[0]
 story+=markdown(text)+[image(ROOT/'results/R1/dag_nsw.png'),p('Figure R1 - DAG proposé : la motivation non observée laisse un chemin de confusion ouvert.','Petit'),Spacer(1,12)]
 text=(ROOT/'docs/resultats_reels_r2.md').read_text(encoding='utf-8').split('## Réponses Q4–Q6 prêtes à intégrer')[0]
