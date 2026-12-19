@@ -1,0 +1,269 @@
+{
+  "date_verification": "2026-12-16",
+  "membres_acceptes": [
+    "GemimaOndele",
+    "eliascre",
+    "omk181920"
+  ],
+  "invitations_en_attente": [
+    "yayeaminata12"
+  ],
+  "projet": {
+    "id": "PVT_kwHOB6osr84BumcC",
+    "title": "Causal-AI-and-Causal-Machine-Learning-Project",
+    "public": true,
+    "fields": {
+      "nodes": [
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ74",
+          "name": "Title",
+          "dataType": "TITLE"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ78",
+          "name": "Assignees",
+          "dataType": "ASSIGNEES"
+        },
+        {
+          "id": "PVTSSF_lAHOB6osr84BumcCzhsqJ8A",
+          "name": "Status",
+          "options": [
+            {
+              "id": "ab782bb9",
+              "name": "À faire"
+            },
+            {
+              "id": "160ef1e3",
+              "name": "En cours"
+            },
+            {
+              "id": "7aa24234",
+              "name": "En revue"
+            },
+            {
+              "id": "f5243d50",
+              "name": "Terminé"
+            },
+            {
+              "id": "db1ad0ca",
+              "name": "Bloqué"
+            }
+          ]
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8E",
+          "name": "Labels",
+          "dataType": "LABELS"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8I",
+          "name": "Linked pull requests",
+          "dataType": "LINKED_PULL_REQUESTS"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8M",
+          "name": "Milestone",
+          "dataType": "MILESTONE"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8Q",
+          "name": "Repository",
+          "dataType": "REPOSITORY"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8Y",
+          "name": "Reviewers",
+          "dataType": "REVIEWERS"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8c",
+          "name": "Parent issue",
+          "dataType": "PARENT_ISSUE"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8g",
+          "name": "Sub-issues progress",
+          "dataType": "SUB_ISSUES_PROGRESS"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8k",
+          "name": "Created",
+          "dataType": "CREATED"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8o",
+          "name": "Updated",
+          "dataType": "UPDATED"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqJ8s",
+          "name": "Closed",
+          "dataType": "CLOSED"
+        },
+        {
+          "id": "PVTSSF_lAHOB6osr84BumcCzhsqKAU",
+          "name": "Priorité",
+          "options": [
+            {
+              "id": "ecfe3f65",
+              "name": "P0 — Obligatoire"
+            },
+            {
+              "id": "00cb687e",
+              "name": "P1 — Amélioration"
+            }
+          ]
+        },
+        {
+          "id": "PVTSSF_lAHOB6osr84BumcCzhsqKXw",
+          "name": "Nature",
+          "options": [
+            {
+              "id": "78ab5eee",
+              "name": "Développement"
+            },
+            {
+              "id": "b67b7826",
+              "name": "Analyse"
+            },
+            {
+              "id": "893d9007",
+              "name": "Test"
+            },
+            {
+              "id": "25a8d0bd",
+              "name": "Documentation"
+            }
+          ]
+        },
+        {
+          "id": "PVTSSF_lAHOB6osr84BumcCzhsqKX4",
+          "name": "Partie",
+          "options": [
+            {
+              "id": "e3ee0524",
+              "name": "LaLonde"
+            },
+            {
+              "id": "69c06158",
+              "name": "Hillstrom"
+            },
+            {
+              "id": "c000b780",
+              "name": "Transverse"
+            }
+          ]
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqKY8",
+          "name": "Échéance",
+          "dataType": "DATE"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqKZ0",
+          "name": "Heure cible",
+          "dataType": "TEXT"
+        },
+        {
+          "id": "PVTF_lAHOB6osr84BumcCzhsqKa0",
+          "name": "Sprint",
+          "dataType": "TEXT"
+        }
+      ]
+    },
+    "views": {
+      "nodes": [
+        {
+          "id": "PVTV_lAHOB6osr84BumcCzgM3hR4",
+          "name": "View 1",
+          "layout": "TABLE_LAYOUT",
+          "groupByFields": {
+            "nodes": []
+          }
+        },
+        {
+          "id": "PVTV_lAHOB6osr84BumcCzgM3iI0",
+          "name": "Vue d’ensemble",
+          "layout": "TABLE_LAYOUT",
+          "groupByFields": {
+            "nodes": []
+          }
+        },
+        {
+          "id": "PVTV_lAHOB6osr84BumcCzgM3iI8",
+          "name": "Kanban",
+          "layout": "BOARD_LAYOUT",
+          "groupByFields": {
+            "nodes": []
+          }
+        },
+        {
+          "id": "PVTV_lAHOB6osr84BumcCzgM3iK0",
+          "name": "Feuille de route",
+          "layout": "ROADMAP_LAYOUT",
+          "groupByFields": {
+            "nodes": []
+          }
+        },
+        {
+          "id": "PVTV_lAHOB6osr84BumcCzgM3iLA",
+          "name": "Par responsable",
+          "layout": "TABLE_LAYOUT",
+          "groupByFields": {
+            "nodes": [
+              {
+                "name": "Assignees"
+              }
+            ]
+          }
+        },
+        {
+          "id": "PVTV_lAHOB6osr84BumcCzgM3iLI",
+          "name": "Tâches scientifiques",
+          "layout": "TABLE_LAYOUT",
+          "groupByFields": {
+            "nodes": []
+          }
+        },
+        {
+          "id": "PVTV_lAHOB6osr84BumcCzgM3iLc",
+          "name": "Livrables",
+          "layout": "TABLE_LAYOUT",
+          "groupByFields": {
+            "nodes": []
+          }
+        }
+      ]
+    }
+  },
+  "statuts": {
+    "2": "En revue",
+    "3": "En revue",
+    "4": "En revue",
+    "5": "En revue",
+    "6": "En revue",
+    "7": "En revue",
+    "8": "En revue",
+    "9": "En revue",
+    "10": "En revue",
+    "11": "En revue",
+    "15": "En revue",
+    "16": "En revue",
+    "17": "En revue",
+    "18": "En revue",
+    "1": "En cours",
+    "12": "En cours",
+    "13": "En cours",
+    "14": "À faire",
+    "19": "En cours",
+    "20": "En cours",
+    "21": "À faire",
+    "22": "À faire"
+  },
+  "planning": "docs/planning.md : 5 au 16 décembre ; heures non confirmées",
+  "PR_R2": 25,
+  "PR_R4": 24,
+  "PR_R3": null,
+  "tests_integration": "20 tests passés",
+  "kit_original": "Seulement cinq PDF et une archive de deux PDF ; squelette/tests/notebook originaux non retrouvés."
+}

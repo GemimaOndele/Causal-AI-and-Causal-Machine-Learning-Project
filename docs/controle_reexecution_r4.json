@@ -1,0 +1,34 @@
+{
+  "source": "PR #24 / commit 2418518",
+  "date": "2026-12-16",
+  "environnement": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.2",
+    "statsmodels": "0.15.0"
+  },
+  "effet_moyen_test_source": 0.03590347504205692,
+  "effet_moyen_test_reexecute": 0.03590347504205692,
+  "uplift_moyen_source": {
+    "S-learner": 0.038814088066002624,
+    "T-learner": 0.05004661329411633,
+    "X-learner": 0.05019043413961803,
+    "DR-learner": 0.04906729903528146
+  },
+  "uplift_moyen_reexecute": {
+    "S-learner": 0.03756271310350269,
+    "T-learner": 0.05012919296433753,
+    "X-learner": 0.0502689984717478,
+    "DR-learner": 0.049141493570780105
+  },
+  "conclusion": "Validé par Omar (R4) : effets observés, règle métier et conclusions Q8–Q9 confirmés ; chiffres ML de la réexécution reproductible retenus ; écarts de la PR #24 dus à l'environnement d'origine et compatibles avec la variabilité selon la graine. Voir docs/validation_R4.md.",
+  "validation_R4": {
+    "date": "2026-12-16",
+    "auteur": "Omar KRARTI (R4)",
+    "reproductibilite": "Les valeurs « réexécutées » sont reproduites à l'identique sous Linux, Python 3.12, scikit-learn 1.4.2, 1.5.2, 1.6.1, 1.7.2 et 1.8.0, avec 1, 2 ou 4 threads. Code (projet_causal.py, scripts/preparer_notebook_r4.py) et données (SHA-256 identique, même découpage, même effet observé) inchangés depuis le commit 2418518.",
+    "cause_ecart_source": "Non reproduite. Seule source d'aléa du code : l'arrêt précoce de HistGradientBoostingRegressor (early_stopping='auto', actif au-delà de 10 000 lignes), qui tire 10 % de validation interne. L'environnement d'origine (Python 3.12.10, sans version scikit-learn consignée) ne peut pas être vérifié ; l'écart vient probablement de cet environnement.",
+    "chiffres_retenus": "Réexécution reproductible (graine 42), désormais identique dans results/R4/ et results/integration/R4/.",
+    "stabilite": "docs/r4_stabilite.json (scripts/r4_stabilite.py)"
+  }
+}

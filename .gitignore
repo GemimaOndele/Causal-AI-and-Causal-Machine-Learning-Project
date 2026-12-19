@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.ipynb_checkpoints/
+donnees/*.csv
+tmp/
+references_privees/
+*.zip
+.env
+output/
+
+# Prédictions individuelles : ne pas publier
+results/R3/predictions_R3.csv

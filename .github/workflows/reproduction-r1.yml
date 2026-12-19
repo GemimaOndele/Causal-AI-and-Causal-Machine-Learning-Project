@@ -1,0 +1,55 @@
+name: Reproduction scientifique R1
+on:
+  push:
+    branches: [R1-causal-identification]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduction-r1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OMP_NUM_THREADS: '2'
+      MPLBACKEND: Agg
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Récupération des données auditées NSW et CPS
+        run: python scripts/recuperer_nsw_audite.py
+      - name: Exécution sur données réelles
+        run: python scripts/r1_diagnostics.py
+      - name: Exécuter le notebook individuel R1
+        run: python scripts/preparer_notebook_r1.py
+      - name: Contrôle des estimations et du DAG
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          import projet_causal as cp
+          nsw, obs = cp.charger_lalonde()
+          assert len(nsw)==445 and len(obs)==16177
+          r=json.loads(Path('results/R1/resume_r1.json').read_text())
+          assert math.isclose(r['reference']['effet'],1794.34238185,abs_tol=1e-4)
+          assert math.isclose(r['ajustee']['effet'],1670.70880237,abs_tol=1e-4)
+          assert math.isclose(r['naif']['effet'],-8497.51614813,abs_tol=1e-4)
+          assert math.isclose(r['biais_approx'],-10291.85852998,abs_tol=1e-4)
+          assert r['backdoor_total']==26 and r['backdoor_ouverts']==16 and r['backdoor_residuels']==1
+          print('Estimations et DAG conformes aux résultats R1 de référence.')
+          PY
+      - name: Exporter uniquement les résultats agrégés
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-R1-NSW
+          path: |
+            results/R1/*.csv
+            results/R1/*.png
+            results/R1/resume_r1.json
+            results/R1/R1_identification_execute.ipynb
+          if-no-files-found: error
+          retention-days: 30

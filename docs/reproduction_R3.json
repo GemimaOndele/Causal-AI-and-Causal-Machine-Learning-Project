@@ -1,0 +1,51 @@
+{
+  "pr": 28,
+  "source": "9ffef7564fd1fa26f68d236dd70930aa8fb31015",
+  "hillstrom_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+  "srm": {
+    "chi2": 0.20253125000000002,
+    "pvalue": 0.9036929575604196,
+    "effectifs": {
+      "Mens E-Mail": 21307,
+      "Womens E-Mail": 21387,
+      "No E-Mail": 21306
+    }
+  },
+  "uplift_moyen_predit": {
+    "S-learner": 0.03756271310350269,
+    "T-learner": 0.05012919296433753,
+    "X-learner": 0.0502689984717478,
+    "DR-learner": 0.049141493570780105
+  },
+  "accord_R4": true,
+  "split": {
+    "seed": 42,
+    "test_size": 0.3,
+    "n_train": 29885,
+    "n_test": 12808,
+    "X_test_sha256": "e04acdae84fbefa5a6543e0cb7bb941221b9c3122820731f242c898f0fdbeaa9"
+  },
+  "environnement": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1"
+  },
+  "comparaison_exploratoire_taux_egal": {
+    "ecart_100000": 46.84572142410993,
+    "ic_bas_100000": -28.419737663960024,
+    "ic_haut_100000": 120.23735165521549,
+    "bootstrap": 2000,
+    "seed": 42,
+    "selection_sur_test_interdite": true
+  },
+  "validation_auteur": "Corrections et harmonisation à relire par Aminata ; aucune approbation présumée",
+  "csv_sha256": {
+    "results/R3/calibration_R3.csv": "bf9f75f642fc880c3fe01f850b4640b54de0aaa29036fa9078340acba535df84",
+    "results/R3/correlations_learners_R3.csv": "68c30cf9678ff94030ed9263dba49a4f562403d455fc8b17007dbedad663cfc1",
+    "results/R3/cuped_R3.csv": "28e732296991516fdcbd6be050ca3aad058feed9e68a013f0854f61c4835fa02",
+    "results/R3/effets_AB_R3.csv": "841dace02c0028951a9bed6537114a2eed561dcce8326f58ba94e90cfe02b43a",
+    "results/R3/politique_R3.csv": "65206a74ce14d170dae551450de302583f6634097f4727b06532c06476d49cd2",
+    "results/R3/qini_R3.csv": "ab9f70bcaffea0355f2bdc4590cdd33a9b01eda57f2bc801af505d533c154a6e",
+    "results/R3/uplift_par_profil_R3.csv": "84c2f41784ac9960dffad62fa91bbae872feef81d8e92457aa619c5c3846a010"
+  }
+}

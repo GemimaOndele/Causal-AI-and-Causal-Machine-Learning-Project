@@ -1,0 +1,46 @@
+name: Livrables de revue
+on:
+  push:
+    branches: [integration/reprise-2026-12-16]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coherence-livrables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-livrables.txt
+      - name: Générer les PDF avec les polices portables
+        run: python scripts/preparer_livrables_revue.py --police-portable
+      - name: Contrôler la cohérence du dossier de revue
+        run: python scripts/controler_dossier_revue.py --emballer
+      - name: Archiver les documents pour revue
+        uses: actions/upload-artifact@v4
+        with:
+          name: dossier-revue-collectif
+          path: |
+            output/pdf/*.pdf
+            output/controle_dossier_revue.json
+            output/dossier_revue_Gemima.zip
+          if-no-files-found: error
+          retention-days: 30
+      - name: Générer le rapport et la synthèse de remise
+        run: python scripts/generer_rapport.py --police-portable
+      - name: Contrôler le texte des PDF (symboles R4, markdown)
+        run: python scripts/controler_texte_pdf.py
+      - name: Emballer le dossier collectif
+        run: python scripts/emballer_rendu_collectif.py
+      - name: Archiver le dossier collectif pour validation
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendu-collectif-pour-validation
+          path: output/Causal_AI_Rendu_Collectif_Pour_Validation.zip
+          if-no-files-found: error
+          retention-days: 30
